@@ -234,6 +234,9 @@ Testes de `pixfraud.patterns`: formato dos padrões de fraude e injeção num gr
 - `test_mule_ring_money_reaches_collector`
 - `test_inject_maps_victims_to_existing_accounts`
 - `test_flow_layout_and_exports`
+- `test_cycles_through_skips_reciprocal_pairs`
+- `test_parallel_paths_finds_scatter_gather`
+- `test_pattern_members_reads_the_scenarios`
 
 ## [`test_pipeline.py`](../../tests/test_pipeline.py)
 
@@ -253,6 +256,7 @@ Testes de fumaça dos scripts de avaliação, num dataset minúsculo.
 - `test_reproduzir_tudo_roda_so_as_etapas_pedidas`
 - `test_validar_realismo`
 - `test_inferencia_atributos`
+- `test_testes_por_padrao`
 - `test_ilustrar_testes`
 - `test_avaliar_externo`
 - `test_avaliar_deteccao_online`
@@ -320,6 +324,8 @@ Dunn, Friedman e testes contra o acaso.
 - `test_dunn_posthoc_finds_the_pairs_that_differ`
 - `test_friedman_models_matches_scipy_and_gives_the_critical_difference`
 - `test_permutation_and_hypergeometric_tests_against_chance`
+- `test_null_model_keeps_account_names`
+- `test_pattern_tests_one_sided_with_holm_per_pattern`
 
 ## [`test_temporal.py`](../../tests/test_temporal.py)
 

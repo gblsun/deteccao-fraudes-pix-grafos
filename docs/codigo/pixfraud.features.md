@@ -56,6 +56,7 @@ Tabela com todos os atributos (de todos os grupos), indexada por conta.
 - [`pixfraud.experiment`](pixfraud.experiment.md)
 - [`pixfraud.online`](pixfraud.online.md)
 - [`scripts/02_exploracao/inferencia_atributos.py`](scripts.02_exploracao.md)
+- [`scripts/02_exploracao/testes_por_padrao.py`](scripts.02_exploracao.md)
 - [`scripts/02_exploracao/visualizar_rede.py`](scripts.02_exploracao.md)
 - [`scripts/03_modelos/avaliar_modelos.py`](scripts.03_modelos.md)
 - [`scripts/03_modelos/otimizar_hiperparametros.py`](scripts.03_modelos.md)

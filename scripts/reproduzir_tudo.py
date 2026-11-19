@@ -32,9 +32,9 @@ from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).parents[1]
-RESULTADOS = ("dataset", "realismo", "inferencia", "otimizacao", "modelos", "experimento", "robustez", "cenarios",
-              "online", "atributos", "propagacao", "fraudar", "auditoria", "falsos_positivos", "gnn", "gnn_rotulos",
-              "externo")
+RESULTADOS = ("dataset", "realismo", "inferencia", "padroes", "otimizacao", "modelos", "experimento", "robustez",
+              "cenarios", "online", "atributos", "propagacao", "fraudar", "auditoria", "falsos_positivos", "gnn",
+              "gnn_rotulos", "externo")
 EXTRAS = ("rede", "ilustracoes", "testes", "codigo", "notas", "graphify", "relatorio")
 AMLWORLD = ("amlworld_pix", "amlworld")
 HISTORICO = ROOT / "data" / "tempos_reproduzir.csv"
@@ -43,6 +43,7 @@ HISTORICO = ROOT / "data" / "tempos_reproduzir.csv"
 META = {
     "realismo": "01_dados/results/realismo_meta.json",
     "inferencia": "02_exploracao/results/inferencia_meta.json",
+    "padroes": "02_exploracao/results/testes_padrao_meta.json",
     "otimizacao": "03_modelos/results/otimizacao_meta.json",
     "modelos": "03_modelos/results/modelos_meta.json",
     "experimento": "03_modelos/results/metricas_meta.json",
@@ -104,6 +105,10 @@ def plano(rapido: bool, refazer: bool, saida: str, dados: str) -> list[tuple[str
         ("inferencia", "testes de hipótese sobre os atributos (sementes de validação)",
          [py, "scripts/02_exploracao/inferencia_atributos.py", "--sementes", poucas, "--saida", exploracao,
           *(["--cenarios", "realista"] if rapido else [])]),
+        ("padroes", "testes de hipótese por padrão de fraude (marca na rede e o que os modelos acham)",
+         [py, "scripts/02_exploracao/testes_por_padrao.py", "--sementes-validacao", poucas,
+          "--sementes-teste", "1" if rapido else sementes, "--amostras-nulas", "10" if rapido else "50",
+          "--saida", exploracao]),
         ("otimizacao", "otimização dos hiperparâmetros (sementes de validação)",
          [py, "scripts/03_modelos/otimizar_hiperparametros.py", *pouca_busca, "--saida", modelos,
           "--config-saida", otimizada]),

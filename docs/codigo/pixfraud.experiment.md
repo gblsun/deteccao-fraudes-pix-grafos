@@ -173,6 +173,7 @@ Usadas só dentro do módulo (o nome começa com `_`).
 - [`scripts/01_dados/validar_realismo.py`](scripts.01_dados.md)
 - [`scripts/02_exploracao/analisar_tipo_de_rede.py`](scripts.02_exploracao.md)
 - [`scripts/02_exploracao/inferencia_atributos.py`](scripts.02_exploracao.md)
+- [`scripts/02_exploracao/testes_por_padrao.py`](scripts.02_exploracao.md)
 - [`scripts/02_exploracao/visualizar_rede.py`](scripts.02_exploracao.md)
 - [`scripts/03_modelos/avaliar_modelos.py`](scripts.03_modelos.md)
 - [`scripts/03_modelos/otimizar_hiperparametros.py`](scripts.03_modelos.md)

@@ -17,6 +17,12 @@ honestas que pagaram um golpe, ou um dos papéis de fraude (`laranja`,
 lavagem de dinheiro (fan-in, fan-out, cadeia, ciclo, scatter-gather; ver
 `altman2023realistic` em `docs/referencias.bib`).
 
+O caminho inverso também está aqui: `pattern_members` diz que contas de um
+dataset gerado participaram de cada padrão, e `cycles_through` e
+`parallel_paths` medem, conta por conta, a marca estrutural de dois deles
+(ciclo e espalha-junta), para os testes de hipótese por padrão
+(`docs/testes-por-padrao.md`).
+
 ## Classes e funções
 
 ### `fan_in` (função)
@@ -95,6 +101,46 @@ def fraud_nodes(graph: nx.Graph) -> list
 
 Vértices cujo `role` é um papel de fraude (laranja, intermediário ou coletor).
 
+### `pattern_members` (função)
+
+```python
+def pattern_members(accounts: pd.DataFrame, transactions: pd.DataFrame) -> pd.DataFrame
+```
+
+Contas da quadrilha que participaram de cada padrão: colunas `account_id`, `padrao` e `role`.
+
+Os padrões são os de `PATTERN_SCENARIOS`, lidos da coluna `scenario`
+das transações. Só entram contas com papel de fraude (as vítimas são
+contas legítimas). Uma conta pode estar em mais de um padrão: a mesma
+laranja recebe o golpe e faz o repasse.
+
+### `cycles_through` (função)
+
+```python
+def cycles_through(graph: nx.DiGraph, nodes: Iterable, max_len: int=4) -> pd.Series
+```
+
+Nº de ciclos dirigidos simples, de 3 a `max_len` contas, que passam por cada conta de `nodes`.
+
+É a marca do *round-tripping*: o dinheiro sai e volta à mesma conta em
+poucos saltos. Pares recíprocos (A paga B, B paga A) ficam de fora, porque
+entre amigos são comuns e diriam pouco. Busca em profundidade limitada a
+partir de cada conta; um ciclo com `m` contas de `nodes` conta uma vez
+para cada uma delas.
+
+### `parallel_paths` (função)
+
+```python
+def parallel_paths(graph: nx.DiGraph, nodes: Iterable) -> pd.Series
+```
+
+Para cada conta `u`, o maior nº de caminhos `u -> v -> w` distintos até um mesmo destino `w`.
+
+É a marca do espalha-junta (*scatter-gather*): a laranja divide o dinheiro
+entre vários intermediários que entregam tudo à mesma coletora. Contas
+legítimas também têm caminhos paralelos (amigos em comum), então o teste
+é se a quadrilha tem **mais**.
+
 ## Funções internas
 
 Usadas só dentro do módulo (o nome começa com `_`).
@@ -106,6 +152,7 @@ Usadas só dentro do módulo (o nome começa com `_`).
 
 - [`app/explorador.py`](app.md)
 - [`scripts/02_exploracao/criar_grafo.py`](scripts.02_exploracao.md)
+- [`scripts/02_exploracao/testes_por_padrao.py`](scripts.02_exploracao.md)
 - [`scripts/ferramentas/gerar_ilustracoes.py`](scripts.ferramentas.md)
 - [`tests/test_algorithms.py`](testes.md)
 - [`tests/test_patterns.py`](testes.md)

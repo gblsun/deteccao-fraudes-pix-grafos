@@ -6,14 +6,36 @@ honestas que pagaram um golpe, ou um dos papéis de fraude (``laranja``,
 ``intermediario``, ``coletor``). Os formatos seguem os padrões clássicos de
 lavagem de dinheiro (fan-in, fan-out, cadeia, ciclo, scatter-gather; ver
 ``altman2023realistic`` em ``docs/referencias.bib``).
+
+O caminho inverso também está aqui: ``pattern_members`` diz que contas de um
+dataset gerado participaram de cada padrão, e ``cycles_through`` e
+``parallel_paths`` medem, conta por conta, a marca estrutural de dois deles
+(ciclo e espalha-junta), para os testes de hipótese por padrão
+(``docs/testes-por-padrao.md``).
 """
 
 from __future__ import annotations
 
+from collections.abc import Iterable
+
 import networkx as nx
 import numpy as np
+import pandas as pd
 
 from pixfraud.simulation import FRAUD_ROLES
+
+# Os padrões do gerador (coluna ``scenario`` das transações), agrupados como nos testes.
+PATTERN_SCENARIOS = {
+    "golpe": ("falso_suporte", "clonagem_whatsapp"),
+    "repasse": ("repasse_laranja", "lavagem_em_cadeia"),
+    "ciclo": ("ciclo",),
+    "espalha_junta": ("espalha_junta",),
+    "bipartido": ("bipartido",),
+    "saida": ("saque", "saida_coletor"),
+}
+# Que ponta do Pix é a conta do padrão: no golpe, quem recebe (a laranja do fan-in);
+# na saída, quem envia (a coletora); nos repasses, as duas pontas que são da quadrilha.
+_PATTERN_SIDE = {"golpe": ("receiver",), "saida": ("sender",)}
 
 
 def _add(graph: nx.DiGraph, u: str, v: str, amount: float) -> None:
@@ -184,3 +206,71 @@ def _merge_edge(graph: nx.DiGraph, u, v, amount: float, count: int) -> None:
         graph[u][v]["count"] = graph[u][v].get("count", 0) + count
     else:
         graph.add_edge(u, v, amount=amount, count=count)
+
+
+def pattern_members(accounts: pd.DataFrame, transactions: pd.DataFrame) -> pd.DataFrame:
+    """Contas da quadrilha que participaram de cada padrão: colunas ``account_id``, ``padrao`` e ``role``.
+
+    Os padrões são os de ``PATTERN_SCENARIOS``, lidos da coluna ``scenario``
+    das transações. Só entram contas com papel de fraude (as vítimas são
+    contas legítimas). Uma conta pode estar em mais de um padrão: a mesma
+    laranja recebe o golpe e faz o repasse.
+    """
+    roles = accounts.set_index("account_id")["role"]
+    rows = []
+    for name, scenarios in PATTERN_SCENARIOS.items():
+        tx = transactions[transactions["scenario"].isin(scenarios)]
+        sides = _PATTERN_SIDE.get(name, ("sender", "receiver"))
+        ids = pd.unique(pd.concat([tx[side] for side in sides], ignore_index=True)) if len(tx) else []
+        rows += [(a, name, roles[a]) for a in ids if roles.get(a) in FRAUD_ROLES]
+    return pd.DataFrame(rows, columns=["account_id", "padrao", "role"])
+
+
+def cycles_through(graph: nx.DiGraph, nodes: Iterable, max_len: int = 4) -> pd.Series:
+    """Nº de ciclos dirigidos simples, de 3 a ``max_len`` contas, que passam por cada conta de ``nodes``.
+
+    É a marca do *round-tripping*: o dinheiro sai e volta à mesma conta em
+    poucos saltos. Pares recíprocos (A paga B, B paga A) ficam de fora, porque
+    entre amigos são comuns e diriam pouco. Busca em profundidade limitada a
+    partir de cada conta; um ciclo com ``m`` contas de ``nodes`` conta uma vez
+    para cada uma delas.
+    """
+    counts = {}
+    for start in nodes:
+        found, stack = 0, [(start, iter(graph.successors(start)), 1)]
+        on_path = {start}
+        while stack:
+            node, children, depth = stack[-1]
+            child = next(children, None)
+            if child is None:
+                stack.pop()
+                on_path.discard(node)
+                continue
+            if child == start:
+                found += depth >= 3  # laço e par recíproco não contam
+            elif child not in on_path and depth < max_len:
+                on_path.add(child)
+                stack.append((child, iter(graph.successors(child)), depth + 1))
+        counts[start] = found
+    return pd.Series(counts, name="ciclos_curtos", dtype=float)
+
+
+def parallel_paths(graph: nx.DiGraph, nodes: Iterable) -> pd.Series:
+    """Para cada conta ``u``, o maior nº de caminhos ``u -> v -> w`` distintos até um mesmo destino ``w``.
+
+    É a marca do espalha-junta (*scatter-gather*): a laranja divide o dinheiro
+    entre vários intermediários que entregam tudo à mesma coletora. Contas
+    legítimas também têm caminhos paralelos (amigos em comum), então o teste
+    é se a quadrilha tem **mais**.
+    """
+    result = {}
+    for u in nodes:
+        reach: dict = {}
+        for v in graph.successors(u):
+            if v == u:
+                continue
+            for w in graph.successors(v):
+                if w not in (u, v):
+                    reach[w] = reach.get(w, 0) + 1
+        result[u] = max(reach.values(), default=0)
+    return pd.Series(result, name="caminhos_paralelos", dtype=float)

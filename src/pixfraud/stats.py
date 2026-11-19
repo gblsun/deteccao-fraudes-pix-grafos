@@ -11,7 +11,8 @@
   atributos, com correção de Holm, e ``summarize_runs`` resume as execuções.
 * ``null_model_test``: uma estatística do grafo (reciprocidade, triângulos…) é
   maior do que o esperado por acaso? Compara com grafos aleatórios que
-  preservam os graus (modelo nulo) e dá o escore z e o p-valor empírico.
+  preservam os graus (modelo nulo) e dá o escore z e o p-valor empírico;
+  ``null_model_tests`` faz o mesmo para várias estatísticas de uma vez.
 * ``contingency_test``: associação entre duas variáveis categóricas
   (qui-quadrado; Fisher exato e razão de chances nas tabelas 2×2), como "é
   fraude" × "foi de madrugada".
@@ -23,6 +24,9 @@
   Nemenyi (Demšar, 2006).
 * ``permutation_test_metric`` e ``topk_hypergeom``: o modelo é melhor que o
   acaso (embaralhando o gabarito; contando as fraudes no top-k)?
+* ``pattern_tests``: as contas de cada padrão de fraude (golpe, repasse,
+  ciclo...) têm a marca que a teoria prevê? Mann-Whitney unilateral contra um
+  grupo de referência, com delta de Cliff e Holm por padrão.
 
 Qual usar em cada etapa: ``docs/plano-de-testes-estatisticos.md``.
 """
@@ -241,29 +245,55 @@ def null_model_test(
 
     O modelo nulo é o modelo de configuração direcionado: cada conta mantém
     exatamente seus graus e as ligações são sorteadas (laços e arestas
-    paralelas são descartados). Devolve o valor observado, a média e o desvio
-    do nulo, o escore z e o p-valor empírico bilateral.
+    paralelas são descartados). As contas mantêm o nome, então a estatística
+    pode olhar contas específicas (ex.: as de uma quadrilha). Devolve o valor
+    observado, a média e o desvio do nulo, o escore z e o p-valor empírico bilateral.
     """
-    observed = float(statistic(graph))
+    return null_model_tests(graph, {"estatistica": statistic}, n_samples, seed)["estatistica"]
+
+
+def null_model_tests(
+    graph: nx.DiGraph,
+    statistics: dict[str, Callable[[nx.DiGraph], float]],
+    n_samples: int = 100,
+    seed: int = 0,
+) -> dict[str, dict[str, float]]:
+    """``null_model_test`` de várias estatísticas, sorteando cada grafo nulo uma vez só.
+
+    Sortear o grafo é a parte cara numa rede grande; com várias estatísticas,
+    todas são medidas nos mesmos grafos nulos. Devolve ``{nome: resultado}``.
+    """
+    observed = {name: float(func(graph)) for name, func in statistics.items()}
     nodes = list(graph)
     in_seq = [graph.in_degree(v) for v in nodes]
     out_seq = [graph.out_degree(v) for v in nodes]
     rng = np.random.default_rng(seed)
-    null = np.empty(n_samples)
+    null = {name: np.empty(n_samples) for name in statistics}
     for i in range(n_samples):
         multi = nx.directed_configuration_model(in_seq, out_seq, seed=int(rng.integers(2**31)))
-        simple = nx.DiGraph(multi)
+        simple = nx.relabel_nodes(nx.DiGraph(multi), dict(enumerate(nodes)))  # as contas mantêm o nome
         simple.remove_edges_from(nx.selfloop_edges(simple))
-        null[i] = statistic(simple)
-    mean, std = float(null.mean()), float(null.std(ddof=1))
-    extreme = np.abs(null - mean) >= abs(observed - mean)
-    return {
-        "observado": observed,
-        "média nula": mean,
-        "desvio nulo": std,
-        "z": (observed - mean) / std if std > 0 else float("inf"),
-        "p empírico": float((extreme.sum() + 1) / (n_samples + 1)),
-    }
+        for name, func in statistics.items():
+            null[name][i] = func(simple)
+    results = {}
+    for name, values in null.items():
+        mean, std = float(values.mean()), float(values.std(ddof=1))
+        extreme = np.abs(values - mean) >= abs(observed[name] - mean)
+        results[name] = {
+            "observado": observed[name],
+            "média nula": mean,
+            "desvio nulo": std,
+            "z": _z_score(observed[name], mean, std),
+            "p empírico": float((extreme.sum() + 1) / (n_samples + 1)),
+        }
+    return results
+
+
+def _z_score(observed: float, mean: float, std: float) -> float:
+    """Escore z; com o nulo constante, 0 se o observado é igual a ele e ±infinito se não."""
+    if std > 0:
+        return (observed - mean) / std
+    return 0.0 if observed == mean else float(np.copysign(np.inf, observed - mean))
 
 
 def contingency_test(a: pd.Series, b: pd.Series) -> dict:
@@ -434,3 +464,54 @@ def topk_hypergeom(labels: pd.Series, scores: pd.Series, k: int | None = None) -
     hits = int(y[np.argsort(-scores.to_numpy(dtype=float), kind="stable")[:k]].sum())
     return {"k": k, "fraudes no top-k": hits, "esperado ao acaso": k * positives / total if total else 0.0,
             "p hipergeométrico": float(stats.hypergeom.sf(hits - 1, total, positives, k))}
+
+
+def pattern_tests(
+    features: pd.DataFrame,
+    members: pd.DataFrame,
+    reference: pd.Series,
+    hypotheses: dict[str, list[tuple[str, str]]],
+) -> pd.DataFrame:
+    """Testa, para cada padrão de fraude, se as contas dele têm a marca prevista.
+
+    ``hypotheses`` diz, por padrão, os atributos e o sentido da H1:
+    ``{"repasse": [("pass_through", "maior"), ("dwell_time_min", "menor")]}``.
+    ``members`` vem de ``patterns.pattern_members`` (colunas ``account_id`` e
+    ``padrao``) e ``reference`` marca o grupo de comparação (as contas
+    legítimas, ou um controle difícil como os comércios). O teste é o
+    Mann-Whitney **unilateral** no sentido da hipótese. Holm corrige dentro de
+    cada padrão (uma família = os atributos de um padrão). O delta de Cliff tem
+    o sinal do sentido da H1, então positivo sempre quer dizer "como previsto".
+    Padrões sem contas, ou com menos de 3, ficam de fora.
+    """
+    reference = reference.reindex(features.index).fillna(False).astype(bool)
+    ref_values = features.loc[reference]
+    rows = []
+    for pattern, tests in hypotheses.items():
+        ids = members.loc[members["padrao"] == pattern, "account_id"]
+        group = features.loc[features.index.intersection(ids)]
+        if len(group) < 3:
+            continue
+        family = []
+        for column, direction in tests:
+            if direction not in ("maior", "menor"):
+                raise ValueError(f"sentido deve ser 'maior' ou 'menor', não {direction!r}")
+            x, y = group[column].to_numpy(float), ref_values[column].to_numpy(float)
+            alternative = "greater" if direction == "maior" else "less"
+            test = stats.mannwhitneyu(x, y, alternative=alternative)
+            delta = float(2 * test.statistic / (len(x) * len(y)) - 1)
+            delta = delta if direction == "maior" else -delta
+            family.append({
+                "padrao": pattern, "atributo": column, "H1": f"padrão {direction} que a referência",
+                "n padrão": len(x), "n referência": len(y),
+                "mediana padrão": float(np.median(x)), "mediana referência": float(np.median(y)),
+                "U": float(test.statistic), "p-valor": float(test.pvalue),
+                "delta de Cliff": delta, "efeito": effect_size_label(delta),
+            })
+        adjusted = holm_correction([r["p-valor"] for r in family])
+        for row, p_holm in zip(family, adjusted):
+            row["p ajustado (Holm)"] = float(p_holm)
+        rows += family
+    columns = ["padrao", "atributo", "H1", "n padrão", "n referência", "mediana padrão", "mediana referência",
+               "U", "p-valor", "p ajustado (Holm)", "delta de Cliff", "efeito"]
+    return pd.DataFrame(rows, columns=columns)

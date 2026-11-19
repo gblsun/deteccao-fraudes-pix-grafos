@@ -42,6 +42,8 @@ A escolha depende de os grupos serem **independentes** ou **pareados**:
 | 4. Avaliação | a dificuldade do cenário muda a AP de um modelo? | **Kruskal-Wallis** entre cenários + Dunn | ε² | feito |
 | 5. Interpretação | o modelo confunde comércio com fraude? | Fisher exato "está no top-k" × "é comércio", só nas contas legítimas | razão de chances | feito |
 | 5. Interpretação | o escore de risco ordena os papéis? | Kruskal-Wallis do escore por papel + Dunn | ε² | feito |
+| 2. Exploração | cada **padrão** de fraude (golpe, repasse, ciclo...) deixa a marca prevista? | Mann-Whitney unilateral + Holm contra as legítimas e um controle difícil; modelo nulo com graus preservados para ciclos, caminhos paralelos e densidade | delta de Cliff; z | `stats.pattern_tests`, `stats.null_model_tests`, em `testes_por_padrao.py` ([leitura](testes-por-padrao.md)) |
+| 3. Modelos | o modelo acha cada padrão melhor que o acaso? | hipergeométrico no top-k por padrão; Kruskal-Wallis + Dunn do recall entre padrões | recall no top-k | feito |
 | Validação externa | os resultados valem no AMLworld? | os mesmos testes, com as janelas de tempo no lugar das sementes | idem | parcial (`compare_runs` com `unit="janela"`) |
 
 ## Regras gerais
@@ -75,6 +77,8 @@ A escolha depende de os grupos serem **independentes** ou **pareados**:
   por papel e contingência, nas sementes de validação.
 - [x] [`03_modelos/avaliar_modelos.py`](../scripts/03_modelos/avaliar_modelos.py): Friedman + diagrama de diferença
   crítica, teste contra o acaso e Kruskal-Wallis entre cenários.
+- [x] [`02_exploracao/testes_por_padrao.py`](../scripts/02_exploracao/testes_por_padrao.py): testes por padrão de
+  fraude e recall de cada modelo por padrão ([notebook](../notebooks/03_testes_por_padrao.ipynb)).
 - [x] [`05_interpretacao/investigar_falsos_positivos.py`](../scripts/05_interpretacao/investigar_falsos_positivos.py):
   Fisher top-k × comércio e Kruskal-Wallis do escore por papel.
 - [x] [`reproduzir_tudo.py`](../scripts/reproduzir_tudo.py): etapas `realismo`, `inferencia`, `otimizacao` e

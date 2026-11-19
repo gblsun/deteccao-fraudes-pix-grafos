@@ -5,10 +5,24 @@ import matplotlib
 matplotlib.use("Agg")
 
 import networkx as nx  # noqa: E402
+import pandas as pd  # noqa: E402
 import pytest  # noqa: E402
 
 from pixfraud.graph import graph_from_edges  # noqa: E402
-from pixfraud.patterns import PATTERNS, chain, cycle, fraud_nodes, inject, mule_ring  # noqa: E402
+from pixfraud.patterns import (  # noqa: E402
+    PATTERN_SCENARIOS,
+    PATTERNS,
+    chain,
+    cycle,
+    cycles_through,
+    fraud_nodes,
+    inject,
+    mule_ring,
+    parallel_paths,
+    pattern_members,
+    scatter_gather,
+)
+from pixfraud.simulation import FRAUD_ROLES, SimulationConfig, generate_dataset  # noqa: E402
 from pixfraud.visualization import draw_graph, flow_layout, save_graph  # noqa: E402
 
 
@@ -61,3 +75,31 @@ def test_flow_layout_and_exports(tmp_path):
     for ext in ("png", "html", "gexf", "graphml"):
         assert save_graph(graph, tmp_path / f"anel.{ext}").stat().st_size > 0
     assert "vis-network" in (tmp_path / "anel.html").read_text(encoding="utf-8")
+
+
+def test_cycles_through_skips_reciprocal_pairs():
+    graph = cycle(length=4)
+    graph.add_edges_from([("x", "y"), ("y", "x")])  # par recíproco: não conta
+    counts = cycles_through(graph, list(graph), max_len=4)
+    assert counts[[v for v in graph if v not in ("x", "y")]].eq(1).all()
+    assert counts[["x", "y"]].eq(0).all()
+    assert cycles_through(cycle(length=5), list(cycle(length=5)), max_len=4).eq(0).all()  # longo demais
+
+
+def test_parallel_paths_finds_scatter_gather():
+    graph = scatter_gather(n_middle=4)
+    mule = next(v for v, r in graph.nodes(data="role") if r == "laranja")
+    assert parallel_paths(graph, [mule])[mule] == 4
+
+
+def test_pattern_members_reads_the_scenarios():
+    cfg = SimulationConfig(n_people=300, n_merchants=10, n_days=5, n_rings=4, victims_per_ring=5,
+                           collector_cashout=True, laundering_typologies=("cadeia", "ciclo", "espalha_junta"))
+    accounts, transactions = generate_dataset(cfg)
+    members = pattern_members(accounts, transactions)
+    assert set(members["padrao"]) <= set(PATTERN_SCENARIOS)
+    assert {"golpe", "saida"} <= set(members["padrao"])
+    assert members["role"].isin(FRAUD_ROLES).all()
+    roles = members.groupby("padrao")["role"].agg(set)
+    assert roles["golpe"] == {"laranja"} and roles["saida"] == {"coletor"}
+    assert isinstance(members, pd.DataFrame) and not members.duplicated().any()

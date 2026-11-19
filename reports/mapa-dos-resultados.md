@@ -42,6 +42,10 @@ Cada etapa da pesquisa (ver [fluxo da pesquisa](../docs/fluxo-da-pesquisa.md)) t
 | `inferencia_dunn.csv` | `inferencia_atributos.py` | (cenário, atributo, par de papéis): teste de Dunn com p de Holm, na primeira semente de validação |
 | `inferencia_categoricas.csv` | `inferencia_atributos.py` | (cenário, variável): V de Cramér e razão de chances de conta de empresa, conta nova e Pix de madrugada × fraude |
 | `inferencia_execucoes.csv` | `inferencia_atributos.py` | (cenário, semente, teste, atributo): tudo o que foi calculado |
+| `testes_padrao_mw.csv` | `testes_por_padrao.py` | (semente, padrão, referência, atributo): Mann-Whitney unilateral, p de Holm e delta de Cliff (positivo = no sentido previsto) |
+| `testes_padrao_nulo.csv` | `testes_por_padrao.py` | (semente, padrão, estatística): ciclos curtos, caminhos paralelos e densidade contra o modelo nulo com graus preservados (z, p empírico) |
+| `testes_padrao_modelos.csv` | `testes_por_padrao.py` | (semente, modelo, padrão): contas do padrão achadas no top-k, recall e p hipergeométrico contra o acaso |
+| `testes_padrao_membros.csv` | `testes_por_padrao.py` | (semente, padrão, papel): quantas contas participaram de cada padrão |
 
 | Figura (`figures/`) | Script | Mostra |
 |---------|--------|--------|

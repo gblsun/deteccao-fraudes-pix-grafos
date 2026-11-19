@@ -95,5 +95,6 @@ O top-k são as `k` contas de maior escore, a fila que um analista olharia prime
 ## Quem usa este módulo
 
 - [`app/explorador.py`](app.md)
+- [`scripts/02_exploracao/testes_por_padrao.py`](scripts.02_exploracao.md)
 - [`scripts/02_exploracao/visualizar_rede.py`](scripts.02_exploracao.md)
 - [`tests/test_exploration.py`](testes.md)

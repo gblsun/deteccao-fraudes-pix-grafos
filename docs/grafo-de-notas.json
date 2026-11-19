@@ -1211,6 +1211,13 @@
    ]
   },
   {
+   "caminho": "docs/testes-por-padrao.md",
+   "titulo": "Testes de hipótese por padrão de fraude (H8)",
+   "tags": [
+    "metodo"
+   ]
+  },
+  {
    "caminho": "estudos/cola-networkx.md",
    "titulo": "Cola: teoria dos grafos × NetworkX",
    "tags": []
@@ -3829,6 +3836,11 @@
   {
    "de": "docs/codigo/scripts.02_exploracao.md",
    "para": "scripts/02_exploracao/inferencia_atributos.py",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "docs/codigo/scripts.02_exploracao.md",
+   "para": "scripts/02_exploracao/testes_por_padrao.py",
    "tipo": "arquivo"
   },
   {
@@ -7128,6 +7140,11 @@
   },
   {
    "de": "docs/mapa-da-pesquisa.md",
+   "para": "docs/testes-por-padrao.md",
+   "tipo": "nota"
+  },
+  {
+   "de": "docs/mapa-da-pesquisa.md",
    "para": "estudos/trilha-de-estudos.md",
    "tipo": "nota"
   },
@@ -7378,12 +7395,27 @@
   },
   {
    "de": "docs/plano-de-testes-estatisticos.md",
+   "para": "docs/testes-por-padrao.md",
+   "tipo": "nota"
+  },
+  {
+   "de": "docs/plano-de-testes-estatisticos.md",
+   "para": "notebooks/03_testes_por_padrao.ipynb",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "docs/plano-de-testes-estatisticos.md",
    "para": "scripts/01_dados",
    "tipo": "arquivo"
   },
   {
    "de": "docs/plano-de-testes-estatisticos.md",
    "para": "scripts/02_exploracao",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "docs/plano-de-testes-estatisticos.md",
+   "para": "scripts/02_exploracao/testes_por_padrao.py",
    "tipo": "arquivo"
   },
   {
@@ -8197,6 +8229,26 @@
    "tipo": "arquivo"
   },
   {
+   "de": "docs/testes-por-padrao.md",
+   "para": "docs/anexos/IC_H8_testes_por_padrao.pdf",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "docs/testes-por-padrao.md",
+   "para": "docs/plano-de-testes-estatisticos.md",
+   "tipo": "nota"
+  },
+  {
+   "de": "docs/testes-por-padrao.md",
+   "para": "notebooks/03_testes_por_padrao.ipynb",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "docs/testes-por-padrao.md",
+   "para": "scripts/02_exploracao/testes_por_padrao.py",
+   "tipo": "arquivo"
+  },
+  {
    "de": "estudos/trilha-de-estudos.md",
    "para": "docs/referencias.bib",
    "tipo": "arquivo"
@@ -8248,6 +8300,11 @@
   },
   {
    "de": "notebooks/mapa-dos-notebooks.md",
+   "para": "docs/testes-por-padrao.md",
+   "tipo": "nota"
+  },
+  {
+   "de": "notebooks/mapa-dos-notebooks.md",
    "para": "estudos/trilha-de-estudos.md",
    "tipo": "nota"
   },
@@ -8259,6 +8316,11 @@
   {
    "de": "notebooks/mapa-dos-notebooks.md",
    "para": "notebooks/02_perfis_de_fraude.ipynb",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "notebooks/mapa-dos-notebooks.md",
+   "para": "notebooks/03_testes_por_padrao.ipynb",
    "tipo": "arquivo"
   },
   {
@@ -8558,6 +8620,11 @@
   },
   {
    "de": "scripts/mapa-dos-scripts.md",
+   "para": "docs/testes-por-padrao.md",
+   "tipo": "nota"
+  },
+  {
+   "de": "scripts/mapa-dos-scripts.md",
    "para": "reports/mapa-dos-resultados.md",
    "tipo": "nota"
   },
@@ -8609,6 +8676,11 @@
   {
    "de": "scripts/mapa-dos-scripts.md",
    "para": "scripts/02_exploracao/inferencia_atributos.py",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "scripts/mapa-dos-scripts.md",
+   "para": "scripts/02_exploracao/testes_por_padrao.py",
    "tipo": "arquivo"
   },
   {

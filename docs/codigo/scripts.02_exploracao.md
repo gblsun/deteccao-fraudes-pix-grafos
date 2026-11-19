@@ -168,6 +168,67 @@ Uso:
 - `def summarize(runs: pd.DataFrame) -> pd.DataFrame`: Por (cenário, atributo): efeito médio, IC 95% t entre as sementes e em quantas o p de Holm < alfa.
 - `def _plot_roles(summary: pd.DataFrame, names: list, n: int, path: Path) -> None`: Matriz atributo × cenário do ε² médio do Kruskal-Wallis entre os papéis.
 
+## [`testes_por_padrao.py`](../../scripts/02_exploracao/testes_por_padrao.py)
+
+Testes de hipótese por padrão de fraude: cada formato deixa a marca prevista, e os modelos o acham?
+
+Complementa `inferencia_atributos.py`. Aquele script compara fraude com legítima
+e os papéis entre si; este separa as contas da quadrilha pelo **padrão** de que
+participaram (`patterns.pattern_members`): golpe (fan-in na laranja), repasse
+(laranja -> cadeia -> coletora), ciclo, espalha-junta, bipartido e saída da
+coletora. Hipóteses e leitura: docs/testes-por-padrao.md e
+notebooks/03_testes_por_padrao.ipynb.
+
+Cenário `aleatorio` com mais quadrilhas (`--quadrilhas`, 10 por padrão), para
+que cada padrão tenha contas suficientes em cada semente.
+
+1. **A marca existe?** Sementes de validação (1001, 1002...):
+   * Mann-Whitney unilateral, padrão × contas legítimas e padrão × um controle
+     difícil (o legítimo que imita o padrão: comércios para o fan-in e a saída,
+     quem repassa o salário para o repasse), com delta de Cliff e Holm por
+     padrão (`stats.pattern_tests`);
+   * modelo nulo com graus preservados (`stats.null_model_tests`) para as
+     marcas estruturais: ciclos curtos (ciclo), caminhos paralelos
+     (espalha-junta e bipartido) e densidade entre as contas do padrão.
+     Contas de grau baixo quase nunca fecham ciclos por acaso; a pergunta certa
+     é "mais do que o acaso com estes graus?", e não "mais do que uma pessoa
+     comum, que vive numa comunidade densa?".
+2. **Os modelos acham?** Sementes de teste (1 a 10): todos os modelos do
+   explorador (`exploration.all_model_scores`, atributos `completo`); para
+   cada padrão, o recall no top-k (k = nº de fraudes) e o teste hipergeométrico
+   contra um top-k sorteado.
+
+Saídas em reports/02_exploracao/results/:
+    testes_padrao_mw.csv        (semente, padrão, referência, atributo): medianas, p, p de Holm, delta de Cliff
+    testes_padrao_nulo.csv      (semente, padrão, estatística): observado, média e desvio nulos, z, p empírico
+    testes_padrao_membros.csv   (semente, padrão, papel): nº de contas
+    testes_padrao_modelos.csv   (semente, modelo, padrão): contas, achadas no top-k, recall, esperado e p
+    testes_padrao_meta.json     como o resultado foi gerado
+
+Uso:
+    python scripts/02_exploracao/testes_por_padrao.py
+    python scripts/02_exploracao/testes_por_padrao.py --sementes-validacao 2 --sementes-teste 3 --amostras-nulas 20
+
+**Opções de linha de comando**
+
+| Opção | Padrão | Para quê |
+|---|---|---|
+| `--config` | `'configs/experimento.yaml'` |  |
+| `--arquivo-cenarios` | `'configs/cenarios.yaml'` |  |
+| `--cenario` | `'aleatorio'` |  |
+| `--quadrilhas` | `10` | nº (médio) de quadrilhas por rede |
+| `--sementes-validacao` | `5` | 1001, 1002, ...: a marca existe? |
+| `--sementes-teste` | `10` | 1, 2, ...: os modelos acham? (0 = pular) |
+| `--amostras-nulas` | `50` |  |
+| `--saida` | `'reports/02_exploracao'` |  |
+
+**Funções**
+
+- `def main() -> None`: Ponto de entrada: lê os argumentos da linha de comando e roda o script (ver a docstring do módulo).
+- `def marks(prepared, accounts: pd.DataFrame, tx: pd.DataFrame, members: pd.DataFrame, seed: int) -> list[dict]`: Os testes de Mann-Whitney de uma semente, contra as legítimas e contra o controle difícil.
+- `def structural_null(graph: nx.DiGraph, members: pd.DataFrame, n_samples: int, seed: int) -> list[dict]`: As marcas estruturais de cada padrão contra grafos aleatórios com os mesmos graus.
+- `def found_by_models(scores: dict, labels: pd.Series, members: pd.DataFrame, seed: int) -> list[dict]`: Para cada modelo e padrão: quantas contas do padrão estão no top-k, contra um sorteio de k contas.
+
 ## [`visualizar_rede.py`](../../scripts/02_exploracao/visualizar_rede.py)
 
 Gera o explorador interativo da rede inteira (HTML).

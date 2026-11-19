@@ -167,6 +167,23 @@ def test_inferencia_atributos(tmp_path):
     _check_metadata(tmp_path / "results" / "inferencia_meta.json", cenarios={"base", "dificil"})
 
 
+def test_testes_por_padrao(tmp_path):
+    (tmp_path / "config.yaml").write_text(CONFIG, encoding="utf-8")
+    (tmp_path / "cenarios.yaml").write_text(SCENARIOS + "lavagem: {collector_cashout: true, laundering_typologies: "
+                                            "[cadeia, ciclo, espalha_junta]}\n", encoding="utf-8")
+    _run("testes_por_padrao.py", "--config", str(tmp_path / "config.yaml"), "--arquivo-cenarios",
+         str(tmp_path / "cenarios.yaml"), "--cenario", "lavagem", "--quadrilhas", "4", "--sementes-validacao", "1",
+         "--sementes-teste", "1", "--amostras-nulas", "3", "--saida", str(tmp_path))
+    results = tmp_path / "results"
+    mw = pd.read_csv(results / "testes_padrao_mw.csv")
+    assert {"golpe", "saida"} <= set(mw["padrao"]) and set(mw["semente"]) == {1001}
+    assert mw["p ajustado (Holm)"].between(0, 1).all()
+    assert (pd.read_csv(results / "testes_padrao_nulo.csv")["estatistica"] == "densidade").any()
+    models = pd.read_csv(results / "testes_padrao_modelos.csv")
+    assert set(models["semente"]) == {1} and models["recall_top_k"].dropna().between(0, 1).all()
+    _check_metadata(results / "testes_padrao_meta.json")
+
+
 def test_ilustrar_testes(tmp_path):
     (tmp_path / "config.yaml").write_text(CONFIG, encoding="utf-8")
     (tmp_path / "cenarios.yaml").write_text(SCENARIOS, encoding="utf-8")

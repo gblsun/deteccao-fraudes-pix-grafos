@@ -20,6 +20,7 @@ from pixfraud.stats import (
     kruskal_groups,
     null_model_test,
     paired_comparison,
+    pattern_tests,
     permutation_test_metric,
     summarize_runs,
     topk_hypergeom,
@@ -181,3 +182,29 @@ def test_permutation_and_hypergeometric_tests_against_chance():
     top = topk_hypergeom(labels, perfect)
     assert top["fraudes no top-k"] == 10 and top["esperado ao acaso"] == pytest.approx(0.5)
     assert top["p hipergeométrico"] == pytest.approx(stats.hypergeom.pmf(10, 200, 10, 10))
+
+
+def test_null_model_keeps_account_names():
+    graph = nx.DiGraph([("a", "b"), ("b", "c"), ("c", "a"), ("c", "d"), ("d", "a")])
+    seen = []
+    null_model_test(graph, lambda g: seen.append(set(g)) or 0.0, n_samples=3)
+    assert all(nodes <= set(graph) for nodes in seen)
+
+
+def test_pattern_tests_one_sided_with_holm_per_pattern():
+    rng = np.random.default_rng(0)
+    index = [f"c{i}" for i in range(220)]
+    features = pd.DataFrame({"alto": rng.normal(0, 1, 220), "baixo": rng.normal(0, 1, 220)}, index=index)
+    features.iloc[:20, 0] += 3  # o padrão "a" tem "alto" maior
+    features.iloc[:20, 1] -= 3  # e "baixo" menor
+    members = pd.DataFrame({"account_id": index[:20] + index[20:25], "padrao": ["a"] * 20 + ["b"] * 5})
+    reference = pd.Series(np.arange(220) >= 25, index=index)
+    hypotheses = {"a": [("alto", "maior"), ("baixo", "menor")], "b": [("alto", "maior")],
+                  "vazio": [("alto", "maior")]}
+    table = pattern_tests(features, members, reference, hypotheses).set_index(["padrao", "atributo"])
+    assert set(table.index.get_level_values(0)) == {"a", "b"}  # sem contas, o padrão fica de fora
+    assert (table.loc["a", "delta de Cliff"] > 0.9).all()  # positivo = no sentido previsto
+    assert (table.loc["a", "p ajustado (Holm)"] < 1e-6).all()
+    assert table.loc[("b", "alto"), "p ajustado (Holm)"] > 0.05
+    with pytest.raises(ValueError):
+        pattern_tests(features, members, reference, {"a": [("alto", "acima")]})

@@ -21,7 +21,8 @@ Inferência estatística para a pesquisa.
   atributos, com correção de Holm, e `summarize_runs` resume as execuções.
 * `null_model_test`: uma estatística do grafo (reciprocidade, triângulos…) é
   maior do que o esperado por acaso? Compara com grafos aleatórios que
-  preservam os graus (modelo nulo) e dá o escore z e o p-valor empírico.
+  preservam os graus (modelo nulo) e dá o escore z e o p-valor empírico;
+  `null_model_tests` faz o mesmo para várias estatísticas de uma vez.
 * `contingency_test`: associação entre duas variáveis categóricas
   (qui-quadrado; Fisher exato e razão de chances nas tabelas 2×2), como "é
   fraude" × "foi de madrugada".
@@ -33,6 +34,9 @@ Inferência estatística para a pesquisa.
   Nemenyi (Demšar, 2006).
 * `permutation_test_metric` e `topk_hypergeom`: o modelo é melhor que o
   acaso (embaralhando o gabarito; contando as fraudes no top-k)?
+* `pattern_tests`: as contas de cada padrão de fraude (golpe, repasse,
+  ciclo...) têm a marca que a teoria prevê? Mann-Whitney unilateral contra um
+  grupo de referência, com delta de Cliff e Holm por padrão.
 
 Qual usar em cada etapa: `docs/plano-de-testes-estatisticos.md`.
 
@@ -139,8 +143,20 @@ Compara `statistic(graph)` com grafos aleatórios de mesmos graus de entrada e s
 
 O modelo nulo é o modelo de configuração direcionado: cada conta mantém
 exatamente seus graus e as ligações são sorteadas (laços e arestas
-paralelas são descartados). Devolve o valor observado, a média e o desvio
-do nulo, o escore z e o p-valor empírico bilateral.
+paralelas são descartados). As contas mantêm o nome, então a estatística
+pode olhar contas específicas (ex.: as de uma quadrilha). Devolve o valor
+observado, a média e o desvio do nulo, o escore z e o p-valor empírico bilateral.
+
+### `null_model_tests` (função)
+
+```python
+def null_model_tests(graph: nx.DiGraph, statistics: dict[str, Callable[[nx.DiGraph], float]], n_samples: int=100, seed: int=0) -> dict[str, dict[str, float]]
+```
+
+`null_model_test` de várias estatísticas, sorteando cada grafo nulo uma vez só.
+
+Sortear o grafo é a parte cara numa rede grande; com várias estatísticas,
+todas são medidas nos mesmos grafos nulos. Devolve `{nome: resultado}`.
 
 ### `contingency_test` (função)
 
@@ -230,17 +246,37 @@ Fraudes entre as `k` contas de maior escore contra um sorteio de `k` contas.
 Sob a hipótese nula (o top-k é um sorteio), o nº de fraudes no top-k segue
 a distribuição hipergeométrica; p = P(X ≥ observado). `k` padrão: o nº de fraudes.
 
+### `pattern_tests` (função)
+
+```python
+def pattern_tests(features: pd.DataFrame, members: pd.DataFrame, reference: pd.Series, hypotheses: dict[str, list[tuple[str, str]]]) -> pd.DataFrame
+```
+
+Testa, para cada padrão de fraude, se as contas dele têm a marca prevista.
+
+`hypotheses` diz, por padrão, os atributos e o sentido da H1:
+`{"repasse": [("pass_through", "maior"), ("dwell_time_min", "menor")]}`.
+`members` vem de `patterns.pattern_members` (colunas `account_id` e
+`padrao`) e `reference` marca o grupo de comparação (as contas
+legítimas, ou um controle difícil como os comércios). O teste é o
+Mann-Whitney **unilateral** no sentido da hipótese. Holm corrige dentro de
+cada padrão (uma família = os atributos de um padrão). O delta de Cliff tem
+o sinal do sentido da H1, então positivo sempre quer dizer "como previsto".
+Padrões sem contas, ou com menos de 3, ficam de fora.
+
 ## Funções internas
 
 Usadas só dentro do módulo (o nome começa com `_`).
 
 - `def _precision_at_k(y: np.ndarray, scores: np.ndarray, k: int | None=None) -> float`: Fração de fraudes entre as `k` contas de maior escore (`k` padrão: nº de fraudes).
+- `def _z_score(observed: float, mean: float, std: float) -> float`: Escore z; com o nulo constante, 0 se o observado é igual a ele e ±infinito se não.
 
 ## Quem usa este módulo
 
 - [`app/explorador.py`](app.md)
 - [`scripts/01_dados/validar_realismo.py`](scripts.01_dados.md)
 - [`scripts/02_exploracao/inferencia_atributos.py`](scripts.02_exploracao.md)
+- [`scripts/02_exploracao/testes_por_padrao.py`](scripts.02_exploracao.md)
 - [`scripts/03_modelos/avaliar_modelos.py`](scripts.03_modelos.md)
 - [`scripts/04_avaliacao/avaliar_atributos.py`](scripts.04_avaliacao.md)
 - [`scripts/04_avaliacao/avaliar_cenarios.py`](scripts.04_avaliacao.md)
