@@ -180,7 +180,7 @@ sem PyTorch Geometric (dependência opcional: `pip install -e ".[gnn]"`):
 DOMINANT e 200 na GraphSAGE, fraudes com peso maior na perda. Nenhum ajuste fino ainda.
 
 **Onde é melhor.** A GraphSAGE com só os atributos tabulares chega perto do teto com todos
-os atributos feitos à mão (0,92 contra 0,99 no `realista`): a rede aprende a estrutura. O
+os atributos feitos à mão (0,88 contra 0,99 no `realista`, 10 sementes): a rede aprende a estrutura. O
 DOMINANT, sem rótulos, ainda fica abaixo do DBSCAN (ver [resultados, seção
 10](resultados.md)).
 

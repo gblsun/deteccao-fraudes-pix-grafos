@@ -145,7 +145,7 @@ def plano(rapido: bool, refazer: bool, saida: str, dados: str) -> list[tuple[str
     ]
     if gnn_disponivel():  # dependência opcional: pip install -e ".[gnn]"
         etapas.append(("gnn", "redes neurais para grafos (DOMINANT e GraphSAGE)",
-                       [py, "scripts/04_avaliacao/avaliar_gnn.py", "--sementes", poucas, "--saida", avaliacao]))
+                       [py, "scripts/04_avaliacao/avaliar_gnn.py", "--sementes", sementes, "--saida", avaliacao]))
         etapas.append(("gnn_rotulos", "GraphSAGE com poucos rótulos",
                        [py, "scripts/04_avaliacao/avaliar_gnn_rotulos.py", "--sementes", sementes,
                         "--saida", avaliacao]))

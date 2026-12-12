@@ -25,9 +25,11 @@ reunidas aqui).
 2. ~~**Sementes do relatório**~~: **feito em 12/12/2026.** As seções 1 e 2 dos
    [resultados](resultados.md) foram refeitas com 100 sementes e nenhuma conclusão mudou.
    Falta só o orientador confirmar o número (item 1).
-3. **Redes neurais para grafos**: instalar o extra `gnn` (o PyTorch não está no `.venv`),
-   rodar [`avaliar_gnn.py`](../scripts/04_avaliacao/avaliar_gnn.py) com 10 sementes (hoje 5)
-   e incluir DOMINANT e GraphSAGE na avaliação e na otimização.
+3. ~~**Redes neurais para grafos**~~: **feito em 12/12/2026.** PyTorch 2.15 (CPU) e
+   `torch_geometric` 2.8 instalados no `.venv`; [`avaliar_gnn.py`](../scripts/04_avaliacao/avaliar_gnn.py)
+   rodado com 10 sementes ([resultados, seção 10](resultados.md)); DOMINANT e GraphSAGE já
+   estavam na vitrine de modelos desde 12/10. Ficam de fora só da otimização de
+   hiperparâmetros, de propósito: cada treino leva minutos.
 4. **Cenários novos**: rodar `negativos_dificeis`, `quadrilhas_realistas` e `calibrado` em
    [`avaliar_cenarios.py`](../scripts/04_avaliacao/avaliar_cenarios.py); o
    `cenarios_resumo.csv` atual ainda não tem nenhum deles.
@@ -104,6 +106,9 @@ reunidas aqui).
 
 ## Feito desde a última atualização
 
+- [x] GNN com 10 sementes (seção 10 dos [resultados](resultados.md), 12/12/2026): as
+  conclusões se mantêm, e as vitórias da GraphSAGE sobre o Random Forest agora são
+  significativas (p de Holm 0,008).
 - [x] Seções 1 e 2 dos [resultados](resultados.md) refeitas com 100 sementes (12/12/2026);
   o `reproduzir_tudo.py` passou a usar 100 sementes e os mesmos três detectores nessas etapas.
 - [x] Integrar o branch local `local-2026-09-24` (29/09; [modelos, seção 10](modelos.md)).

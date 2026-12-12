@@ -378,35 +378,55 @@ contas não pontuam, porque no Pix o primeiro "bloco" é quase a rede legítima 
 
 ## 10. Redes neurais para grafos (GNN)
 
-Primeira avaliação de GNN, decidida na [reunião de 24/09](reunioes/2026-09-24.md)
-([`avaliar_gnn.py`](../scripts/04_avaliacao/avaliar_gnn.py), 5 sementes; ver
-[redes neurais para grafos](glossario/redes-neurais-para-grafos.md)). Duas perguntas
-diferentes:
+**Resumo:** sem rótulos, a GNN (DOMINANT) fica bem abaixo do DBSCAN. Com rótulos, a
+GraphSAGE aprende sozinha, a partir só dos atributos tabulares, quase tudo o que os
+atributos de grafo feitos à mão capturam. As duas coisas valem nas 10 sementes dos dois
+cenários.
 
-| AP média (5 sementes) | `sem_atalhos` | `realista` |
+Avaliação decidida na [reunião de 24/09](reunioes/2026-09-24.md)
+([`avaliar_gnn.py`](../scripts/04_avaliacao/avaliar_gnn.py), **10 sementes**,
+[`gnn_resumo.csv`](../reports/04_avaliacao/results/gnn_resumo.csv); ver
+[redes neurais para grafos](glossario/redes-neurais-para-grafos.md)). Duas perguntas
+diferentes: a GNN acha fraude **sem** gabarito (não supervisionada)? E, **com** gabarito,
+aprende algo que os atributos feitos à mão não dão?
+
+| AP média (10 sementes) | `sem_atalhos` | `realista` |
 |---|:---:|:---:|
 | *não supervisionados* | | |
-| completo, DBSCAN | 0,62 | 0,53 |
-| DOMINANT, atributos completos | 0,30 | 0,26 |
-| DOMINANT, atributos tabulares | 0,07 | 0,04 |
+| completo, DBSCAN | 0,63 | 0,50 |
+| DOMINANT, atributos completos | 0,35 | 0,25 |
+| DOMINANT, atributos tabulares | 0,12 | 0,04 |
 | *supervisionados (tetos, validação cruzada)* | | |
-| Random Forest, tabular | 0,94 | 0,66 |
-| **GraphSAGE, tabular** | **0,99** | **0,92** |
+| Random Forest, tabular | 0,92 | 0,65 |
+| **GraphSAGE, tabular** | **0,99** | **0,88** |
 | Random Forest, completo | 1,00 | 0,99 |
-| GraphSAGE, completo | 1,00 | 1,00 |
+| GraphSAGE, completo | 1,00 | 0,98 |
 
-* **Sem rótulos, a GNN não ajuda (ainda).** O autoencoder DOMINANT fica bem abaixo do
-  DBSCAN nas 5 sementes dos dois cenários. Reconstruir a rede inteira não isola uma
-  quadrilha pequena: o erro de reconstrução é dominado por contas normais atípicas.
+Ao acaso, a AP seria ~0,019 no `sem_atalhos` e ~0,006 no `realista`.
+
+* **Sem rótulos, a GNN não ajuda (ainda).** O autoencoder DOMINANT fica abaixo do DBSCAN em
+  19 das 20 combinações de cenário e semente: −0,28 de AP no `sem_atalhos` e −0,25 no
+  `realista` (p de Holm 0,008 nos dois). Reconstruir a rede inteira não isola uma quadrilha
+  pequena: o erro de reconstrução é dominado por contas normais atípicas.
 * **Com rótulos, a GNN aprende sozinha o que os atributos de grafo capturam.** Vendo só os
-  atributos tabulares, a GraphSAGE chega a 0,92 no `realista`, contra 0,66 do Random
-  Forest com os mesmos atributos (vence nas 5 sementes). É quase o teto com todos os
-  atributos feitos à mão (0,99), sem que nenhum deles tenha sido calculado.
-* Com todos os atributos, os dois tetos saturam (~1,00): não há espaço para a GNN mostrar
-  ganho.
-* **Estatística:** com 5 sementes, o menor p possível no Wilcoxon exato é 0,0625, e 0,25
-  depois de Holm; as vitórias de 5 em 5 são consistentes, mas não "significativas" por
-  construção. Para o relatório, vale rodar com 10 sementes (~35 min).
+  atributos tabulares, a GraphSAGE chega a 0,88 no `realista`, contra 0,65 do Random
+  Forest com os mesmos atributos (+0,24, vence nas 10 sementes, p de Holm 0,008). Fica
+  perto do teto com todos os atributos feitos à mão (0,99), sem que nenhum deles tenha sido
+  calculado, mas ainda abaixo dele (−0,11, 10 de 10 sementes).
+* Com todos os atributos, os dois tetos saturam (0,98 a 1,00) e empatam (p de Holm 0,72 no
+  `realista`): não há espaço para a GNN mostrar ganho.
+
+**O que mudou de 5 para 10 sementes (dezembro de 2026).** As médias mudaram no máximo 0,05
+(DOMINANT completo no `sem_atalhos`, 0,30 → 0,35) e nenhuma conclusão mudou. Com 5
+sementes, o menor p possível do Wilcoxon depois de Holm era 0,25, então nenhuma vitória
+podia ser "significativa"; com 10, as vitórias de 10 em 10 dão p = 0,008.
+
+**A GNN também está na vitrine de modelos.** A
+[`avaliar_modelos.py`](../scripts/03_modelos/avaliar_modelos.py) compara todos os modelos
+nas mesmas contas, com DOMINANT e GraphSAGE incluídos desde 12/10/2026 (10 sementes,
+[`modelos_resumo.csv`](../reports/03_modelos/results/modelos_resumo.csv)). O quadro é o
+mesmo: no `realista`, GraphSAGE 0,87, DOMINANT 0,26 e DBSCAN 0,49; no `calibrado`, o
+DOMINANT (0,14) empata com o DBSCAN (0,13), e os dois ficam muito abaixo dos supervisionados.
 
 ## 11. GNN com poucos rótulos: a vantagem da GraphSAGE não sobrevive
 
@@ -430,7 +450,7 @@ elas e a AP é medida **só nas contas restantes**
 
 * **A estrutura aprendida deixa de compensar.** Com os atributos tabulares, a GraphSAGE
   ainda fica um pouco acima do Random Forest (+0,02 a +0,07, vence em 6 ou 7 de 10
-  sementes, sem significância), mas longe do salto de 0,66 → 0,92 da seção 10. Com poucos
+  sementes, sem significância), mas longe do salto de 0,65 → 0,88 da seção 10. Com poucos
   exemplos de fraude, a rede não tem de onde aprender o padrão da vizinhança.
 * **Com todos os atributos, a GNN perde para o Random Forest** nos quatro casos (−0,10 a
   −0,31; perde em todas as sementes em três deles, p ≤ 0,016 com Holm). Os atributos de
@@ -619,7 +639,7 @@ No gerador padrão a coletora só recebe. Com o parâmetro, ela repassa ~90% do 
    com o detector soma até +0,19 de AP, enquanto a rede legítima não se partir em círculos
    pequenos e densos (seção 9).
 7. **Uma GNN supervisionada aprende a estrutura sozinha**: com só os atributos tabulares,
-   chega a 0,92 de AP no `realista`, contra 0,66 do Random Forest (seção 10). Sem rótulos,
+   chega a 0,88 de AP no `realista`, contra 0,65 do Random Forest (seção 10, 10 sementes). Sem rótulos,
    o autoencoder de grafo ainda não compete com os detectores.
 8. **Mas a vantagem da GNN depende de muitos rótulos**: com só 10% ou 25% das fraudes
    conhecidas, a GraphSAGE fica abaixo do Random Forest com todos os atributos e da
@@ -641,7 +661,7 @@ No gerador padrão a coletora só recebe. Com o parâmetro, ela repassa ~90% do 
    recuperação; e atributos temporais novos (rajadas de pagadores em minutos).
 4. Aprofundar a culpa por associação: propagação com decaimento no tempo, e um cenário em
    que as contestações chegam com atraso, como no MED real.
-5. GNN: rodar com 10 sementes; com poucos rótulos (seção 11), testar uma perda para
+5. GNN (já rodada com 10 sementes, seção 10): com poucos rótulos (seção 11), testar uma perda para
    aprendizado positivo e não rotulado e a GraphSAGE partindo do escore da propagação; e tentar um detector não supervisionado de grafo mais
    adequado a quadrilhas pequenas que o DOMINANT (por exemplo, contraste entre a conta e a
    vizinhança).

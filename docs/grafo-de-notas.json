@@ -7775,6 +7775,11 @@
   },
   {
    "de": "docs/resultados.md",
+   "para": "reports/03_modelos/results/modelos_resumo.csv",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "docs/resultados.md",
    "para": "reports/04_avaliacao/figures/atributos_ablacao.png",
    "tipo": "arquivo"
   },
@@ -7805,6 +7810,11 @@
   },
   {
    "de": "docs/resultados.md",
+   "para": "reports/04_avaliacao/results/gnn_resumo.csv",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "docs/resultados.md",
    "para": "reports/04_avaliacao/results/robustez_resumo.csv",
    "tipo": "arquivo"
   },
@@ -7826,6 +7836,11 @@
   {
    "de": "docs/resultados.md",
    "para": "scripts/02_exploracao/analisar_tipo_de_rede.py",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "docs/resultados.md",
+   "para": "scripts/03_modelos/avaliar_modelos.py",
    "tipo": "arquivo"
   },
   {
