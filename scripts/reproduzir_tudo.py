@@ -89,7 +89,7 @@ def plano(rapido: bool, refazer: bool, saida: str, dados: str) -> list[tuple[str
     detectores = ["--modelos", "isolation_forest", "dbscan", "local_outlier_factor", "--processos",
                   "1" if rapido else "8"]
     cenarios = ["base", "sem_horario", "sem_idade", "sem_atalhos", "sem_valor", "com_inativos", "realista",
-                "repasse_lento"]
+                "repasse_lento", "negativos_dificeis", "quadrilhas_realistas", "calibrado"]
     online = ["--cenarios", "realista", "--sementes", "1"] if rapido else ["--sementes", "3"]
     opcao_refazer = ["--refazer"] if refazer else []
     atributos = (Path(dados).parent / "processed" / "features.csv").as_posix()

@@ -7565,11 +7565,6 @@
   },
   {
    "de": "docs/proximos-passos.md",
-   "para": "scripts/04_avaliacao/avaliar_cenarios.py",
-   "tipo": "arquivo"
-  },
-  {
-   "de": "docs/proximos-passos.md",
    "para": "scripts/04_avaliacao/avaliar_gnn.py",
    "tipo": "arquivo"
   },
@@ -7751,6 +7746,11 @@
   {
    "de": "docs/resultados.md",
    "para": "docs/modelos.md",
+   "tipo": "nota"
+  },
+  {
+   "de": "docs/resultados.md",
+   "para": "docs/proximos-passos.md",
    "tipo": "nota"
   },
   {

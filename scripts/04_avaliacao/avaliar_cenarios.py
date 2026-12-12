@@ -18,9 +18,17 @@ Uso:
     python scripts/04_avaliacao/avaliar_cenarios.py --cenarios base realista --sementes 3
     python scripts/04_avaliacao/avaliar_cenarios.py --cenarios calibrado --modelos isolation_forest dbscan ecod
     python scripts/04_avaliacao/avaliar_cenarios.py --so-figuras    # redesenha as figuras sem rodar de novo
+    python scripts/04_avaliacao/avaliar_cenarios.py --cenarios calibrado --sementes 100 --acrescentar
+
+Com ``--acrescentar``, os cenários rodados entram ao lado dos que já estão nos CSVs de
+--saida, em vez de substituí-los: as execuções dos outros cenários são mantidas, e o
+resumo e as comparações são recalculados com todas. Serve para juntar um cenário novo
+sem refazer horas de rodada. Rode com as mesmas sementes e os mesmos modelos dos
+resultados salvos; o script recusa se forem diferentes.
 """
 
 import argparse
+import json
 import time
 from pathlib import Path
 
@@ -64,6 +72,8 @@ def main() -> None:
     parser.add_argument("--modelos", nargs="+", choices=sorted(DETECTORS), help="detectores (padrão: todos)")
     parser.add_argument("--processos", type=int, default=1, help="sementes rodando ao mesmo tempo (memória!)")
     parser.add_argument("--saida", default="reports/04_avaliacao")
+    parser.add_argument("--acrescentar", action="store_true",
+                        help="junta os cenários rodados aos já salvos em --saida, em vez de substituir tudo")
     parser.add_argument("--so-figuras", action="store_true",
                         help="não roda nada: redesenha as figuras a partir dos CSVs já salvos em --saida")
     args = parser.parse_args()
@@ -87,12 +97,16 @@ def main() -> None:
             parser.error(f"cenários desconhecidos: {', '.join(unknown)} (existem: {', '.join(scenarios)})")
         runs, summary, comparisons, effects = _evaluate(config, base, {n: scenarios[n] for n in names},
                                                         args.sementes, args.modelos, args.processos)
+        run_scenarios = {n: scenarios[n] for n in names}
+        if args.acrescentar and (results / "cenarios_execucoes.csv").exists():
+            runs, effects, names, run_scenarios = _append_to_saved(results, runs, effects, run_scenarios)
+            summary, comparisons = _summarize(runs)
         results.mkdir(parents=True, exist_ok=True)
         runs.to_csv(results / "cenarios_execucoes.csv", index=False)
         summary.to_csv(results / "cenarios_resumo.csv")
         comparisons.to_csv(results / "cenarios_comparacoes.csv", index=False)
         effects.to_csv(results / "cenarios_efeitos.csv", index=False)
-        save_metadata(results / "cenarios_meta.json", config, cenarios={n: scenarios[n] for n in names},
+        save_metadata(results / "cenarios_meta.json", config, cenarios=run_scenarios,
                       sementes=list(range(1, args.sementes + 1)), modelos=args.modelos or list(DETECTORS),
                       duracao_s=round(time.time() - began))
 
@@ -130,10 +144,7 @@ def _evaluate(config: dict, base, scenarios: dict[str, dict], n_seeds: int, mode
     runs = pd.concat(runs, ignore_index=True)
     first = ["cenario", "semente", "atributos", "modelo"]
     runs = runs[first + [c for c in runs.columns if c not in first]]
-    summary = pd.concat(
-        {m: summarize_runs(runs, m, by=["cenario"]) for m in REPEATED_METRICS}, names=["métrica"]
-    )
-    comparisons = compare_runs(runs, COMPARISONS, REPEATED_METRICS, by=["cenario"])
+    summary, comparisons = _summarize(runs)
     effects = (
         pd.concat(effects, ignore_index=True)
         .groupby(["cenario", "atributo"], sort=False)["delta de Cliff"]
@@ -142,6 +153,46 @@ def _evaluate(config: dict, base, scenarios: dict[str, dict], n_seeds: int, mode
     )
     effects["efeito"] = effects["delta_medio"].map(effect_size_label)
     return runs, summary, comparisons, effects
+
+
+def _summarize(runs: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Resumo (média e IC 95%) e comparações pareadas das execuções, por cenário.
+
+    A correção de Holm vale dentro de cada cenário, então recalcular com cenários a
+    mais não muda os p-valores dos que já estavam.
+    """
+    summary = pd.concat(
+        {m: summarize_runs(runs, m, by=["cenario"]) for m in REPEATED_METRICS}, names=["métrica"]
+    )
+    return summary, compare_runs(runs, COMPARISONS, REPEATED_METRICS, by=["cenario"])
+
+
+def _append_to_saved(results: Path, runs: pd.DataFrame, effects: pd.DataFrame, scenarios: dict):
+    """Junta as execuções e os efeitos novos aos salvos em ``results`` (opção ``--acrescentar``).
+
+    Um cenário rodado de novo substitui o antigo; os outros ficam como estavam, na ordem
+    em que já estavam, e os novos entram no fim. Recusa juntar se as sementes ou os
+    modelos forem diferentes dos salvos, porque aí as médias deixariam de ser comparáveis.
+    Devolve as execuções, os efeitos, a ordem dos cenários e o dicionário de cenários
+    para os metadados.
+    """
+    old_runs = pd.read_csv(results / "cenarios_execucoes.csv")
+    old_effects = pd.read_csv(results / "cenarios_efeitos.csv")
+    for column in ("semente", "modelo"):
+        old, new = set(old_runs[column]), set(runs[column])
+        if old != new:
+            raise SystemExit(f"--acrescentar: {column} diferentes dos resultados salvos "
+                             f"({sorted(old)} × {sorted(new)}); rode com os mesmos")
+    rerun = set(runs["cenario"])
+    kept = old_runs[~old_runs["cenario"].isin(rerun)]
+    names = list(dict.fromkeys([*kept["cenario"], *runs["cenario"]]))
+    merged_runs = pd.concat([kept, runs], ignore_index=True)
+    merged_effects = pd.concat([old_effects[~old_effects["cenario"].isin(rerun)], effects], ignore_index=True)
+    meta_path = results / "cenarios_meta.json"
+    saved = json.loads(meta_path.read_text(encoding="utf-8")).get("cenarios", {}) if meta_path.exists() else {}
+    merged = {n: saved.get(n, scenarios.get(n, {})) for n in names}
+    merged.update(scenarios)
+    return merged_runs, merged_effects, names, merged
 
 
 def _plot_metric(summary: pd.DataFrame, names: list, fraud_rate: pd.Series, path: Path, n: int) -> None:

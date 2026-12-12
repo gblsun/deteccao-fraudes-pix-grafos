@@ -62,6 +62,8 @@ meu_cenario:
 
 Nomes errados são recusados logo na leitura, antes de qualquer cálculo. Depois:
 `python scripts/04_avaliacao/avaliar_cenarios.py --cenarios base meu_cenario --sementes 3`.
+Para juntar o cenário novo aos resultados já salvos, sem refazer os outros, rode só ele com
+as mesmas sementes e os mesmos modelos dos salvos e acrescente `--acrescentar`.
 
 ## Mudar um parâmetro
 

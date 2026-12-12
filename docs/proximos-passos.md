@@ -30,9 +30,11 @@ reunidas aqui).
    rodado com 10 sementes ([resultados, seção 10](resultados.md)); DOMINANT e GraphSAGE já
    estavam na vitrine de modelos desde 12/10. Ficam de fora só da otimização de
    hiperparâmetros, de propósito: cada treino leva minutos.
-4. **Cenários novos**: rodar `negativos_dificeis`, `quadrilhas_realistas` e `calibrado` em
-   [`avaliar_cenarios.py`](../scripts/04_avaliacao/avaliar_cenarios.py); o
-   `cenarios_resumo.csv` atual ainda não tem nenhum deles.
+4. ~~**Cenários novos**~~: **feito em 12/12/2026** ([resultados, seção 2.7](resultados.md)).
+   Achado importante: no `calibrado`, os atributos de grafo sozinhos perdem para os
+   tabulares, e só os temporais se sustentam. **Novo passo:** testar por quê (seção 16,
+   item 10 dos resultados): ver quem ocupa o topo da fila no `calibrado` e se normalizar os
+   atributos pelo papel da conta devolve a vantagem do grafo. Levar isso à reunião (item 1).
 5. **Validação externa**: importar o AMLworld em `data/external/` ([data/README.md](../data/README.md)),
    rodar a etapa `externo` e repetir H8 lá, onde cada caso tem a tipologia rotulada.
 6. **Detecção conformal com FDR**: implementar o p-valor conformal com Benjamini-Hochberg
@@ -53,6 +55,10 @@ reunidas aqui).
     `alteracoes_nao_commitadas: false`) e começar a escrita do relatório científico.
 
 ## Para a próxima reunião
+
+- [ ] **O achado do `calibrado`** ([resultados, seção 2.7](resultados.md)): no cenário mais
+  próximo do Pix real, o grafo sozinho perde para o tabular e o melhor é o `temporal`
+  (AP 0,29, ~190 vezes o acaso). Isso qualifica a conclusão principal da pesquisa.
 
 - [ ] Respostas à [reunião de 01/10](reunioes/2026-10-01.md): falsos positivos com percentil
   100% (são comércios de verdade, C001118 e C000560), auditoria de papéis e modelos de
@@ -106,6 +112,9 @@ reunidas aqui).
 
 ## Feito desde a última atualização
 
+- [x] Cenários `negativos_dificeis`, `quadrilhas_realistas` e `calibrado` com 100 sementes
+  (12/12/2026), juntados aos 8 cenários pela nova opção `--acrescentar` do
+  `avaliar_cenarios.py`; o `reproduzir_tudo.py` passou a rodar os 11.
 - [x] GNN com 10 sementes (seção 10 dos [resultados](resultados.md), 12/12/2026): as
   conclusões se mantêm, e as vitórias da GraphSAGE sobre o Random Forest agora são
   significativas (p de Holm 0,008).

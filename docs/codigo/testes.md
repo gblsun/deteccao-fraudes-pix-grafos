@@ -249,6 +249,7 @@ Teste de fumaça: o pipeline completo roda de ponta a ponta num dataset pequeno.
 Testes de fumaça dos scripts de avaliação, num dataset minúsculo.
 
 - `test_avaliar_cenarios`
+- `test_avaliar_cenarios_acrescentar_junta_aos_salvos`
 - `test_avaliar_robustez`
 - `test_gerar_dataset_sorteia_semente_e_reproduz_com_seed`
 - `test_reproduzir_tudo_lista_as_etapas_em_ordem`

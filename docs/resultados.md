@@ -105,6 +105,13 @@ O gerador embute sinais "fáceis" por construção (ver "Limitações conhecidas
 | `com_inativos`  | (a partir do sem_atalhos) + 30% das pessoas quase não usam Pix  | 1,9%   |
 | `realista`      | + fraudes 3x mais raras                                         | 0,6%   |
 | `repasse_lento` | + laranjas esperam ~6 h de atividade (e não ~30 min) antes de repassar | 0,6% |
+| `negativos_dificeis` | (a partir do `realista`) + contas legítimas parecidas com fraude: comércios que pagam salário e fornecedor, vaquinhas, quem repassa o salário em poucas horas | 0,6% |
+| `quadrilhas_realistas` | (a partir do `realista`) + quadrilhas que se escondem melhor: metade das laranjas com histórico legítimo, quatro formas de lavagem, coletora que saca para corretora | 0,7% |
+| `calibrado` | tudo junto, com os números do Banco Central (valores, fração de Pix para empresas) e 10 mil pessoas em vez de 2 mil | 0,15% |
+
+Os três últimos são os **cenários de realismo**: cada um liga uma parte do que o gerador
+ainda simplificava, e o `calibrado` é o mais próximo do Pix real. Eles são discutidos no
+item 2.7.
 
 Com os golpes no horário comercial, os repasses também seguem o perfil horário: o atraso
 de cada repasse é contado num "relógio de atividade", que anda devagar de madrugada.
@@ -132,10 +139,14 @@ Todas as diferenças são significativas (p de Holm < 0,001):
 | `com_inativos`  | +0,20 (grafo 100/100)     | +0,18 (grafo 100/100)      |
 | `realista`      | +0,14 (grafo 100/100)     | +0,11 (grafo 93/100)       |
 | `repasse_lento` | +0,15 (grafo 100/100)     | +0,12 (grafo 95/100)       |
+| `negativos_dificeis` | +0,04 (grafo 98/100) | +0,01 (grafo 71/100)       |
+| `quadrilhas_realistas` | +0,12 (grafo 100/100) | +0,11 (grafo 95/100)     |
+| `calibrado`     | −0,05 (tabular 97/100)    | −0,06 (tabular 100/100)    |
 
 Com o DBSCAN, a idade da conta sozinha já basta para o tabular vencer, e sem o horário o
 tabular fica só um pouco à frente (−0,03). Com os dois atalhos desligados, o grafo vence
-com os dois detectores em **todos** os cenários seguintes.
+com os dois detectores em todos os cenários seguintes **até o `quadrilhas_realistas`**; no
+`calibrado`, a vantagem se inverte (item 2.7).
 
 **O que mudou de 10 para 100 sementes (dezembro de 2026).** Nenhuma conclusão mudou; as
 médias mudaram no máximo 0,03. Três detalhes ficaram mais precisos: no `base`, a pequena
@@ -150,8 +161,8 @@ o do [PageRank](glossario/pagerank.md) (ponderado pelo valor) de 0,73 para 0,14 
 0,40. O tabular cai de 0,24 para 0,15 (DBSCAN), mas o grafo quase não muda (0,43 → 0,41)
 e o `completo` com DBSCAN fica igual (0,61 → 0,62).
 
-**2.4. Juntar tudo é o mais robusto.** O `completo` com DBSCAN tem a maior AP em cinco dos
-oito cenários. As exceções são `com_inativos` (5º lugar) e `realista` (2º lugar), em que o
+**2.4. Juntar tudo é o mais robusto.** Nos oito primeiros cenários, o `completo` com DBSCAN
+tem a maior AP em cinco. As exceções são `com_inativos` (5º lugar) e `realista` (2º lugar), em que o
 `temporal` com Isolation Forest vence, e `repasse_lento`, em que empata com o `completo` no
 LOF (0,473 contra 0,474). Ele supera o tabular em todos os cenários; no `base`, por só
 +0,01. No `realista`, tem AP 0,52 [0,51; 0,53], cerca de 85 vezes o
@@ -170,6 +181,43 @@ Pix têm grau e k-núcleo baixos, como as contas de fraude. Com elas, o efeito d
 `out_degree` cai de −0,86 para −0,43, o do `core_number` de −0,93 para −0,72, e a
 intermediação (`betweenness`) deixa de separar os grupos (de −0,34 para ~0). O
 `grafo_avancado` com Isolation Forest cai de 0,59 para 0,44.
+
+**2.7. Nos cenários de realismo, só os atributos temporais se sustentam.** Os três
+cenários novos foram rodados em dezembro de 2026, com 100 sementes cada. AP média
+(Isolation Forest e DBSCAN; o acaso é a taxa de fraude, na última linha):
+
+| Atributos | `realista` | `negativos_dificeis` | `quadrilhas_realistas` | `calibrado` |
+|---|:---:|:---:|:---:|:---:|
+| tabular, DBSCAN | 0,11 | 0,06 | 0,09 | 0,08 |
+| grafo, DBSCAN | 0,22 | 0,07 | 0,21 | 0,02 |
+| completo, DBSCAN | 0,52 | 0,31 | 0,42 | 0,14 |
+| **temporal, Isolation Forest** | **0,59** | **0,58** | **0,63** | **0,29** |
+| *acaso* | *0,006* | *0,006* | *0,007* | *0,0015* |
+
+* **Contas legítimas parecidas com fraude derrubam o grafo.** No `negativos_dificeis`, a
+  AP do `grafo` com DBSCAN cai de 0,22 para 0,07 e a do `completo`, de 0,52 para 0,31. Os
+  comércios que pagam salário e as vaquinhas têm a mesma forma de leque que uma coletora ou
+  uma laranja. O grafo ainda vence o tabular, mas por quase nada (+0,01 no DBSCAN).
+* **Quadrilhas que se escondem melhor não mudam o quadro.** O `quadrilhas_realistas` fica
+  perto do `realista` em quase tudo (`completo` com DBSCAN: 0,42 contra 0,52), e o grafo
+  segue vencendo o tabular (+0,11 a +0,12, 95 a 100 de 100 sementes).
+* **No `calibrado`, a vantagem do grafo se inverte.** Os atributos de grafo sozinhos
+  ficam abaixo dos tabulares com os dois detectores (−0,05 e −0,06, tabular vence em 97 e
+  100 de 100 sementes) e mal passam do acaso (AP 0,02, contra 0,0015). O `completo` com
+  DBSCAN (0,14) ainda é cerca de 95 vezes o acaso, mas o melhor é o `temporal` com
+  Isolation Forest (0,29, cerca de 190 vezes o acaso).
+* **Por que, se os atributos de grafo continuam separando as fraudes?** No `calibrado`, o
+  delta de Cliff do PageRank (0,90), do `oddball_ew` (0,99) e do agrupamento (−0,89) é tão
+  grande quanto no `realista`. **Hipótese** (ainda não testada): numa rede de 10 mil contas
+  com fraude de 0,15%, há muito mais contas legítimas extremas (comércios grandes,
+  organizadores de vaquinha) do que fraudes, e um detector sem rótulos marca primeiro essas
+  contas. Cada atributo separa bem os grupos na média, mas o topo da fila fica cheio de
+  legítimas atípicas. Testar isso é um próximo passo
+  ([próximos passos](proximos-passos.md)).
+* **O que isso muda na conclusão:** "os grafos vencem quando os atalhos somem" vale até o
+  `quadrilhas_realistas`, mas não no cenário mais próximo do Pix real. Lá, o sinal mais
+  forte é o **tempo** (o dinheiro fica pouco na conta: δ = −0,97 no `calibrado`), e o
+  grafo ajuda só junto com os outros atributos.
 
 ### Quais atributos separam fraude de normal em cada cenário
 
@@ -623,8 +671,10 @@ No gerador padrão a coletora só recebe. Com o parâmetro, ela repassa ~90% do 
 ## 15. Conclusão parcial
 
 1. No dataset sintético, **a vantagem aparente dos atributos tabulares vinha de sinais que
-   o próprio gerador embute**. Sem esses atalhos, o grafo vence em todas as sementes e nos
-   dois detectores, e a combinação de todos os grupos é a mais robusta.
+   o próprio gerador embute**. Sem esses atalhos, o grafo vence o tabular nos dois detectores
+   e a combinação de todos os grupos é a mais robusta. **Exceção importante:** no
+   `calibrado`, o cenário mais próximo do Pix real, o grafo sozinho perde para o tabular, e
+   só os atributos temporais se sustentam (seção 2.7).
 2. **Grafo e tempo se complementam**: a estrutura denuncia intermediários e coletoras; o
    tempo de permanência denuncia as laranjas, que são as contas em que o dinheiro ainda
    pode ser bloqueado.
@@ -647,7 +697,7 @@ No gerador padrão a coletora só recebe. Com o parâmetro, ela repassa ~90% do 
    ainda é o melhor.
 9. **10 sementes bastavam para as conclusões**: com 1000, nenhuma muda de sentido, e o IC
    só encolhe como $1/\sqrt n$. Diferenças pequenas (~0,02 de AP) pedem ~70 a 100 sementes
-   (seção 12).
+   (seção 12). Por isso as seções 1 e 2 usam 100.
 10. **A rede Pix sintética não é livre de escala**: só os recebimentos têm cauda de lei de
     potência. A similaridade de cosseno acha mais contas fraudulentas parecidas que o
     Jaccard, e uma coletora que esvazia o dinheiro continua no topo do ranking (seção 13).
@@ -674,3 +724,7 @@ No gerador padrão a coletora só recebe. Com o parâmetro, ela repassa ~90% do 
    (seção 13).
 9. Coletora ativa: levar a conferência por papel (percentil das coletoras) para um script, e
    decidir se `collector_payouts` passa a valer no gerador padrão.
+10. Calibrado: testar a hipótese da seção 2.7, olhando quem está no topo da fila com os
+    atributos de grafo (comércios e organizadores de vaquinha?) com
+    `investigar_falsos_positivos.py`, e ver se normalizar os atributos pelo papel da conta
+    (pessoa ou comércio) devolve a vantagem do grafo.

@@ -70,6 +70,28 @@ def test_avaliar_cenarios(tmp_path):
         assert (tmp_path / "figures" / figure).stat().st_size > 0
 
 
+def test_avaliar_cenarios_acrescentar_junta_aos_salvos(tmp_path):
+    (tmp_path / "config.yaml").write_text(CONFIG, encoding="utf-8")
+    (tmp_path / "cenarios.yaml").write_text(SCENARIOS, encoding="utf-8")
+    common = ("--config", str(tmp_path / "config.yaml"), "--arquivo-cenarios", str(tmp_path / "cenarios.yaml"),
+              "--sementes", "2", "--saida", str(tmp_path))
+    _run("avaliar_cenarios.py", *common, "--cenarios", "base")
+    first = pd.read_csv(tmp_path / "results" / "cenarios_execucoes.csv")
+    _run("avaliar_cenarios.py", *common, "--cenarios", "dificil", "--acrescentar")
+
+    runs = pd.read_csv(tmp_path / "results" / "cenarios_execucoes.csv")
+    assert list(dict.fromkeys(runs["cenario"])) == ["base", "dificil"]
+    kept = runs[runs["cenario"] == "base"].reset_index(drop=True)
+    pd.testing.assert_frame_equal(kept, first, check_dtype=False)
+    assert set(pd.read_csv(tmp_path / "results" / "cenarios_comparacoes.csv")["cenario"]) == {"base", "dificil"}
+    assert set(pd.read_csv(tmp_path / "results" / "cenarios_efeitos.csv")["cenario"]) == {"base", "dificil"}
+    _check_metadata(tmp_path / "results" / "cenarios_meta.json", cenarios={"base", "dificil"})
+
+    with pytest.raises(subprocess.CalledProcessError):
+        _run("avaliar_cenarios.py", *common[:-3], "3", "--saida", str(tmp_path), "--cenarios", "dificil",
+             "--acrescentar")
+
+
 def test_avaliar_robustez(tmp_path):
     (tmp_path / "config.yaml").write_text(CONFIG, encoding="utf-8")
     _run("avaliar_robustez.py", "--config", str(tmp_path / "config.yaml"), "--sementes", "2", "--saida", str(tmp_path))

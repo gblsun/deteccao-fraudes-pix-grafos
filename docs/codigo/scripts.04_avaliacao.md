@@ -75,6 +75,13 @@ Uso:
     python scripts/04_avaliacao/avaliar_cenarios.py --cenarios base realista --sementes 3
     python scripts/04_avaliacao/avaliar_cenarios.py --cenarios calibrado --modelos isolation_forest dbscan ecod
     python scripts/04_avaliacao/avaliar_cenarios.py --so-figuras    # redesenha as figuras sem rodar de novo
+    python scripts/04_avaliacao/avaliar_cenarios.py --cenarios calibrado --sementes 100 --acrescentar
+
+Com `--acrescentar`, os cenários rodados entram ao lado dos que já estão nos CSVs de
+--saida, em vez de substituí-los: as execuções dos outros cenários são mantidas, e o
+resumo e as comparações são recalculados com todas. Serve para juntar um cenário novo
+sem refazer horas de rodada. Rode com as mesmas sementes e os mesmos modelos dos
+resultados salvos; o script recusa se forem diferentes.
 
 **Opções de linha de comando**
 
@@ -87,12 +94,15 @@ Uso:
 | `--modelos` | — | detectores (padrão: todos) |
 | `--processos` | `1` | sementes rodando ao mesmo tempo (memória!) |
 | `--saida` | `'reports/04_avaliacao'` |  |
+| `--acrescentar` | desligada | junta os cenários rodados aos já salvos em --saida, em vez de substituir tudo |
 | `--so-figuras` | desligada | não roda nada: redesenha as figuras a partir dos CSVs já salvos em --saida |
 
 **Funções**
 
 - `def main() -> None`: Ponto de entrada: lê os argumentos da linha de comando e roda o script (ver a docstring do módulo).
 - `def _evaluate(config: dict, base, scenarios: dict[str, dict], n_seeds: int, models: list[str] | None=None, processes: int=1)`: Roda cada cenário com `n_seeds` sementes; devolve execuções, resumo, comparações e efeitos.
+- `def _summarize(runs: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]`: Resumo (média e IC 95%) e comparações pareadas das execuções, por cenário.
+- `def _append_to_saved(results: Path, runs: pd.DataFrame, effects: pd.DataFrame, scenarios: dict)`: Junta as execuções e os efeitos novos aos salvos em `results` (opção `--acrescentar`).
 - `def _plot_metric(summary: pd.DataFrame, names: list, fraud_rate: pd.Series, path: Path, n: int) -> None`: Matriz conjunto de atributos × cenário da média da métrica, um painel por modelo.
 - `def _plot_effects(effects: pd.DataFrame, names: list, path: Path) -> None`: Matriz atributo × cenário do delta de Cliff médio (> 0: maior nas contas fraudulentas).
 
