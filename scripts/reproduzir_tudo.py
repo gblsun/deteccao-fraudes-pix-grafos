@@ -83,6 +83,13 @@ def plano(rapido: bool, refazer: bool, saida: str, dados: str) -> list[tuple[str
     py = sys.executable
     sementes = "2" if rapido else "10"
     poucas = "2" if rapido else "5"
+    # seções 1 e 2 dos resultados: 100 sementes (docs/resultados.md, seção 12) e os três
+    # detectores que elas comparam, para os números refeitos baterem com os publicados
+    relatorio = "2" if rapido else "100"
+    detectores = ["--modelos", "isolation_forest", "dbscan", "local_outlier_factor", "--processos",
+                  "1" if rapido else "8"]
+    cenarios = ["base", "sem_horario", "sem_idade", "sem_atalhos", "sem_valor", "com_inativos", "realista",
+                "repasse_lento"]
     online = ["--cenarios", "realista", "--sementes", "1"] if rapido else ["--sementes", "3"]
     opcao_refazer = ["--refazer"] if refazer else []
     atributos = (Path(dados).parent / "processed" / "features.csv").as_posix()
@@ -117,10 +124,11 @@ def plano(rapido: bool, refazer: bool, saida: str, dados: str) -> list[tuple[str
         ("experimento", "uma rodada completa",
          [py, "scripts/03_modelos/rodar_experimento.py", "--dados", dados, "--atributos", atributos,
           "--saida", modelos]),
-        ("robustez", f"robustez ({sementes} sementes)",
-         [py, "scripts/04_avaliacao/avaliar_robustez.py", "--sementes", sementes, "--saida", avaliacao]),
-        ("cenarios", "cenários de dificuldade",
-         [py, "scripts/04_avaliacao/avaliar_cenarios.py", "--sementes", sementes, "--saida", avaliacao]),
+        ("robustez", f"robustez ({relatorio} sementes)",
+         [py, "scripts/04_avaliacao/avaliar_robustez.py", "--sementes", relatorio, *detectores, "--saida", avaliacao]),
+        ("cenarios", f"cenários de dificuldade ({relatorio} sementes)",
+         [py, "scripts/04_avaliacao/avaliar_cenarios.py", "--sementes", relatorio, "--cenarios", *cenarios,
+          *detectores, "--saida", avaliacao]),
         ("online", "detecção a tempo",
          [py, "scripts/04_avaliacao/avaliar_deteccao_online.py", *online, "--saida", avaliacao, *opcao_refazer]),
         ("atributos", "ablação e teto supervisionado",

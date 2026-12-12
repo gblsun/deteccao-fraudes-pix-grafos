@@ -22,9 +22,9 @@ reunidas aqui).
    os [slides de H8](anexos/IC_H8_testes_por_padrao.pdf), as seções 10 a 13 dos
    [resultados](resultados.md) e a pergunta sobre a configuração otimizada (seção
    "Para a próxima reunião", abaixo).
-2. **Sementes do relatório**: com a decisão da reunião (proposta: 100), refazer as seções 1
-   e 2 dos [resultados](resultados.md); o número de cada comparação sai de
-   `reports/04_avaliacao/results/sementes_pareadas.csv`.
+2. ~~**Sementes do relatório**~~: **feito em 12/12/2026.** As seções 1 e 2 dos
+   [resultados](resultados.md) foram refeitas com 100 sementes e nenhuma conclusão mudou.
+   Falta só o orientador confirmar o número (item 1).
 3. **Redes neurais para grafos**: instalar o extra `gnn` (o PyTorch não está no `.venv`),
    rodar [`avaliar_gnn.py`](../scripts/04_avaliacao/avaliar_gnn.py) com 10 sementes (hoje 5)
    e incluir DOMINANT e GraphSAGE na avaliação e na otimização.
@@ -58,8 +58,9 @@ reunidas aqui).
 - [ ] Anotações da [reunião de 24/09](reunioes/2026-09-24.md) já resolvidas: tipo de rede
   (só os recebimentos têm lei de potência), cosseno × Jaccard e coletora ativa
   ([resultados, seção 13](resultados.md)).
-- [ ] **Quantas sementes usar**: proposta de 10 para explorar e **100 nos números do
-  relatório**, com o número exato pela análise de poder. Argumento no
+- [ ] **Confirmar as 100 sementes**: já adotadas nas seções 1 e 2 (12/12/2026). Mostrar que
+  as médias mudaram no máximo 0,03 em relação às 10 sementes e que só diferenças pequenas
+  (≈ 0,01 a 0,03) mudaram de "não significativa" para "significativa". Argumento no
   [diário de 29/09](diario/2026-09-29.md) e em [resultados, seção 12](resultados.md).
 - [ ] Seções 10 e 11 dos [resultados](resultados.md): a GNN só compensa com muitos rótulos;
   com poucas contestações, a propagação de risco ainda é melhor.
@@ -103,6 +104,8 @@ reunidas aqui).
 
 ## Feito desde a última atualização
 
+- [x] Seções 1 e 2 dos [resultados](resultados.md) refeitas com 100 sementes (12/12/2026);
+  o `reproduzir_tudo.py` passou a usar 100 sementes e os mesmos três detectores nessas etapas.
 - [x] Integrar o branch local `local-2026-09-24` (29/09; [modelos, seção 10](modelos.md)).
 - [x] Rodar [`avaliar_modelos.py`](../scripts/03_modelos/avaliar_modelos.py) e incluí-lo no
   `reproduzir_tudo.py` (`reports/03_modelos/results/modelos_resumo.csv`, 10 sementes).

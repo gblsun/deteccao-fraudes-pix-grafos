@@ -94,8 +94,8 @@ do número de contas: 7 MB com 2.142 contas, ~4 GB com 50 mil, ~16 GB com 100 mi
 que concorda com o DBSCAN em 97,6% das contas; o escore não muda, então **AP e
 precision@k ficam idênticas**. Aumente `max_exact` se tiver RAM sobrando.
 
-**Onde ele é melhor.** Com muitos atributos combinados (`completo`: AP 0,78 no cenário
-base e 0,50 no realista), e é o melhor dos dois na maioria dos cenários.
+**Onde ele é melhor.** Com muitos atributos combinados (`completo`: AP 0,77 no cenário
+base e 0,52 no realista, em 100 sementes), e é o melhor dos dois na maioria dos cenários.
 
 ## 4. [Local Outlier Factor — LOF](glossario/lof.md) (não supervisionado)
 
@@ -106,10 +106,10 @@ anômala, se seus vizinhos também estiverem espalhados.
 
 **Configuração** (`modelos.local_outlier_factor`): `n_neighbors: 20`.
 
-**Resultado.** Foi o terceiro detector avaliado nos mesmos estudos (10 sementes,
+**Resultado.** Foi o terceiro detector avaliado nos mesmos estudos (100 sementes,
 [`avaliar_robustez.py`](../scripts/mapa-dos-scripts.md) e
 [`avaliar_cenarios.py`](../scripts/mapa-dos-scripts.md)), e **não superou os outros dois em
-nenhum cenário**. No cenário base, `tabular` é o melhor conjunto para ele (AP 0,51,
+nenhum cenário**: no máximo empata com o DBSCAN no `repasse_lento` (`completo`, AP 0,47). No cenário base, `tabular` é o melhor conjunto para ele (AP 0,51,
 comparável ao DBSCAN antes do ajuste dos atalhos), mas nos conjuntos de grafo ele fica bem
 abaixo (`grafo`: 0,06; `grafo_avancado`: 0,08) — justamente onde o DBSCAN e o Isolation
 Forest se destacam. A causa provável: em vários conjuntos, sobretudo o `temporal`, há

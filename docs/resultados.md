@@ -25,46 +25,72 @@ e [`configs/cenarios.yaml`](../configs/cenarios.yaml).
   para "empurrar" para baixo do ranking.
 * **[Precision@k](glossario/precision-at-k.md)**: das *k* contas mais suspeitas (*k* = nº
   de fraudes reais), que fração é fraude.
-* **Testes pareados**: a mesma semente é avaliada pelas duas abordagens. Com 10 sementes e
-  10 comparações por métrica, o menor p de [Wilcoxon](glossario/teste-de-wilcoxon-pareado.md)
-  ajustado por [Holm](glossario/correcao-de-holm.md) é ≈ 0,02. Esse valor quer dizer que
-  **todas** as sementes apontaram para o mesmo lado.
+* **Testes pareados**: a mesma semente é avaliada pelas duas abordagens, e o
+  [Wilcoxon](glossario/teste-de-wilcoxon-pareado.md) ajustado por
+  [Holm](glossario/correcao-de-holm.md) diz se a diferença é maior do que o acaso
+  explicaria. "Vence em 58/100" quer dizer que a primeira abordagem teve AP maior em 58
+  das 100 sementes.
+* **Quantas sementes.** As seções 1 e 2 usam **100 sementes**, o número escolhido para o
+  relatório ([seção 12](#12-quantas-sementes-bastam-a-ap-média-com-10-100-500-e-1000)); as
+  outras seções ainda usam de 5 a 10. Com 100 sementes, até uma diferença de 0,01 de AP
+  pode dar p < 0,05. Por isso, **olhe o tamanho da diferença antes do p**: uma diferença
+  "significativa" de 0,01 não muda nenhuma conclusão.
 
 ## 1. Cenário base: o tabular parece bastar
 
-Average precision média em 10 sementes, com IC 95% ([`robustez_resumo.csv`](../reports/04_avaliacao/results/robustez_resumo.csv)):
+**Resumo:** no cenário base, os atributos de grafo sozinhos ficam abaixo dos tabulares, e
+juntar tudo (`completo`) ganha do tabular por pouco. A seção 2 mostra que essa vantagem do
+tabular vem de atalhos do gerador.
+
+Average precision média em **100 sementes**, com IC 95%
+([`robustez_resumo.csv`](../reports/04_avaliacao/results/robustez_resumo.csv)). Ao acaso,
+a AP seria ~0,019, a taxa de fraude:
 
 | Atributos        | Isolation Forest     | DBSCAN               |
 |------------------|----------------------|----------------------|
-| tabular          | 0,39 [0,34; 0,44]    | 0,76 [0,72; 0,79]    |
-| grafo            | 0,35 [0,31; 0,39]    | 0,44 [0,40; 0,48]    |
-| combinado        | 0,38 [0,35; 0,42]    | 0,71 [0,68; 0,73]    |
-| temporal         | 0,55 [0,51; 0,59]    | 0,48 [0,46; 0,51]    |
-| grafo_avancado   | 0,61 [0,58; 0,65]    | 0,58 [0,54; 0,62]    |
-| completo         | 0,58 [0,52; 0,63]    | **0,78** [0,76; 0,79] |
+| tabular          | 0,39 [0,37; 0,40]    | 0,76 [0,75; 0,77]    |
+| grafo            | 0,36 [0,35; 0,37]    | 0,43 [0,42; 0,45]    |
+| combinado        | 0,38 [0,37; 0,39]    | 0,71 [0,70; 0,71]    |
+| temporal         | 0,56 [0,55; 0,56]    | 0,50 [0,49; 0,51]    |
+| grafo_avancado   | 0,59 [0,58; 0,60]    | 0,57 [0,56; 0,58]    |
+| completo         | 0,56 [0,55; 0,58]    | **0,77** [0,76; 0,77] |
 
 Olhando só para este cenário, a conclusão seria que **os grafos não ajudam**:
 
-* com o DBSCAN, os atributos de grafo ficam 0,32 abaixo dos tabulares (tabular vence nas
-  10 sementes), e somar grafo ao tabular (`combinado`) até **piora** o resultado (−0,05);
-* o conjunto `completo` não é significativamente melhor que o tabular (+0,02,
-  IC [−0,01; 0,05], p = 0,46).
+* com o DBSCAN, os atributos de grafo ficam 0,32 abaixo dos tabulares (o tabular vence nas
+  100 sementes), e somar grafo ao tabular (`combinado`) até **piora** o resultado (−0,05,
+  tabular vence em 92/100);
+* o conjunto `completo` ganha do tabular por só +0,01 (IC [0,005; 0,023], vence em 58/100,
+  p = 0,009). É estatisticamente real, mas pequeno demais para importar.
 
 Duas exceções já aparecem: os atributos estruturais avançados
 ([k-núcleo](glossario/k-nucleo.md), [OddBall](glossario/egonet-e-oddball.md),
 [participação](glossario/coeficiente-de-participacao.md)) melhoram muito os de grafo
-clássicos (+0,27 no [Isolation Forest](glossario/isolation-forest.md) e +0,14 no
-[DBSCAN](glossario/dbscan-e-k-distance.md), 10 de 10 sementes), e com o Isolation Forest o
-`completo` supera o tabular (+0,19).
+clássicos (+0,23 no [Isolation Forest](glossario/isolation-forest.md) e +0,13 no
+[DBSCAN](glossario/dbscan-e-k-distance.md), 100 de 100 sementes), e com o Isolation Forest o
+`completo` supera o tabular (+0,18, 99 de 100 sementes).
+
+**O que mudou de 10 para 100 sementes (dezembro de 2026).** As médias mudaram no máximo
+0,03 e **nenhuma conclusão mudou**. Os intervalos de confiança ficaram cerca de três vezes
+mais estreitos. Duas diferenças pequenas, que com 10 sementes não eram significativas,
+passaram a ser: `completo − tabular` no DBSCAN (+0,01; antes +0,02, p = 0,46) e
+`grafo − tabular` no Isolation Forest (−0,03; antes −0,04, n.s.). É o efeito previsto na
+seção 12: com sementes de sobra, diferenças irrelevantes viram "significativas".
 
 **Sobre o terceiro detector.** Um [LOF](glossario/lof.md) também foi avaliado nos mesmos
 estudos (todas as seções abaixo continuam comparando só Isolation Forest e DBSCAN, que
-sustentam as conclusões). Ele nunca superou os outros dois em nenhum cenário — seu melhor
-resultado é AP 0,51 com `tabular` no cenário base, e cai para 0,06–0,08 nos conjuntos de
-grafo. Os números completos e a hipótese para o desempenho fraco estão em
+sustentam as conclusões). Ele só alcança os outros dois nos cenários
+mais difíceis, com o `completo`: AP 0,51 no `realista` e 0,47 no `repasse_lento`, empatado
+com o DBSCAN. No cenário base, seu melhor é AP 0,51 com `tabular`, e ele cai para 0,06–0,08
+nos conjuntos de grafo. Os números completos e a hipótese para o desempenho fraco estão em
 [modelos.md](modelos.md#4-local-outlier-factor--lof-não-supervisionado).
 
 ## 2. Cenários de dificuldade: a vantagem do tabular vinha dos atalhos do gerador
+
+**Resumo:** quando os sinais "fáceis" que o gerador embute são desligados, o tabular desaba
+e os atributos de grafo quase não mudam. A partir do cenário `sem_atalhos`, o grafo ganha
+do tabular com os dois detectores. Todos os números desta seção usam **100 sementes por
+cenário**.
 
 O gerador embute sinais "fáceis" por construção (ver "Limitações conhecidas" em
 [`data/README.md`](../data/README.md)). Cada cenário desliga parte deles:
@@ -86,54 +112,64 @@ de cada repasse é contado num "relógio de atividade", que anda devagar de madr
 ![Average precision por cenário](../reports/04_avaliacao/figures/cenarios_average_precision.png)
 
 **2.1. O desempenho do tabular desaba quando os atalhos somem.** Com o DBSCAN, a AP do
-tabular cai de 0,76 (`base`) para 0,45 sem o horário, 0,59 sem a idade, 0,25 sem os dois,
-0,13 com pessoas inativas e 0,09 no `realista`. Os atributos de grafo quase não mudam
+tabular cai de 0,76 (`base`) para 0,46 sem o horário, 0,59 sem a idade, 0,24 sem os dois,
+0,15 com pessoas inativas e 0,11 no `realista`. Os atributos de grafo quase não mudam
 nos quatro primeiros cenários (0,43 a 0,44). Em `sem_idade` eles são **idênticos** aos
 do `base`, porque só a idade das contas muda e os Pix são os mesmos.
 
-**2.2. A comparação tabular × grafo se inverte.** Diferença de AP `grafo − tabular`
-([`cenarios_comparacoes.csv`](../reports/04_avaliacao/results/cenarios_comparacoes.csv)):
+**2.2. A comparação tabular × grafo se inverte.** Diferença de AP `grafo − tabular`, e em
+quantas das 100 sementes o lado que ganhou na média venceu
+([`cenarios_comparacoes.csv`](../reports/04_avaliacao/results/cenarios_comparacoes.csv)).
+Todas as diferenças são significativas (p de Holm < 0,001):
 
-| Cenário         | Isolation Forest        | DBSCAN                  |
-|-----------------|-------------------------|-------------------------|
-| `base`          | −0,04 (n.s.)            | −0,32 (tabular 10/10)   |
-| `sem_horario`   | +0,18 (grafo 10/10)     | −0,02 (n.s.)            |
-| `sem_idade`     | +0,12 (grafo 10/10)     | −0,15 (tabular 10/10)   |
-| `sem_atalhos`   | +0,28 (grafo 10/10)     | +0,19 (grafo 10/10)     |
-| `sem_valor`     | +0,24 (grafo 10/10)     | +0,26 (grafo 10/10)     |
-| `com_inativos`  | +0,22 (grafo 10/10)     | +0,21 (grafo 10/10)     |
-| `realista`      | +0,13 (grafo 10/10)     | +0,10 (grafo 10/10)     |
-| `repasse_lento` | +0,13 (grafo 10/10)     | +0,11 (grafo 10/10)     |
+| Cenário         | Isolation Forest          | DBSCAN                     |
+|-----------------|---------------------------|----------------------------|
+| `base`          | −0,03 (tabular 69/100)    | −0,32 (tabular 100/100)    |
+| `sem_horario`   | +0,16 (grafo 100/100)     | −0,03 (tabular 66/100)     |
+| `sem_idade`     | +0,14 (grafo 100/100)     | −0,16 (tabular 96/100)     |
+| `sem_atalhos`   | +0,27 (grafo 100/100)     | +0,19 (grafo 100/100)      |
+| `sem_valor`     | +0,23 (grafo 100/100)     | +0,26 (grafo 100/100)      |
+| `com_inativos`  | +0,20 (grafo 100/100)     | +0,18 (grafo 100/100)      |
+| `realista`      | +0,14 (grafo 100/100)     | +0,11 (grafo 93/100)       |
+| `repasse_lento` | +0,15 (grafo 100/100)     | +0,12 (grafo 95/100)       |
 
-Com o DBSCAN, a idade da conta sozinha já basta para o tabular vencer, e sem o horário os
-dois empatam. Com os dois atalhos desligados, o grafo vence em todas as sementes, com os
-dois detectores, em **todos** os cenários seguintes.
+Com o DBSCAN, a idade da conta sozinha já basta para o tabular vencer, e sem o horário o
+tabular fica só um pouco à frente (−0,03). Com os dois atalhos desligados, o grafo vence
+com os dois detectores em **todos** os cenários seguintes.
+
+**O que mudou de 10 para 100 sementes (dezembro de 2026).** Nenhuma conclusão mudou; as
+médias mudaram no máximo 0,03. Três detalhes ficaram mais precisos: no `base`, a pequena
+vantagem do tabular com Isolation Forest (−0,03) passou a ser significativa; no
+`sem_horario` com DBSCAN, o que era empate virou uma vantagem pequena do tabular (−0,03,
+antes −0,02 n.s.); e no `realista` e no `repasse_lento` com DBSCAN, o grafo vence em 93 e
+95 das 100 sementes, e não em todas, como as 10 sementes sugeriam.
 
 **2.3. O valor inflado dos golpes não explica a vantagem do grafo.** No `sem_valor`, os
-atributos de valor perdem o sinal: o efeito de `amount_received` vai de 0,76 para −0,07,
-o do [PageRank](glossario/pagerank.md) (ponderado pelo valor) de 0,73 para 0,15 e o do `oddball_ew` de 0,94 para
-0,39. O tabular cai de 0,25 para 0,15 (DBSCAN), mas o grafo quase não muda (0,43 → 0,41)
-e o `completo` com DBSCAN fica igual (0,63 → 0,64).
+atributos de valor perdem o sinal: o efeito de `amount_received` vai de 0,75 para −0,10,
+o do [PageRank](glossario/pagerank.md) (ponderado pelo valor) de 0,73 para 0,14 e o do `oddball_ew` de 0,94 para
+0,40. O tabular cai de 0,24 para 0,15 (DBSCAN), mas o grafo quase não muda (0,43 → 0,41)
+e o `completo` com DBSCAN fica igual (0,61 → 0,62).
 
-**2.4. Juntar tudo é o mais robusto.** O `completo` com DBSCAN tem a maior AP em seis dos
+**2.4. Juntar tudo é o mais robusto.** O `completo` com DBSCAN tem a maior AP em cinco dos
 oito cenários. As exceções são `com_inativos` (5º lugar) e `realista` (2º lugar), em que o
-`temporal` com Isolation Forest vence. Ele supera o tabular em todos os cenários, exceto
-no `base` (onde empata). No `realista`, tem AP 0,50 [0,45; 0,55], cerca de 80 vezes o
-acaso, e precision@k 0,55.
+`temporal` com Isolation Forest vence, e `repasse_lento`, em que empata com o `completo` no
+LOF (0,473 contra 0,474). Ele supera o tabular em todos os cenários; no `base`, por só
++0,01. No `realista`, tem AP 0,52 [0,51; 0,53], cerca de 85 vezes o
+acaso (0,006), e precision@k 0,56: das contas no topo da fila, mais da metade é fraude.
 
 **2.5. Os atributos temporais são fortes, mas dependem do repasse rápido.** O conjunto
 `temporal` ([tempo de permanência](glossario/tempo-de-permanencia.md) do dinheiro e pico
 diário de pagadores) é o mais estável
-nos sete primeiros cenários (Isolation Forest: AP de 0,55 a 0,61) e o melhor sozinho no
+nos sete primeiros cenários (Isolation Forest: AP de 0,56 a 0,62) e o melhor sozinho no
 `realista` (0,59). Quando as laranjas esperam ~6 h, cai para 0,41. Mesmo assim, o tempo de
-permanência continua separando bem (δ = −0,77): 6 h ainda é rápido perto das pessoas
+permanência continua separando bem (δ = −0,75): 6 h ainda é rápido perto das pessoas
 comuns, que passam dias sem repassar.
 
 **2.6. Contas inativas também afetam os atributos de grafo.** Pessoas que quase não usam
 Pix têm grau e k-núcleo baixos, como as contas de fraude. Com elas, o efeito do
-`out_degree` cai de −0,86 para −0,45, o do `core_number` de −0,93 para −0,73, e a
-intermediação (`betweenness`) deixa de separar os grupos (de −0,31 para ~0). O
-`grafo_avancado` com Isolation Forest cai de 0,63 para 0,47.
+`out_degree` cai de −0,86 para −0,43, o do `core_number` de −0,93 para −0,72, e a
+intermediação (`betweenness`) deixa de separar os grupos (de −0,34 para ~0). O
+`grafo_avancado` com Isolation Forest cai de 0,59 para 0,44.
 
 ### Quais atributos separam fraude de normal em cada cenário
 
@@ -142,9 +178,9 @@ intermediação (`betweenness`) deixa de separar os grupos (de −0,31 para ~0).
 
 ![Delta de Cliff por cenário](../reports/04_avaliacao/figures/cenarios_efeitos.png)
 
-* `night_ratio` (0,63 → −0,09) e `account_age_days` (−0,72 → 0,02) perdem o efeito
+* `night_ratio` (0,67 → −0,11) e `account_age_days` (−0,71 → −0,02) perdem o efeito
   exatamente nos cenários que desligam o atalho correspondente. Isso confirma que esses
-  sinais eram construídos. No `repasse_lento`, o `night_ratio` fica em 0,03: o cenário
+  sinais eram construídos. No `repasse_lento`, o `night_ratio` fica em 0,00: o cenário
   mede só o efeito da demora.
 * Separam bem (|δ| ≥ 0,47) em **todos** os cenários: `clustering` (≈ −0,9),
   `avg_neighbor_degree`, `core_number`, `oddball_en` e `dwell_time_min`. O
@@ -412,8 +448,8 @@ elas e a AP é medida **só nas contas restantes**
 
 ## 12. Quantas sementes bastam? A AP média com 10, 100, 500 e 1000
 
-Pedido da [reunião de 24/09](reunioes/2026-09-24.md): as seções 1 e 2 usam 10 sementes por
-chave (atributos, modelo). O cenário `base` foi repetido com **1000 sementes**
+Pedido da [reunião de 24/09](reunioes/2026-09-24.md): as seções 1 e 2 usavam 10 sementes por
+chave (atributos, modelo); desde dezembro de 2026 usam 100, pela recomendação no fim desta seção. O cenário `base` foi repetido com **1000 sementes**
 ([`avaliar_sementes.py`](../scripts/04_avaliacao/avaliar_sementes.py), 4 processos, ~2 h;
 [`sementes_convergencia.csv`](../reports/04_avaliacao/results/sementes_convergencia.csv),
 [`sementes_sorteios.csv`](../reports/04_avaliacao/results/sementes_sorteios.csv) e
@@ -462,10 +498,11 @@ chave (atributos, modelo). O cenário `base` foi repetido com **1000 sementes**
   sintético, mas não chega mais perto do Pix real; para isso servem os cenários (seção 2) e
   a validação externa (seção 8).
 
-**Recomendação** (a levar ao orientador): 10 sementes para explorar ideias, **100 nos
-números do relatório** (IC de ±0,005 a ±0,026) e, quando uma comparação específica importar,
-o número dado pela coluna `sementes_necessarias`. Mil sementes serviram uma vez, como
-referência.
+**Decisão** (adotada em 12/12/2026; falta confirmar com o orientador): 10 sementes para
+explorar ideias, **100 nos números do relatório** (IC de ±0,005 a ±0,026) e, quando uma
+comparação específica importar, o número dado pela coluna `sementes_necessarias`. Mil
+sementes serviram uma vez, como referência. As seções 1 e 2 já foram refeitas com 100, e
+os números bateram com a coluna "100" da tabela acima.
 
 ## 13. Tipo de rede, passeios aleatórios, cosseno e a coletora que esvazia o dinheiro
 
