@@ -7470,6 +7470,11 @@
   },
   {
    "de": "docs/proximos-passos.md",
+   "para": "docs/anexos/IC_H8_testes_por_padrao.pdf",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "docs/proximos-passos.md",
    "para": "docs/cronograma.md",
    "tipo": "nota"
   },
@@ -7480,7 +7485,17 @@
   },
   {
    "de": "docs/proximos-passos.md",
+   "para": "docs/diario/2026-10-08.md",
+   "tipo": "nota"
+  },
+  {
+   "de": "docs/proximos-passos.md",
    "para": "docs/diario/diario-de-pesquisa.md",
+   "tipo": "nota"
+  },
+  {
+   "de": "docs/proximos-passos.md",
+   "para": "docs/futuro/deteccao-conformal-com-fdr.md",
    "tipo": "nota"
   },
   {
@@ -7515,8 +7530,28 @@
   },
   {
    "de": "docs/proximos-passos.md",
+   "para": "docs/reunioes/2026-10-01-para-o-orientador.md",
+   "tipo": "nota"
+  },
+  {
+   "de": "docs/proximos-passos.md",
+   "para": "docs/reunioes/2026-10-01.md",
+   "tipo": "nota"
+  },
+  {
+   "de": "docs/proximos-passos.md",
+   "para": "docs/testes-por-padrao.md",
+   "tipo": "nota"
+  },
+  {
+   "de": "docs/proximos-passos.md",
    "para": "estudos/trilha-de-estudos.md",
    "tipo": "nota"
+  },
+  {
+   "de": "docs/proximos-passos.md",
+   "para": "scripts/01_dados/auditar_papeis.py",
+   "tipo": "arquivo"
   },
   {
    "de": "docs/proximos-passos.md",
@@ -7525,7 +7560,17 @@
   },
   {
    "de": "docs/proximos-passos.md",
+   "para": "scripts/04_avaliacao/avaliar_cenarios.py",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "docs/proximos-passos.md",
    "para": "scripts/04_avaliacao/avaliar_gnn.py",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "docs/proximos-passos.md",
+   "para": "scripts/05_interpretacao/investigar_falsos_positivos.py",
    "tipo": "arquivo"
   },
   {
