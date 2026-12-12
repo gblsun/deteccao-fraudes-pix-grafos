@@ -1315,6 +1315,11 @@
   },
   {
    "de": "CLAUDE.md",
+   "para": "docs/glossario/glossario.md",
+   "tipo": "nota"
+  },
+  {
+   "de": "CLAUDE.md",
    "para": "docs/grafo-de-notas.json",
    "tipo": "arquivo"
   },

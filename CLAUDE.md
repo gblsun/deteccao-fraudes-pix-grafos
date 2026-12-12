@@ -49,6 +49,27 @@ nº 105/2001), que protege os dados de transações Pix.
 - Ao ler a documentação de uma pasta, abra a **nota-mapa** (`scripts/mapa-dos-scripts.md`,
   `docs/glossario/glossario.md`...), não o `README.md`, que é só um ponteiro para o GitHub.
 
+## Norma de escrita: explícito sem ser cansativo
+
+Vale para todo texto do projeto: notas, resultados, docstrings, mensagens de commit e
+relatório. A meta é que **qualquer pessoa entenda sem ter acompanhado a pesquisa**, e que
+ninguém se canse lendo.
+
+- **Comece pela conclusão.** A primeira frase de cada seção diz o que se descobriu ou o que
+  se fez; o como e o porquê vêm depois.
+- **Diga o que o número significa.** Todo número vem com a comparação que dá sentido a ele
+  ("AP 0,50, cerca de 80 vezes o acaso"), com o tamanho da amostra (quantas sementes) e com
+  o arquivo de onde saiu.
+- **Explique o termo técnico na primeira vez**, em meia frase ou com um link para o
+  [glossário](docs/glossario/glossario.md). Sigla sempre por extenso na primeira vez.
+- **Uma ideia por parágrafo, frases curtas.** Tabela para comparar, lista para itens
+  paralelos, texto corrido para explicar.
+- **Registre o que mudou e por quê.** Ao refazer um resultado, diga o que era antes, o que
+  é agora e se a conclusão mudou. Uma conclusão que não mudou também é informação.
+- **Corte o que não ajuda a entender**: repetição, rodeio, adjetivo sem número.
+- **Commits contam a história.** Título curto no imperativo dizendo o que mudou; o corpo
+  diz por quê e o que se descobriu, para quem ler só o `git log` entender o andamento.
+
 ## Ao editar notas
 
 - Links Markdown relativos (`[texto](../caminho.md)`), nunca `[[wikilinks]]`.
