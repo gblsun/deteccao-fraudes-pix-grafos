@@ -122,9 +122,9 @@ def test_reproduzir_tudo_lista_as_etapas_em_ordem():
     etapas = [linha.split()[0] for linha in _run("reproduzir_tudo.py", "--listar").splitlines()
               if linha.split() and linha.split()[0] in {"dataset", "experimento", "robustez", "cenarios", "online",
                                                          "atributos", "propagacao", "fraudar", "auditoria",
-                                                         "falsos_positivos", "gnn", "gnn_rotulos"}]
+                                                         "falsos_positivos", "calibrado", "gnn", "gnn_rotulos"}]
     esperadas = ["dataset", "experimento", "robustez", "cenarios", "online", "atributos", "propagacao", "fraudar",
-                 "auditoria", "falsos_positivos", "gnn", "gnn_rotulos"]
+                 "auditoria", "falsos_positivos", "calibrado", "gnn", "gnn_rotulos"]
     from pixfraud import gnn
 
     assert etapas == [e for e in esperadas if not e.startswith("gnn") or gnn.available()]
@@ -401,6 +401,31 @@ def test_investigar_falsos_positivos(tmp_path):
     assert top.groupby(["cenario", "modelo"]).size().eq(5).all()
     assert (tmp_path / "figures" / "falsos_positivos_comercio.png").stat().st_size > 0
     _check_metadata(tmp_path / "results" / "falsos_positivos_meta.json", cenarios={"base", "dificil"})
+
+
+def test_investigar_calibrado(tmp_path):
+    (tmp_path / "config.yaml").write_text(CONFIG, encoding="utf-8")
+    (tmp_path / "cenarios.yaml").write_text(
+        "realista: {quiet_fraction: 0.3}\n"
+        "calibrado: {quiet_fraction: 0.3, n_people: 200, employees_per_merchant: 3, p_organizer: 0.1}\n",
+        encoding="utf-8")
+    _run("investigar_calibrado.py", "--config", str(tmp_path / "config.yaml"), "--arquivo-cenarios",
+         str(tmp_path / "cenarios.yaml"), "--sementes", "2", "--taxa", "0.05", "--saida", str(tmp_path))
+    results = tmp_path / "results"
+    runs = pd.read_csv(results / "calibrado_execucoes.csv")
+    assert runs.groupby(["cenario", "semente", "atributos", "modelo"])["variante"].nunique().eq(6).all()
+    assert runs[["average_precision", "ap_mesma_taxa"]].stack().between(0, 1).all()
+    # tirar contas da avaliação só pode tirar legítimas
+    assert runs.groupby(["cenario", "semente"])["fraudes"].nunique().eq(1).all()
+    queue = pd.read_csv(results / "calibrado_fila.csv")
+    per_run = queue.groupby(["cenario", "semente", "atributos", "modelo", "variante"])["fracao_das_legitimas"].sum()
+    assert per_run.sub(1).abs().lt(1e-9).all()  # todo mundo que não é fraude cai em exatamente um grupo
+    for name in ("calibrado_fila.png", "calibrado_mudancas.png"):
+        assert (tmp_path / "figures" / name).stat().st_size > 0
+    meta = _check_metadata(results / "calibrado_meta.json")
+    # desligar o grupo devolve o valor do realista (aqui, o padrão do gerador)
+    assert "employees_per_merchant" not in meta["cenarios"]["calibrado_sem_salarios"]
+    assert meta["cenarios"]["realista_com_salarios"]["employees_per_merchant"] == 3
 
 
 def test_auditar_papeis(tmp_path):

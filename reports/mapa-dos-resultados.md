@@ -115,10 +115,17 @@ Cada etapa da pesquisa (ver [fluxo da pesquisa](../docs/fluxo-da-pesquisa.md)) t
 | `falsos_positivos_top.csv`, `falsos_positivos_atributos.csv` | `investigar_falsos_positivos.py` | (cenário, modelo, posição): as contas de maior risco na semente 42, o papel real e o percentil de cada atributo |
 | `falsos_positivos_testes.csv` | `investigar_falsos_positivos.py` | (cenário, modelo): razão de chances do comércio no top-k (Fisher, só legítimas) e ε² do escore entre os papéis |
 | `falsos_positivos_dunn.csv` | `investigar_falsos_positivos.py` | (cenário, modelo, par de papéis): teste de Dunn do escore de risco |
+| `calibrado_execucoes.csv` | `investigar_calibrado.py` | (cenário, semente, atributos, modelo, variante da fila): AP e `ap_mesma_taxa`, a AP se as fraudes fossem 0,6% das contas |
+| `calibrado_resumo.csv` | `investigar_calibrado.py` | (métrica, cenário, variante, atributos, modelo): média e IC 95% |
+| `calibrado_comparacoes.csv` | `investigar_calibrado.py` | (cenário, variante, métrica, modelo): grafo e completo contra tabular, pareado por semente |
+| `calibrado_variantes.csv` | `investigar_calibrado.py` | (cenário, atributos, métrica, modelo): cada variante da fila contra a original |
+| `calibrado_fila.csv` | `investigar_calibrado.py` | (cenário, semente, atributos, modelo, variante, grupo): legítimas à frente da fraude mediana e o peso do grupo entre as legítimas |
 
 | Figura (`figures/`) | Script | Mostra |
 |---------|--------|--------|
 | `falsos_positivos_comercio.png` | `investigar_falsos_positivos.py` | fração das k contas de maior risco que são comércios, por modelo e cenário |
+| `calibrado_fila.png` | `investigar_calibrado.py` | de que grupo são as legítimas à frente da fraude mediana, no `realista` e no `calibrado` |
+| `calibrado_mudancas.png` | `investigar_calibrado.py` | AP do grafo e do tabular ao ligar ou desligar cada mudança entre os dois cenários |
 
 ### Ilustrações do README: [`ilustracoes/`](ilustracoes/)
 
@@ -268,6 +275,17 @@ precision média e IC 95% por cenário.
 por modelo e cenário: os falsos positivos da reunião de 01/10.
 *Fonte: `investigar_falsos_positivos.py`.*
 ![Comércios no topo do risco](05_interpretacao/figures/falsos_positivos_comercio.png)
+
+**Figura 19** — De que grupo são as contas legítimas à frente da fraude mediana, com os
+atributos de grafo: os comércios dominam a fila nos dois cenários (30 sementes).
+*Fonte: `investigar_calibrado.py`.*
+![Quem está à frente das fraudes](05_interpretacao/figures/calibrado_fila.png)
+
+**Figura 20** — AP do grafo e do tabular, com a fraude em 0,6% das contas, ao ligar no
+`realista` ou desligar do `calibrado` cada mudança: salários e fornecedores derrubam o grafo,
+e os valores do BCB levantam o tabular (30 sementes, IC 95%).
+*Fonte: `investigar_calibrado.py`.*
+![Qual mudança derruba o grafo](05_interpretacao/figures/calibrado_mudancas.png)
 
 ## Material interativo
 

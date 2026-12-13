@@ -208,16 +208,86 @@ cenários novos foram rodados em dezembro de 2026, com 100 sementes cada. AP mé
   Isolation Forest (0,29, cerca de 190 vezes o acaso).
 * **Por que, se os atributos de grafo continuam separando as fraudes?** No `calibrado`, o
   delta de Cliff do PageRank (0,90), do `oddball_ew` (0,99) e do agrupamento (−0,89) é tão
-  grande quanto no `realista`. **Hipótese** (ainda não testada): numa rede de 10 mil contas
-  com fraude de 0,15%, há muito mais contas legítimas extremas (comércios grandes,
-  organizadores de vaquinha) do que fraudes, e um detector sem rótulos marca primeiro essas
-  contas. Cada atributo separa bem os grupos na média, mas o topo da fila fica cheio de
-  legítimas atípicas. Testar isso é um próximo passo
-  ([próximos passos](proximos-passos.md)).
+  grande quanto no `realista`. A hipótese era que comércios e organizadores de vaquinha
+  enchiam o topo da fila. Ela foi testada e está **só em parte certa**: ver o item 2.8.
 * **O que isso muda na conclusão:** "os grafos vencem quando os atalhos somem" vale até o
   `quadrilhas_realistas`, mas não no cenário mais próximo do Pix real. Lá, o sinal mais
   forte é o **tempo** (o dinheiro fica pouco na conta: δ = −0,97 no `calibrado`), e o
   grafo ajuda só junto com os outros atributos.
+
+**2.8. O grafo perde no `calibrado` por duas mudanças somadas: as rotinas legítimas o
+derrubam, e os valores do Banco Central fortalecem o tabular.** Nenhuma das duas inverte o
+resultado sozinha. O teste usa 30 sementes, as mesmas 30 primeiras do item 2.7
+([`investigar_calibrado.py`](../scripts/05_interpretacao/investigar_calibrado.py)).
+
+A [AP](glossario/average-precision.md) cai sozinha quando a fraude fica mais rara. Para
+comparar cenários, a tabela usa a AP que cada fila teria se as fraudes fossem 0,6% das
+contas, como no `realista`. Só esse ajuste leva o grafo no `calibrado` de 0,02 para 0,07: a
+raridade explica uma parte da queda, mas não a maior
+([`calibrado_resumo.csv`](../reports/05_interpretacao/results/calibrado_resumo.csv)).
+
+| Cenário (AP com 0,6% de fraude) | grafo, IF | tabular, IF | grafo, DBSCAN | tabular, DBSCAN |
+|---|:---:|:---:|:---:|:---:|
+| `realista` | 0,21 | 0,05 | 0,22 | 0,10 |
+| `realista` + rotinas legítimas | **0,06** | 0,03 | **0,06** | 0,06 |
+| `realista` + só os salários | 0,06 | 0,03 | 0,07 | 0,06 |
+| `realista` + só os fornecedores | 0,10 | 0,04 | 0,12 | 0,07 |
+| `realista` + valores do BCB | 0,25 | **0,25** | 0,26 | **0,26** |
+| `calibrado` | 0,07 | 0,20 | 0,07 | 0,26 |
+| `calibrado` − rotinas legítimas | 0,25 | 0,28 | 0,28 | 0,36 |
+| `calibrado` − valores do BCB | 0,06 | 0,03 | 0,06 | 0,09 |
+
+*IF é o Isolation Forest. "Rotinas legítimas" são salários, fornecedores, vaquinhas e
+calendário semanal; "valores do BCB" são os tickets médios, o valor dos golpes e a fração de
+Pix para empresas.*
+
+![Qual mudança derruba o grafo](../reports/05_interpretacao/figures/calibrado_mudancas.png)
+
+* **O que derruba o grafo são os salários e, depois, os fornecedores.** Ligar só os salários
+  no `realista` já tira 0,15 (IF) e 0,14 (DBSCAN) de AP do grafo, nas 30 sementes. Vaquinhas
+  e calendário quase não mudam nada (no máximo −0,02). No `calibrado`, tirar só os salários
+  devolve pouco (+0,06 e +0,05), porque as outras rotinas continuam lá; tirar as quatro
+  devolve +0,18 e +0,21.
+* **O que levanta o tabular são os valores.** No `realista`, o golpe médio é ~3 vezes o Pix
+  comum; com os números do BCB, ~9 vezes, e o valor sozinho passa a denunciar a fraude
+  (+0,20 no IF e +0,16 no DBSCAN). Com o DBSCAN, a rede 5 vezes maior também ajuda (+0,09).
+* **Desfazer uma mudança só também não resolve tudo.** Sem as rotinas legítimas, o grafo
+  empata com o tabular no IF (p de Holm 0,49), mas ainda perde por 0,08 no DBSCAN. Sem os
+  valores do BCB, vence por 0,03 no IF e perde por 0,02 no DBSCAN
+  ([`calibrado_comparacoes.csv`](../reports/05_interpretacao/results/calibrado_comparacoes.csv)).
+* **Comércios enchem o topo da fila, mas isso não explica a inversão.** Entre as legítimas
+  à frente da fraude mediana, eles são 62% (IF) e 39% (DBSCAN), contra 5% das contas. Só que
+  no `realista`, onde o grafo vence, já eram 84% e 56%. Os organizadores de vaquinha, a outra
+  metade da hipótese, são de 1% a 3%. O que muda é o tamanho da fila: 339 e 391 legítimas à
+  frente, contra 24 e 20 numa rede 5 vezes menor
+  ([`calibrado_fila.csv`](../reports/05_interpretacao/results/calibrado_fila.csv)).
+
+![Quem está à frente das fraudes](../reports/05_interpretacao/figures/calibrado_fila.png)
+
+**Separar pessoa física (PF) de empresa (PJ) ajuda muito, mas não devolve a vantagem ao
+grafo.** O banco sabe o tipo da conta, então dá para comparar cada uma só com as do mesmo
+tipo. AP sem ajuste de taxa, na ordem IF / DBSCAN:
+
+| Variante | grafo, `realista` | grafo, `calibrado` | tabular, `calibrado` | completo, `calibrado` | temporal, `calibrado` |
+|---|:---:|:---:|:---:|:---:|:---:|
+| original | 0,21 / 0,22 | 0,02 / 0,02 | 0,08 / 0,08 | 0,06 / 0,14 | 0,27 / 0,24 |
+| posição na fila dentro do tipo | 0,48 / 0,37 | 0,05 / 0,03 | 0,11 / 0,10 | 0,30 / 0,22 | **0,44** / 0,42 |
+| atributos padronizados por tipo | 0,66 / 0,63 | 0,06 / 0,04 | 0,10 / 0,11 | 0,34 / 0,16 | 0,37 / 0,36 |
+| só PF | 0,70 / 0,67 | 0,07 / 0,05 | 0,07 / 0,13 | 0,40 / 0,18 | 0,38 / **0,44** |
+
+* No `realista`, o grafo triplica. No `calibrado`, melhora nas 30 sementes, mas segue abaixo
+  do tabular; o mais perto que chega é um empate com IF e só PF (+0,004, p de Holm 0,39). Sem
+  o efeito dos comércios, quem mais aparece à frente das fraudes com IF são os
+  **assalariados**: 39%, sendo 16% das contas.
+* **O ganho prático está no `temporal`**: ordenar a fila dentro de cada tipo leva a AP com IF
+  de 0,27 para 0,44 [0,39; 0,49], cerca de 300 vezes o acaso, e melhora nas 30 sementes
+  ([`calibrado_variantes.csv`](../reports/05_interpretacao/results/calibrado_variantes.csv)).
+* **Esses ganhos são otimistas.** No gerador, nenhuma conta de fraude é PJ; no Pix real,
+  golpistas também usam empresas. Além disso, a melhor variante foi escolhida nas mesmas
+  sementes em que foi medida.
+* **Hipótese ainda não testada:** o salário confunde o grafo porque liga pessoas comuns a um
+  comércio que paga muita gente, e o OddBall, o agrupamento e o k-núcleo delas mudam na
+  direção das laranjas. Falta ver atributo por atributo.
 
 ### Quais atributos separam fraude de normal em cada cenário
 
@@ -674,7 +744,9 @@ No gerador padrão a coletora só recebe. Com o parâmetro, ela repassa ~90% do 
    o próprio gerador embute**. Sem esses atalhos, o grafo vence o tabular nos dois detectores
    e a combinação de todos os grupos é a mais robusta. **Exceção importante:** no
    `calibrado`, o cenário mais próximo do Pix real, o grafo sozinho perde para o tabular, e
-   só os atributos temporais se sustentam (seção 2.7).
+   só os atributos temporais se sustentam (seção 2.7). A causa são duas mudanças somadas: os
+   salários e fornecedores confundem o grafo, e os valores reais dos golpes fortalecem o
+   tabular (seção 2.8).
 2. **Grafo e tempo se complementam**: a estrutura denuncia intermediários e coletoras; o
    tempo de permanência denuncia as laranjas, que são as contas em que o dinheiro ainda
    pode ser bloqueado.
@@ -717,14 +789,13 @@ No gerador padrão a coletora só recebe. Com o parâmetro, ela repassa ~90% do 
    vizinhança).
 6. FRAUDAR: um critério de parada melhor que "5% das contas" e pesos que levem em conta o
    tempo (quadrilhas agem em poucas horas; círculos de contatos, ao longo do mês).
-7. Sementes: usar 100 nos números do relatório (seção 12) e refazer as seções 1 e 2 com
-   elas; o número exato de cada comparação sai de `sementes_pareadas.csv`.
+7. ~~Sementes: usar 100 nos números do relatório~~: feito em 12/12/2026 (seções 1 e 2).
 8. Cosseno como atributo ou como propagação: similaridade de cada conta com as fraudes já
    conhecidas (seção 6), e passeios aleatórios a partir das vítimas como escore sem rótulo
    (seção 13).
 9. Coletora ativa: levar a conferência por papel (percentil das coletoras) para um script, e
    decidir se `collector_payouts` passa a valer no gerador padrão.
-10. Calibrado: testar a hipótese da seção 2.7, olhando quem está no topo da fila com os
-    atributos de grafo (comércios e organizadores de vaquinha?) com
-    `investigar_falsos_positivos.py`, e ver se normalizar os atributos pelo papel da conta
-    (pessoa ou comércio) devolve a vantagem do grafo.
+10. Calibrado: a hipótese da seção 2.7 foi testada em 13/12/2026 (seção 2.8). Falta descobrir
+    que atributos de grafo o salário confunde, criar um que distinga quem recebe salário de
+    uma laranja, e pôr contas de fraude PJ no gerador para medir o ganho de separar PF de PJ
+    sem otimismo.

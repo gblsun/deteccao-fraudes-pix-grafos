@@ -71,6 +71,7 @@ os resultados de cada etapa vão para a pasta de mesmo nome em `reports/`.
 | Script | O que faz | Lê | Grava | Tempo aprox. |
 |--------|-----------|----|-------|--------------|
 | [`investigar_falsos_positivos.py`](05_interpretacao/investigar_falsos_positivos.py) | quem são as contas de maior risco que não são fraude, com o papel real e os atributos que as levam ao topo (reunião de 01/10) | `configs/cenarios.yaml`, `data/synthetic/` | `reports/05_interpretacao/results/falsos_positivos_*`, `falsos_positivos_comercio.png` | ~1 h (4 cenários × 10 sementes) |
+| [`investigar_calibrado.py`](05_interpretacao/investigar_calibrado.py) | por que os atributos de grafo perdem no `calibrado`: quem está à frente das fraudes na fila, o efeito de separar PF de PJ e que mudança do cenário derruba o grafo | `configs/cenarios.yaml` | `reports/05_interpretacao/results/calibrado_*`, `calibrado_fila.png`, `calibrado_mudancas.png` | ~1 h (18 cenários × 30 sementes, `--processos 10`) |
 
 ### Ferramentas
 
@@ -118,7 +119,7 @@ python scripts/reproduzir_tudo.py --listar     # mostra as etapas, o tempo médi
 ```
 
 As etapas são `dataset`, `experimento`, `robustez`, `cenarios`, `online`, `atributos`,
-`propagacao`, `fraudar`, `gnn` (pulada se o torch não estiver instalado) e `externo`. O dataset usa `--seed 42`, por isso o modo completo reproduz
+`propagacao`, `fraudar`, `calibrado`, `gnn` (pulada se o torch não estiver instalado) e `externo`. O dataset usa `--seed 42`, por isso o modo completo reproduz
 `reports/`. Uma etapa que falha interrompe as seguintes. O `.\scripts\reproduzir_tudo.ps1`
 continua funcionando (`-Rapido`, `-Refazer`) e só chama o `.py`.
 

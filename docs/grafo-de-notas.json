@@ -3984,6 +3984,11 @@
   },
   {
    "de": "docs/codigo/scripts.05_interpretacao.md",
+   "para": "scripts/05_interpretacao/investigar_calibrado.py",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "docs/codigo/scripts.05_interpretacao.md",
    "para": "scripts/05_interpretacao/investigar_falsos_positivos.py",
    "tipo": "arquivo"
   },
@@ -4456,6 +4461,16 @@
    "de": "docs/diario/2026-12-13.md",
    "para": "docs/proximos-passos.md",
    "tipo": "nota"
+  },
+  {
+   "de": "docs/diario/2026-12-13.md",
+   "para": "docs/resultados.md",
+   "tipo": "nota"
+  },
+  {
+   "de": "docs/diario/2026-12-13.md",
+   "para": "scripts/05_interpretacao/investigar_calibrado.py",
+   "tipo": "arquivo"
   },
   {
    "de": "docs/diario/2026-12-13.md",
@@ -7659,6 +7674,11 @@
   },
   {
    "de": "docs/proximos-passos.md",
+   "para": "scripts/05_interpretacao/investigar_calibrado.py",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "docs/proximos-passos.md",
    "para": "scripts/05_interpretacao/investigar_falsos_positivos.py",
    "tipo": "arquivo"
   },
@@ -7839,11 +7859,6 @@
   },
   {
    "de": "docs/resultados.md",
-   "para": "docs/proximos-passos.md",
-   "tipo": "nota"
-  },
-  {
-   "de": "docs/resultados.md",
    "para": "docs/reunioes/2026-09-24.md",
    "tipo": "nota"
   },
@@ -7924,6 +7939,36 @@
   },
   {
    "de": "docs/resultados.md",
+   "para": "reports/05_interpretacao/figures/calibrado_fila.png",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "docs/resultados.md",
+   "para": "reports/05_interpretacao/figures/calibrado_mudancas.png",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "docs/resultados.md",
+   "para": "reports/05_interpretacao/results/calibrado_comparacoes.csv",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "docs/resultados.md",
+   "para": "reports/05_interpretacao/results/calibrado_fila.csv",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "docs/resultados.md",
+   "para": "reports/05_interpretacao/results/calibrado_resumo.csv",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "docs/resultados.md",
+   "para": "reports/05_interpretacao/results/calibrado_variantes.csv",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "docs/resultados.md",
    "para": "scripts/02_exploracao/analisar_tipo_de_rede.py",
    "tipo": "arquivo"
   },
@@ -7970,6 +8015,11 @@
   {
    "de": "docs/resultados.md",
    "para": "scripts/04_avaliacao/avaliar_sementes.py",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "docs/resultados.md",
+   "para": "scripts/05_interpretacao/investigar_calibrado.py",
    "tipo": "arquivo"
   },
   {
@@ -8714,6 +8764,16 @@
   },
   {
    "de": "reports/mapa-dos-resultados.md",
+   "para": "reports/05_interpretacao/figures/calibrado_fila.png",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "reports/mapa-dos-resultados.md",
+   "para": "reports/05_interpretacao/figures/calibrado_mudancas.png",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "reports/mapa-dos-resultados.md",
    "para": "reports/05_interpretacao/figures/falsos_positivos_comercio.png",
    "tipo": "arquivo"
   },
@@ -8920,6 +8980,11 @@
   {
    "de": "scripts/mapa-dos-scripts.md",
    "para": "scripts/05_interpretacao",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "scripts/mapa-dos-scripts.md",
+   "para": "scripts/05_interpretacao/investigar_calibrado.py",
    "tipo": "arquivo"
   },
   {

@@ -270,6 +270,7 @@ Testes de fumaça dos scripts de avaliação, num dataset minúsculo.
 - `test_avaliar_gnn_rotulos`
 - `test_gerar_relatorio`
 - `test_investigar_falsos_positivos`
+- `test_investigar_calibrado`
 - `test_auditar_papeis`
 - `test_gerar_dataset_com_estrutura_aleatoria`
 

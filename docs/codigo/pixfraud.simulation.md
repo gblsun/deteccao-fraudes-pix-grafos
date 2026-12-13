@@ -206,6 +206,7 @@ Usadas só dentro do módulo (o nome começa com `_`).
 - [`scripts/04_avaliacao/avaliar_propagacao.py`](scripts.04_avaliacao.md)
 - [`scripts/04_avaliacao/avaliar_robustez.py`](scripts.04_avaliacao.md)
 - [`scripts/04_avaliacao/avaliar_sementes.py`](scripts.04_avaliacao.md)
+- [`scripts/05_interpretacao/investigar_calibrado.py`](scripts.05_interpretacao.md)
 - [`scripts/05_interpretacao/investigar_falsos_positivos.py`](scripts.05_interpretacao.md)
 - [`scripts/ferramentas/gerar_ilustracoes.py`](scripts.ferramentas.md)
 - [`scripts/ferramentas/ilustrar_testes.py`](scripts.ferramentas.md)

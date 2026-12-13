@@ -69,6 +69,7 @@ Tabela com todos os atributos (de todos os grupos), indexada por conta.
 - [`scripts/04_avaliacao/avaliar_gnn.py`](scripts.04_avaliacao.md)
 - [`scripts/04_avaliacao/avaliar_gnn_rotulos.py`](scripts.04_avaliacao.md)
 - [`scripts/04_avaliacao/avaliar_propagacao.py`](scripts.04_avaliacao.md)
+- [`scripts/05_interpretacao/investigar_calibrado.py`](scripts.05_interpretacao.md)
 - [`scripts/05_interpretacao/investigar_falsos_positivos.py`](scripts.05_interpretacao.md)
 - [`scripts/ferramentas/ilustrar_testes.py`](scripts.ferramentas.md)
 - [`tests/test_experiment.py`](testes.md)

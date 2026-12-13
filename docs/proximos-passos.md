@@ -12,7 +12,7 @@ Os próximos passos de pesquisa com mais contexto estão em
 
 Volta para o [índice da documentação](mapa-da-pesquisa.md).
 
-Última atualização: 2026-12-12 (pendências do diário de 08/10, da reunião de 01/10 e de H8
+Última atualização: 2026-12-13 (causa da inversão no `calibrado`; antes, pendências do diário de 08/10, da reunião de 01/10 e de H8
 reunidas aqui).
 
 ## As 10 próximas atividades, em ordem
@@ -32,9 +32,10 @@ reunidas aqui).
    hiperparâmetros, de propósito: cada treino leva minutos.
 4. ~~**Cenários novos**~~: **feito em 12/12/2026** ([resultados, seção 2.7](resultados.md)).
    Achado importante: no `calibrado`, os atributos de grafo sozinhos perdem para os
-   tabulares, e só os temporais se sustentam. **Novo passo:** testar por quê (seção 16,
-   item 10 dos resultados): ver quem ocupa o topo da fila no `calibrado` e se normalizar os
-   atributos pelo papel da conta devolve a vantagem do grafo. Levar isso à reunião (item 1).
+   tabulares, e só os temporais se sustentam. **O porquê foi testado em 13/12/2026**
+   ([seção 2.8](resultados.md)): salários e fornecedores derrubam o grafo, e os valores do BCB
+   levantam o tabular. Separar PF de PJ ajuda, mas não devolve a vantagem ao grafo. **Novo
+   passo:** ver que atributos o salário confunde e pôr contas de fraude PJ no gerador.
 5. **Validação externa**: importar o AMLworld em `data/external/` ([data/README.md](../data/README.md)),
    rodar a etapa `externo` e repetir H8 lá, onde cada caso tem a tipologia rotulada.
 6. **Detecção conformal com FDR**: implementar o p-valor conformal com Benjamini-Hochberg
@@ -59,6 +60,10 @@ reunidas aqui).
 - [ ] **O achado do `calibrado`** ([resultados, seção 2.7](resultados.md)): no cenário mais
   próximo do Pix real, o grafo sozinho perde para o tabular e o melhor é o `temporal`
   (AP 0,29, ~190 vezes o acaso). Isso qualifica a conclusão principal da pesquisa.
+  **A causa** (seção 2.8, 30 sementes): pagamentos de salário e a fornecedores confundem o
+  grafo, e os golpes de valor alto facilitam o tabular. Perguntar se vale adotar a fila
+  separada por PF e PJ, que leva o `temporal` de 0,27 para 0,44, e se o gerador deve ter
+  contas de fraude PJ.
 
 - [ ] Respostas à [reunião de 01/10](reunioes/2026-10-01.md): falsos positivos com percentil
   100% (são comércios de verdade, C001118 e C000560), auditoria de papéis e modelos de
@@ -112,6 +117,10 @@ reunidas aqui).
 
 ## Feito desde a última atualização
 
+- [x] Por que o grafo perde no `calibrado` (13/12/2026):
+  [`investigar_calibrado.py`](../scripts/05_interpretacao/investigar_calibrado.py), 18
+  cenários × 30 sementes, nova etapa `calibrado` do `reproduzir_tudo.py`
+  ([resultados, seção 2.8](resultados.md)).
 - [x] Cenários `negativos_dificeis`, `quadrilhas_realistas` e `calibrado` com 100 sementes
   (12/12/2026), juntados aos 8 cenários pela nova opção `--acrescentar` do
   `avaliar_cenarios.py`; o `reproduzir_tudo.py` passou a rodar os 11.

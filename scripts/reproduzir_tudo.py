@@ -33,8 +33,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).parents[1]
 RESULTADOS = ("dataset", "realismo", "inferencia", "padroes", "otimizacao", "modelos", "experimento", "robustez",
-              "cenarios", "online", "atributos", "propagacao", "fraudar", "auditoria", "falsos_positivos", "gnn",
-              "gnn_rotulos", "externo")
+              "cenarios", "online", "atributos", "propagacao", "fraudar", "auditoria", "falsos_positivos", "calibrado",
+              "gnn", "gnn_rotulos", "externo")
 EXTRAS = ("rede", "ilustracoes", "testes", "codigo", "notas", "graphify", "relatorio")
 AMLWORLD = ("amlworld_pix", "amlworld")
 HISTORICO = ROOT / "data" / "tempos_reproduzir.csv"
@@ -57,6 +57,7 @@ META = {
     "gnn_rotulos": "04_avaliacao/results/gnn_rotulos_meta.json",
     "auditoria": "01_dados/results/auditoria_meta.json",
     "falsos_positivos": "05_interpretacao/results/falsos_positivos_meta.json",
+    "calibrado": "05_interpretacao/results/calibrado_meta.json",
 }
 # tempo aproximado do modo completo (scripts/mapa-dos-scripts.md), para etapas sem *_meta.json nem histórico
 APROXIMADO = {"dataset": 10, "online": 30 * 60, "fraudar": 17 * 60, "gnn": 25 * 60, "gnn_rotulos": 40 * 60,
@@ -142,6 +143,9 @@ def plano(rapido: bool, refazer: bool, saida: str, dados: str) -> list[tuple[str
         ("falsos_positivos", "quem são os falsos positivos no topo do risco",
          [py, "scripts/05_interpretacao/investigar_falsos_positivos.py", "--sementes", poucas, "--dados", dados,
           "--saida", interpretacao]),
+        ("calibrado", "por que o grafo perde no cenário calibrado",
+         [py, "scripts/05_interpretacao/investigar_calibrado.py", "--sementes", "2" if rapido else "30",
+          "--processos", "1" if rapido else "8", "--saida", interpretacao]),
     ]
     if gnn_disponivel():  # dependência opcional: pip install -e ".[gnn]"
         etapas.append(("gnn", "redes neurais para grafos (DOMINANT e GraphSAGE)",
