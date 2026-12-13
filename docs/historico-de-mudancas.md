@@ -17,6 +17,9 @@ Volta para o [índice da documentação](mapa-da-pesquisa.md).
 
 Por quê: [diário do dia](diario/2026-12-13.md).
 
+- **Mostra que cortes e rajadas de 1 hora dobram o dinheiro retido** ([9eca6ab](https://github.com/gblsun/deteccao-fraudes-pix-grafos/commit/9eca6abf4f9f))
+  - Novos: 1 figura (`janelas_1h.png`), 8 arquivos de resultado
+  - Alterados: 7 documentos
 - **Mostra que a detecção conformal cumpre a taxa de alarmes falsos** ([59e67b1](https://github.com/gblsun/deteccao-fraudes-pix-grafos/commit/59e67b1d2d5e))
   - Novos: 1 figura (`conformal.png`), 3 arquivos de resultado (`conformal_execucoes.csv`, `conformal_meta.json`, `conformal_resumo.csv`)
   - Alterados: 7 documentos

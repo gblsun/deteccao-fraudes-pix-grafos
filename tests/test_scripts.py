@@ -212,7 +212,8 @@ def test_ilustrar_testes(tmp_path):
     (tmp_path / "config.yaml").write_text(CONFIG, encoding="utf-8")
     (tmp_path / "cenarios.yaml").write_text(SCENARIOS, encoding="utf-8")
     # AP de 4 modelos em 5 sementes, como em modelos_execucoes.csv
-    rows = [{"cenario": "base", "semente": s, "modelo": m, "average_precision": ap + 0.01 * s}
+    # (a diferença entre modelos varia por semente: constante, o histograma dela não tem largura)
+    rows = [{"cenario": "base", "semente": s, "modelo": m, "average_precision": ap * (1 + 0.05 * s)}
             for s in range(1, 6) for m, ap in (("dbscan", 0.2), ("random_forest", 0.6), ("ecod", 0.3), ("pca", 0.25))]
     pd.DataFrame(rows).to_csv(tmp_path / "execucoes.csv", index=False)
     _run("ilustrar_testes.py", "--config", str(tmp_path / "config.yaml"), "--arquivo-cenarios",
