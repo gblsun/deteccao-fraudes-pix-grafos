@@ -41,8 +41,9 @@ Volta para o [índice da documentação](mapa-da-pesquisa.md).
    ([testes por padrão](testes-por-padrao.md)). **Novo passo:** o recorte só em dólar, usado na
    seção 8 dos [resultados](resultados.md), parte 356 das 370 tentativas de lavagem; rodar
    `avaliar_externo.py --dados data/external/amlworld_pix_moedas` e refazer a tabela.
-6. **Detecção conformal com FDR**: implementar o p-valor conformal com Benjamini-Hochberg
-   para decidir conta por conta com erro controlado ([ideia](futuro/deteccao-conformal-com-fdr.md)).
+6. ~~**Detecção conformal com FDR**~~: **feito em 13/12/2026**
+   ([resultados, seção 7.1](resultados.md)). **Novo passo:** limpar a calibração das fraudes não
+   descobertas, que é o que derruba a detecção ([ideia](futuro/deteccao-conformal-com-fdr.md)).
 7. **Detecção a tempo e atributos de grupo**: janelas de 1 hora, pagadores que nunca pagaram
    a conta antes e densidade e ciclos entre os vizinhos suspeitos (próximos passos de
    [H8](testes-por-padrao.md) e seção 16, item 3 dos [resultados](resultados.md)).
@@ -121,6 +122,8 @@ Volta para o [índice da documentação](mapa-da-pesquisa.md).
 
 - [x] Que atributos o salário confunde e quanto o ganho de separar PF de PJ depende de a fraude não
   usar empresas (13/12/2026; [resultados, seções 2.9 e 2.10](resultados.md)).
+- [x] Detecção conformal com a taxa de alarmes falsos controlada (13/12/2026;
+  [`avaliar_conformal.py`](../scripts/04_avaliacao/avaliar_conformal.py)).
 - [x] AMLworld importado nesta máquina, sem conta no Kaggle ([data/README.md](../data/README.md)), e
   H8 repetido lá (13/12/2026).
 - [x] `reports/estudos/anel.png` e `trilha.html`, saídas dos exemplos da

@@ -509,6 +509,56 @@ contra 0,62 e 0,53 do melhor detector não supervisionado. A distância mostra q
 perde por não ter rótulos, e explica por que a seção 6 melhora tanto com poucos rótulos.
 Mesmo supervisionado, o grafo supera o tabular (0,78 contra 0,66 no `realista`).
 
+### 7.1. Decidir conta por conta, com a taxa de alarmes falsos controlada
+
+**Dá para prometer "no máximo 10% de alarmes falsos" e cumprir, mas só um modelo treinado com
+fraudes passadas acha quase tudo sob essa promessa. E basta 10% das fraudes antigas nunca terem sido
+descobertas para ela custar caro.** A [detecção conformal](glossario/deteccao-conformal.md) dá a cada
+conta um p-valor: a fração das contas de calibração, tidas como legítimas, com escore pelo menos tão
+alto. O procedimento de Benjamini-Hochberg escolhe então quantas marcar para que, em média, no
+máximo uma fração $q$ das marcadas seja legítima.
+
+O teste imita um banco que tem os meses anteriores
+([`avaliar_conformal.py`](../scripts/04_avaliacao/avaliar_conformal.py)): 30 meses de teste por
+cenário, cada um calibrado com os 5 meses antes dele. O Random Forest aprende com outros 5 meses,
+ainda mais antigos; os outros modelos não usam rótulo. Com $q$ = 10%
+([`conformal_resumo.csv`](../reports/04_avaliacao/results/conformal_resumo.csv)):
+
+| Modelo e atributos | Calibração | `realista`: alarmes falsos | fraudes achadas | `calibrado`: alarmes falsos | fraudes achadas |
+|---|---|:---:|:---:|:---:|:---:|
+| Random Forest, `completo` | só legítimas | 11% | **99%** | 9% | **98%** |
+| Random Forest, `temporal` | só legítimas | 10% | 83% | 7% | 63% |
+| Random Forest, `completo` | 10% das fraudes passadas escondidas | 3% | 61% | 1% | 61% |
+| Random Forest, `completo` | 50% escondidas | 0% | 0% | 0% | 1% |
+| Isolation Forest, `temporal` | só legítimas | 9% | 34% | 2% | 7% |
+| Isolation Forest, `temporal` | só legítimas, PF com PF e PJ com PJ | 9% | **83%** | 6% | 19% |
+| PCA, `completo` | só legítimas | 0% | 0% | 0% | 0% |
+| PCA, `completo` | só legítimas, PF com PF e PJ com PJ | 7% | 39% | 8% | 19% |
+
+*Cada mês tem ~13 fraudes em ~2100 contas no `realista` e ~15 em ~10500 no `calibrado`. Num mês sem
+nenhuma conta marcada, os alarmes falsos contam como 0%.*
+
+![Decisão conformal](../reports/04_avaliacao/figures/conformal.png)
+
+* **A garantia se confirma.** Em nenhuma combinação com calibração limpa o IC 95% dos alarmes falsos
+  fica todo acima do $q$ pedido (5%, 10% ou 20%). É uma garantia na **média** dos meses: num mês
+  isolado, a fração varia (desvio de ~11 pontos no Random Forest do `realista`, com $q$ = 10%).
+* **Sem rótulo, o detector quase não marca ninguém no `calibrado`.** Com poucas fraudes em muitas
+  contas, uma conta só é marcada se quase nenhuma legítima da calibração for mais estranha que ela.
+  Sempre há comércios e assalariados mais estranhos. Comparar cada conta só com as do mesmo tipo
+  ajuda muito, com a ressalva da seção 2.10: aqui nenhuma fraude é empresa.
+* **Fraude escondida na calibração não aumenta os alarmes falsos; apaga a detecção.** As fraudes
+  passadas têm escore alto, então as novas deixam de parecer raras. Com 10% escondidas, o Random
+  Forest cai de 98–99% para 61%; com metade, não acha quase nada. Limpar a calibração com as
+  contestações do MED (Mecanismo Especial de Devolução) vale mais que trocar de modelo.
+* **O tamanho da calibração tem um mínimo.** Para marcar 15 de 10500 contas com $q$ = 10%, mesmo um
+  escore perfeito precisa de ~7 mil contas legítimas
+  ([`conformal.calibration_needed`](../src/pixfraud/conformal.py)); para marcar uma só, ~105 mil.
+* **Isto é otimista para o Pix real.** Os meses saem do mesmo gerador, com os mesmos golpes; a
+  garantia supõe que o mês atual se parece com os anteriores. O Random Forest também aprendeu com
+  **todas** as fraudes antigas rotuladas. Meses de teste vizinhos dividem parte da calibração, então
+  os 30 não são totalmente independentes.
+
 ## 8. Validação externa: AMLworld
 
 Mesma configuração, sem reajuste, sobre o AMLworld (HI-Small, só pagamentos em dólar e
@@ -861,25 +911,28 @@ No gerador padrão a coletora só recebe. Com o parâmetro, ela repassa ~90% do 
 3. **Detectar não basta: é preciso detectar rápido.** Com atributos temporais, a conta é
    sinalizada ~3 h depois do golpe, contra quase um dia com os tabulares; isso muda o
    quanto do dinheiro ficaria retido.
-4. **Poucos rótulos rendem muito**: com 25% das fraudes conhecidas, combinar a propagação
+4. **A promessa "no máximo 10% de alarmes falsos" pode ser cumprida** com a detecção conformal. Com
+   fraudes passadas para treinar, ela ainda acha 98% das fraudes do `calibrado`; sem rótulo, de 0% a
+   19%. Fraudes antigas não descobertas são o ponto fraco (seção 7.1).
+5. **Poucos rótulos rendem muito**: com 25% das fraudes conhecidas, combinar a propagação
    de risco com o detector leva a AP de 0,46 para 0,95 no cenário mais difícil.
-5. Fora do gerador, no AMLworld, a tarefa é bem mais difícil, mas a ordem entre as
+6. Fora do gerador, no AMLworld, a tarefa é bem mais difícil, mas a ordem entre as
    abordagens se mantém. Das marcas de fraude, atravessar dinheiro e ter caminhos paralelos se
    sustentam lá; repassar rápido, não (seção 8).
-6. **Estrutura densa e atributos se complementam**: o FRAUDAR sozinho perde, mas combinado
+7. **Estrutura densa e atributos se complementam**: o FRAUDAR sozinho perde, mas combinado
    com o detector soma até +0,19 de AP, enquanto a rede legítima não se partir em círculos
    pequenos e densos (seção 9).
-7. **Uma GNN supervisionada aprende a estrutura sozinha**: com só os atributos tabulares,
+8. **Uma GNN supervisionada aprende a estrutura sozinha**: com só os atributos tabulares,
    chega a 0,88 de AP no `realista`, contra 0,65 do Random Forest (seção 10, 10 sementes). Sem rótulos,
    o autoencoder de grafo ainda não compete com os detectores.
-8. **Mas a vantagem da GNN depende de muitos rótulos**: com só 10% ou 25% das fraudes
+9. **Mas a vantagem da GNN depende de muitos rótulos**: com só 10% ou 25% das fraudes
    conhecidas, a GraphSAGE fica abaixo do Random Forest com todos os atributos e da
    propagação de risco (seção 11). No cenário realista do Pix, o método simples de grafo
    ainda é o melhor.
-9. **10 sementes bastavam para as conclusões**: com 1000, nenhuma muda de sentido, e o IC
+10. **10 sementes bastavam para as conclusões**: com 1000, nenhuma muda de sentido, e o IC
    só encolhe como $1/\sqrt n$. Diferenças pequenas (~0,02 de AP) pedem ~70 a 100 sementes
    (seção 12). Por isso as seções 1 e 2 usam 100.
-10. **A rede Pix sintética não é livre de escala**: só os recebimentos têm cauda de lei de
+11. **A rede Pix sintética não é livre de escala**: só os recebimentos têm cauda de lei de
     potência. A similaridade de cosseno acha mais contas fraudulentas parecidas que o
     Jaccard, e uma coletora que esvazia o dinheiro continua no topo do ranking (seção 13).
 

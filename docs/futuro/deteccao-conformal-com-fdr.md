@@ -6,6 +6,10 @@ tags: [ideia]
 
 Volta para as [ideias futuras](ideias-futuras.md).
 
+**Implementada em 13/12/2026:** [`pixfraud.conformal`](../../src/pixfraud/conformal.py) e
+[`avaliar_conformal.py`](../../scripts/04_avaliacao/avaliar_conformal.py), com os números na
+[seção 7.1 dos resultados](../resultados.md). Abaixo, a ideia como foi escrita e o que ainda falta.
+
 ## A ideia
 
 Hoje cada modelo devolve uma fila de risco, e a decisão de quantas contas investigar (o
@@ -34,9 +38,12 @@ conformal testa conta por conta.
 
 ## O que falta
 
-- Decidir de onde vem a calibração sem usar o gabarito das contas avaliadas.
-- Conferir a garantia quando a calibração tem fraudes escondidas (contaminação), que é o
-  caso real.
+- ~~Decidir de onde vem a calibração~~: dos meses anteriores, com as fraudes já confirmadas fora.
+- ~~Conferir a garantia com fraudes escondidas~~: os alarmes falsos não passam do limite, mas a
+  detecção desaba (de 98% para 61% com 10% escondidas, no `calibrado`).
+- Usar os escores para limpar a calibração antes de calcular os p-valores, e medir o que acontece
+  quando o golpe muda de um mês para o outro.
+- Trocar o top-k do [explorador](../../app/guia-do-explorador.md) pelo $q$.
 - Referências: Vovk, Gammerman e Shafer (2005), *Algorithmic Learning in a Random World*;
   Bates et al. (2023), "Testing for outliers with conformal p-values"; Benjamini e Hochberg
   (1995). Ainda sem fichamento em [`leituras/`](../leituras/mapa-das-leituras.md).

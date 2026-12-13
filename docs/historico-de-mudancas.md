@@ -17,6 +17,9 @@ Volta para o [índice da documentação](mapa-da-pesquisa.md).
 
 Por quê: [diário do dia](diario/2026-12-13.md).
 
+- **Mede a fraude com empresas de fachada e repete H8 no AMLworld** ([85ed140](https://github.com/gblsun/deteccao-fraudes-pix-grafos/commit/85ed1402f4a5))
+  - Novos: 8 arquivos de código, 3 arquivos de teste (`test_account_type.py`, `test_bursts.py`, `test_conformal.py`), 4 figuras, 22 arquivos de resultado
+  - Alterados: 5 arquivos de código, 4 arquivos de teste, 15 documentos, 2 outros arquivos
 - **Gera o histórico de mudanças a partir dos commits** ([f2f840a](https://github.com/gblsun/deteccao-fraudes-pix-grafos/commit/f2f840ac864b))
   - Novos: 1 arquivo de código (`gerar_historico.py`), 1 arquivo de teste (`test_historico.py`)
   - Alterados: 1 arquivo de código, 10 documentos

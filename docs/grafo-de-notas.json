@@ -4717,6 +4717,11 @@
   },
   {
    "de": "docs/diario/2026-12-13.md",
+   "para": "src/pixfraud/conformal.py",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "docs/diario/2026-12-13.md",
    "para": "tests/test_docs.py",
    "tipo": "arquivo"
   },
@@ -5136,6 +5141,21 @@
    "tipo": "nota"
   },
   {
+   "de": "docs/futuro/deteccao-conformal-com-fdr.md",
+   "para": "docs/resultados.md",
+   "tipo": "nota"
+  },
+  {
+   "de": "docs/futuro/deteccao-conformal-com-fdr.md",
+   "para": "scripts/04_avaliacao/avaliar_conformal.py",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "docs/futuro/deteccao-conformal-com-fdr.md",
+   "para": "src/pixfraud/conformal.py",
+   "tipo": "arquivo"
+  },
+  {
    "de": "docs/futuro/explicabilidade-para-auditoria.md",
    "para": "docs/futuro/ia-agentica-tempo-real.md",
    "tipo": "nota"
@@ -5283,6 +5303,11 @@
   {
    "de": "docs/futuro/ideias-futuras.md",
    "para": "docs/mapa-da-pesquisa.md",
+   "tipo": "nota"
+  },
+  {
+   "de": "docs/futuro/ideias-futuras.md",
+   "para": "docs/resultados.md",
    "tipo": "nota"
   },
   {
@@ -5494,6 +5519,21 @@
    "de": "docs/glossario/deteccao-conformal.md",
    "para": "docs/glossario/testes-para-classificadores.md",
    "tipo": "nota"
+  },
+  {
+   "de": "docs/glossario/deteccao-conformal.md",
+   "para": "docs/resultados.md",
+   "tipo": "nota"
+  },
+  {
+   "de": "docs/glossario/deteccao-conformal.md",
+   "para": "scripts/04_avaliacao/avaliar_conformal.py",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "docs/glossario/deteccao-conformal.md",
+   "para": "src/pixfraud/conformal.py",
+   "tipo": "arquivo"
   },
   {
    "de": "docs/glossario/deteccao-conformal.md",
@@ -7972,6 +8012,11 @@
   },
   {
    "de": "docs/proximos-passos.md",
+   "para": "scripts/04_avaliacao/avaliar_conformal.py",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "docs/proximos-passos.md",
    "para": "scripts/04_avaliacao/avaliar_gnn.py",
    "tipo": "arquivo"
   },
@@ -8083,6 +8128,11 @@
   {
    "de": "docs/resultados.md",
    "para": "docs/glossario/delta-de-cliff.md",
+   "tipo": "nota"
+  },
+  {
+   "de": "docs/resultados.md",
+   "para": "docs/glossario/deteccao-conformal.md",
    "tipo": "nota"
   },
   {
@@ -8222,6 +8272,11 @@
   },
   {
    "de": "docs/resultados.md",
+   "para": "reports/04_avaliacao/figures/conformal.png",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "docs/resultados.md",
    "para": "reports/04_avaliacao/figures/online_deteccao.png",
    "tipo": "arquivo"
   },
@@ -8233,6 +8288,11 @@
   {
    "de": "docs/resultados.md",
    "para": "reports/04_avaliacao/results/cenarios_efeitos.csv",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "docs/resultados.md",
+   "para": "reports/04_avaliacao/results/conformal_resumo.csv",
    "tipo": "arquivo"
   },
   {
@@ -8357,6 +8417,11 @@
   },
   {
    "de": "docs/resultados.md",
+   "para": "scripts/04_avaliacao/avaliar_conformal.py",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "docs/resultados.md",
    "para": "scripts/04_avaliacao/avaliar_deteccao_online.py",
    "tipo": "arquivo"
   },
@@ -8408,6 +8473,11 @@
   {
    "de": "docs/resultados.md",
    "para": "src/pixfraud/algorithms.py",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "docs/resultados.md",
+   "para": "src/pixfraud/conformal.py",
    "tipo": "arquivo"
   },
   {
@@ -9138,6 +9208,11 @@
   {
    "de": "reports/mapa-dos-resultados.md",
    "para": "reports/04_avaliacao/figures/cenarios_efeitos.png",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "reports/mapa-dos-resultados.md",
+   "para": "reports/04_avaliacao/figures/conformal.png",
    "tipo": "arquivo"
   },
   {

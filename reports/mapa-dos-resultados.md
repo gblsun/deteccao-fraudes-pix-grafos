@@ -325,6 +325,11 @@ fraude que são empresas de fachada (`calibrado`, 30 sementes novas, IC 95%).
 *Fonte: `avaliar_fraude_pj.py`.*
 ![Separar PF de PJ quando a fraude usa empresas](05_interpretacao/figures/fraude_pj.png)
 
+**Figura 24** — Decisão conformal: alarmes falsos observados contra a taxa pedida e fraudes achadas,
+com a calibração só de legítimas e com 10% das fraudes passadas escondidas nela (30 meses de teste).
+*Fonte: `avaliar_conformal.py`.*
+![Decisão conformal](04_avaliacao/figures/conformal.png)
+
 ## Material interativo
 
 Não são figuras estáticas, então ficam fora da lista numerada acima:

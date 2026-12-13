@@ -30,8 +30,12 @@ mas supõem dados gaussianos e um atributo por vez, o que não combina com o Pix
 e muitos atributos).
 
 **Cuidado.** A garantia vale se a calibração for de contas realmente normais e parecidas
-com as testadas. Fraudes escondidas na calibração deixam o teste mais permissivo.
+com as testadas. Fraudes escondidas na calibração têm escore alto e aumentam o p-valor das outras:
+o teste fica mais **conservador**, não mais permissivo, e deixa passar fraude.
 
-**No projeto.** Ainda não implementado: ver a ideia
+**No projeto.** [`pixfraud.conformal`](../../src/pixfraud/conformal.py), avaliado em
+[`avaliar_conformal.py`](../../scripts/04_avaliacao/avaliar_conformal.py): a taxa de alarmes falsos
+ficou dentro da pedida, e 10% de fraudes escondidas na calibração já levam as fraudes achadas de 98%
+para 61% ([resultados, seção 7.1](../resultados.md)). A ideia original e o que falta estão em
 [detecção conformal com controle de alarmes falsos](../futuro/deteccao-conformal-com-fdr.md).
 Outros testes estão em [testes para classificadores](testes-para-classificadores.md).
