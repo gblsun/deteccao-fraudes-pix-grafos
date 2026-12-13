@@ -8,12 +8,16 @@ que é preciso para refazê-lo (commit, configuração, sementes, versões).
 from __future__ import annotations
 
 import copy
+import hashlib
 import importlib.metadata
 import inspect
 import json
+import pickle
 import platform
+import shutil
 import subprocess
-from collections.abc import Iterable, Iterator
+import sys
+from collections.abc import Callable, Iterable, Iterator
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass, replace
 from datetime import datetime
@@ -128,6 +132,39 @@ def run_seeds(
         futures = [pool.submit(_run_one_seed, simulation, config, seed, feature_sets, models) for seed in seeds]
         for future in futures:
             yield future.result()
+
+
+def run_resumable(function: Callable, jobs: list[tuple], folder: str | Path, processes: int = 1) -> Iterator:
+    """``function(*job)`` para cada job, em paralelo, salvando cada resultado assim que fica pronto.
+
+    Se a execução cair no meio (queda de energia, sessão encerrada), rodar de novo reaproveita o que
+    está em ``folder``. O nome de cada arquivo é um resumo dos argumentos e do código de ``function`` e
+    dos módulos do pacote em uso: mudar a configuração ou esse código recalcula. A pasta é
+    apagada quando todos terminam.
+    Produz os resultados na ordem dos jobs.
+    """
+    folder = Path(folder)
+    folder.mkdir(parents=True, exist_ok=True)
+    code = hashlib.sha256(Path(inspect.getfile(function)).read_bytes())
+    used = [m.__file__ for name, m in sys.modules.items() if name.startswith("pixfraud.") and m.__file__]
+    for path in sorted(used):
+        code.update(Path(path).read_bytes())
+    files = [folder / (hashlib.sha256(code.digest() + repr(job).encode()).hexdigest()[:24] + ".pkl") for job in jobs]
+    with ProcessPoolExecutor(max_workers=processes) as pool:
+        futures = [None if file.exists() else pool.submit(_run_and_save, function, job, file)
+                   for job, file in zip(jobs, files, strict=True)]
+        for future, file in zip(futures, files, strict=True):
+            if future is not None:
+                future.result()
+            yield pickle.loads(file.read_bytes())
+    shutil.rmtree(folder)
+
+
+def _run_and_save(function: Callable, job: tuple, file: Path) -> None:
+    """Roda um job e grava o resultado de uma vez só (um arquivo pela metade nunca fica com o nome final)."""
+    partial = file.with_suffix(".parcial")
+    partial.write_bytes(pickle.dumps(function(*job)))
+    partial.replace(file)
 
 
 def _run_one_seed(simulation, config, seed, feature_sets, models):

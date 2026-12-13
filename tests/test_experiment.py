@@ -14,6 +14,7 @@ from pixfraud.experiment import (
     feature_ablation,
     known_fraud_scores,
     load_scenarios,
+    run_resumable,
     run_seeds,
     save_metadata,
     seeded_models,
@@ -129,3 +130,22 @@ def test_supervised_scores_rejects_unknown_model():
     features, labels = _planted()
     with pytest.raises(ValueError, match="desconhecido"):
         supervised_scores(features, labels, model="svm")
+
+
+def _square(x, folder):
+    """Job de ``test_run_resumable``: conta quantas vezes cada valor foi calculado."""
+    with open(f"{folder}/{x}.txt", "a", encoding="utf-8") as f:
+        f.write("x")
+    if x == 3 and not Path(folder, "conserta").exists():
+        raise RuntimeError("queda no meio")
+    return x * x
+
+
+def test_run_resumable_continues_after_a_crash(tmp_path):
+    jobs = [(x, str(tmp_path)) for x in range(5)]
+    with pytest.raises(RuntimeError):
+        list(run_resumable(_square, jobs, tmp_path / "progresso"))
+    (tmp_path / "conserta").touch()
+    assert list(run_resumable(_square, jobs, tmp_path / "progresso")) == [0, 1, 4, 9, 16]
+    assert (tmp_path / "0.txt").read_text() == "x"  # o que já estava pronto não foi refeito
+    assert not (tmp_path / "progresso").exists()

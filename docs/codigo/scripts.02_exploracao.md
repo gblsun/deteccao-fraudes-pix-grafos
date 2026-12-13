@@ -229,6 +229,65 @@ Uso:
 - `def structural_null(graph: nx.DiGraph, members: pd.DataFrame, n_samples: int, seed: int) -> list[dict]`: As marcas estruturais de cada padrão contra grafos aleatórios com os mesmos graus.
 - `def found_by_models(scores: dict, labels: pd.Series, members: pd.DataFrame, seed: int) -> list[dict]`: Para cada modelo e padrão: quantas contas do padrão estão no top-k, contra um sorteio de k contas.
 
+## [`testes_por_padrao_externo.py`](../../scripts/02_exploracao/testes_por_padrao_externo.py)
+
+H8 fora do gerador: os padrões de lavagem do AMLworld deixam a marca prevista, e os modelos os acham?
+
+Repete `testes_por_padrao.py` num dataset que não fomos nós que geramos e que diz a tipologia de cada
+tentativa de lavagem. A rede é uma só (o período inteiro), então não há repetição por semente: o tamanho
+da amostra é o nº de contas de cada padrão. As hipóteses (`HYPOTHESES`) foram escritas antes de ver
+qualquer resultado, a partir do desenho de cada tipologia.
+
+Cada hipótese vale para uma **posição** (`pixfraud.external.pattern_positions`): no leque de entrada, o
+centro é quem recebe; as pontas são contas comuns que fizeram um Pix.
+
+1. **A marca existe?** Mann-Whitney unilateral com Holm por padrão e delta de Cliff (positivo = como
+   previsto), contra duas referências:
+   * `legitimas`: uma amostra das contas sem lavagem;
+   * `mesmo_grau`: legítimas com grau de entrada e de saída quase iguais. É o controle difícil: diz se
+     sobra alguma marca além de "tem muitos parceiros". As hipóteses de grau não são testadas aqui.
+2. **A forma é mais comum que o acaso?** Modelo nulo com os mesmos graus, para ciclos curtos, caminhos
+   paralelos e densidade entre as contas do padrão.
+3. **Os modelos acham?** Recall no top-k (k = nº de contas com lavagem) por tipologia e teste
+   hipergeométrico contra um sorteio, com os atributos `completo`.
+
+**O recorte importa.** As tentativas de lavagem usam várias moedas. Só com dólar (`amlworld_pix`), a
+maioria fica partida e a forma some; por isso o padrão aqui é ACH e Wire em todas as moedas. As marcas
+usadas são contagens, tempos e razões dentro da conta, que não dependem da moeda. O quanto de cada
+tentativa sobrou sai em `h8_recorte.csv`.
+
+Saídas em reports/amlworld/results/ (com `--nome` no lugar de h8): h8_marcas.csv, h8_nulo.csv,
+h8_modelos.csv, h8_contas.csv (nº de contas por tipologia e posição), h8_recorte.csv e h8_meta.json;
+figura reports/amlworld/figures/h8_marcas.png.
+
+Uso:
+    python scripts/02_exploracao/testes_por_padrao_externo.py --dados data/external/amlworld_pix_moedas \
+        --padroes data/raw/amlworld/HI-Small_Patterns.txt
+
+**Opções de linha de comando**
+
+| Opção | Padrão | Para quê |
+|---|---|---|
+| `--config` | `'configs/experimento.yaml'` |  |
+| `--dados` | `'data/external/amlworld_pix_moedas'` |  |
+| `--padroes` | `'data/raw/amlworld/HI-Small_Patterns.tx…` |  |
+| `--amostra-legitimas` | `2000` |  |
+| `--vizinhas` | `5` | legítimas de mesmo grau por conta do padrão |
+| `--amostras-nulas` | `50` |  |
+| `--modelos` | `MODELS` | vazio = pular |
+| `--semente` | `42` |  |
+| `--nome` | `'h8'` | prefixo dos arquivos de saída |
+| `--saida` | `'reports/amlworld'` |  |
+
+**Funções**
+
+- `def main() -> None`: Ponto de entrada: lê os argumentos da linha de comando e roda o script (ver a docstring do módulo).
+- `def _kept(patterns: pd.DataFrame, tx: pd.DataFrame) -> pd.DataFrame`: Quanto de cada tipologia sobrou no recorte: transações e tentativas inteiras.
+- `def _marks(accounts, tx, graph, labels, members, args) -> pd.DataFrame`: Mann-Whitney de cada hipótese, contra a amostra de legítimas e contra as de mesmo grau.
+- `def _null(graph, members, args) -> pd.DataFrame`: As marcas de forma de cada tipologia contra redes sorteadas com os mesmos graus.
+- `def _models(accounts, tx, config, members, models) -> pd.DataFrame`: Recall no top-k de cada tipologia, por modelo, contra um sorteio de k contas.
+- `def _plot(marks: pd.DataFrame, path: Path) -> None`: Delta de Cliff de cada hipótese contra as legítimas e contra as legítimas de mesmo grau.
+
 ## [`visualizar_rede.py`](../../scripts/02_exploracao/visualizar_rede.py)
 
 Gera o explorador interativo da rede inteira (HTML).

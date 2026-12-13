@@ -41,6 +41,8 @@ simulacao:
   p_organizer: 0.0             # fração de pessoas que organizam vaquinhas
   p_fast_forwarder: 0.0        # fração de pessoas que repassam o salário em poucas horas
   p_recruited_mule: 0.0        # fração das laranjas que são contas com histórico legítimo
+  p_company_fraud_account: 0.0 # fração das contas abertas para a fraude que são PJ (empresa de fachada)
+  front_company_sales: 0       # nº médio de Pix comuns de clientes que cada empresa de fachada recebe
   collector_cashout: false     # a coletora saca o dinheiro para uma corretora
   cashout_delay_min: 180       # tempo médio (min) até cada saque
   collector_payouts: 0         # nº médio de Pix da coletora para pessoas e comércios (reunião de 24/09)

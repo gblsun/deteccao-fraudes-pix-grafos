@@ -23,10 +23,13 @@ instalado.
 
 | Arquivo | Módulo | Principais verificações |
 |---------|--------|-------------------------|
-| `test_simulation.py` | `simulation` | mesma semente = mesmo dataset; papéis e rótulos; parâmetros de realismo (horário, idade, inativos, relógio de atividade); auditoria de papéis em todos os cenários; estrutura aleatória (varia com a semente, não muda nada quando desligada) |
+| `test_simulation.py` | `simulation` | mesma semente = mesmo dataset; papéis e rótulos; parâmetros de realismo (horário, idade, inativos, relógio de atividade); auditoria de papéis em todos os cenários; estrutura aleatória (varia com a semente, não muda nada quando desligada); empresas de fachada só mudam o tipo da conta |
 | `test_graph_tools.py` | `graph` | agregação de Pix repetidos, CSV de exemplo, matriz de adjacência, trilha do dinheiro |
 | `test_features.py` | `features` | cada atributo calculado à mão num grafo pequeno |
 | `test_temporal.py` | `temporal` | caminhos que respeitam o tempo, espera máxima, tempo de permanência |
+| `test_bursts.py` | `bursts` | pagadores distintos e novos na última hora, contados à mão; não olha para o futuro; vizinhos suspeitos num triângulo |
+| `test_account_type.py` | `account_type` | posição e padronização dentro do tipo; rede sem os Pix de empresas |
+| `test_conformal.py` | `conformal` | p-valores e Benjamini-Hochberg à mão; tamanho mínimo da calibração; a taxa de alarmes falsos fica abaixo da pedida em dados sorteados |
 | `test_communities.py` | `communities` | comunidades, k-núcleos, subgrafo denso plantado, FRAUDAR acha as quadrilhas uma depois da outra e ignora o bloco que é a rede inteira, OddBall acha a estrela |
 | `test_flow.py` | `flow` | fluxo máximo = corte mínimo, contas a bloquear, propagação de risco |
 | `test_algorithms.py` | `algorithms` | caminho gargalo, ramificação máxima, VF2, HITS, cosseno = ângulo entre vetores |
@@ -36,8 +39,8 @@ instalado.
 | `test_tuning.py` | `tuning`, `models` | os módulos antigos reexportam os mesmos modelos; toda grade usa modelos e hiperparâmetros que existem; a grade só se amplia na ponta do vencedor, no mesmo passo e sem passar do limite; a configuração atual entra uma vez e vence os empates |
 | `test_evaluation.py` | `evaluation`, `visualization` | recall por grupo; matriz de resultados |
 | `test_stats.py` | `stats` | delta de Cliff, Holm, bootstrap, testes pareados, modelo nulo |
-| `test_experiment.py` | `experiment` | uma rodada por semente; cenários válidos |
-| `test_external.py` | `external` | AMLworld e PaySim (com arquivos de exemplo embutidos), formas de pagamento, tipologias, janelas |
+| `test_experiment.py` | `experiment` | uma rodada por semente; cenários válidos; `run_resumable` continua de onde parou depois de um erro |
+| `test_external.py` | `external` | AMLworld e PaySim (com arquivos de exemplo embutidos), formas de pagamento, tipologias, posição na tentativa (origem, meio, destino), janelas |
 | `test_buscar.py` | `scripts/ferramentas/buscar.py` | acentos e separadores ignorados, palavras de parada, nota do título primeiro, vizinhos sem bibliotecas, código citado nas notas |
 | `test_historico.py` | `scripts/ferramentas/gerar_historico.py` | dias em ordem, contagem por tipo de arquivo, link para o diário; a nota versionada acompanha os commits (pulado em clone parcial, como no CI) |
 | `test_online.py` | `online` | dinheiro recuperado calculado à mão, exposição, pontos de corte |

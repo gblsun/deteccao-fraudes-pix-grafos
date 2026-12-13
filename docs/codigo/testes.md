@@ -8,6 +8,15 @@ tags: [codigo]
 
 Como rodar e o que cada grupo cobre: [mapa dos testes](../../tests/mapa-dos-testes.md) · [mapa do código](mapa-do-codigo.md)
 
+## [`test_account_type.py`](../../tests/test_account_type.py)
+
+Testes de `pixfraud.account_type`: comparar cada conta só com as do mesmo tipo (PF ou PJ).
+
+- `test_is_company_follows_the_given_order`
+- `test_rank_within_type_ignores_the_other_type`
+- `test_standardize_within_type_centers_each_type`
+- `test_without_company_payments`
+
 ## [`test_algorithms.py`](../../tests/test_algorithms.py)
 
 Testes de `pixfraud.algorithms`: caminho gargalo, ramificação máxima, VF2, HITS e similaridade.
@@ -53,6 +62,14 @@ Download dos dados abertos do BCB, sem rede: o `urlopen` é substituído.
 - `test_desiste_depois_das_tentativas`
 - `test_nao_tenta_de_novo_em_erro_definitivo`
 
+## [`test_bursts.py`](../../tests/test_bursts.py)
+
+Testes de `pixfraud.bursts`: rajadas e vizinhos suspeitos calculados à mão.
+
+- `test_burst_counts_distinct_and_new_payers`
+- `test_burst_features_do_not_see_the_future`
+- `test_group_features_by_hand`
+
 ## [`test_buscar.py`](../../tests/test_buscar.py)
 
 Testes da busca única (scripts/ferramentas/buscar.py) num cofre e num grafo de código minúsculos.
@@ -74,6 +91,16 @@ Testes de `pixfraud.communities`: comunidades, k-núcleos, subgrafo denso e OddB
 - `test_fraudar_scores_ignore_a_block_that_is_most_of_the_network`
 - `test_oddball_flags_star`
 - `test_structural_features_columns`
+
+## [`test_conformal.py`](../../tests/test_conformal.py)
+
+Testes de `pixfraud.conformal`: p-valores à mão, Benjamini-Hochberg e a garantia em dados sorteados.
+
+- `test_pvalues_by_hand`
+- `test_pvalues_within_group`
+- `test_benjamini_hochberg_by_hand`
+- `test_calibration_needed_is_the_exact_limit`
+- `test_fdr_is_controlled_on_average`
 
 ## [`test_docs.py`](../../tests/test_docs.py)
 
@@ -116,6 +143,7 @@ Testes de `pixfraud.experiment`: várias sementes e leitura dos cenários.
 - `test_supervised_scores_are_out_of_fold`
 - `test_known_fraud_scores_learn_from_a_few_known`
 - `test_supervised_scores_rejects_unknown_model`
+- `test_run_resumable_continues_after_a_crash`
 
 ## [`test_exploration.py`](../../tests/test_exploration.py)
 
@@ -143,6 +171,7 @@ Testes de `pixfraud.external`: AMLworld e PaySim com arquivos de exemplo embutid
 - `test_load_paysim`
 - `test_amlworld_payment_formats`
 - `test_load_amlworld_patterns`
+- `test_pattern_positions`
 - `test_time_windows_relabel_each_window`
 
 ## [`test_features.py`](../../tests/test_features.py)
@@ -279,6 +308,11 @@ Testes de fumaça dos scripts de avaliação, num dataset minúsculo.
 - `test_gerar_relatorio`
 - `test_investigar_falsos_positivos`
 - `test_investigar_calibrado`
+- `test_investigar_salario`
+- `test_avaliar_fraude_pj`
+- `test_testes_por_padrao_externo`
+- `test_avaliar_conformal`
+- `test_avaliar_janelas_de_1h`
 - `test_auditar_papeis`
 - `test_gerar_dataset_com_estrutura_aleatoria`
 
@@ -316,6 +350,8 @@ Testes de `pixfraud.simulation`: reprodutibilidade, rótulos e parâmetros de re
 - `test_audit_catches_a_wrong_role`
 - `test_random_structure_off_draws_nothing`
 - `test_random_structure_varies_with_the_seed`
+- `test_company_fraud_accounts_only_change_the_type`
+- `test_front_companies_receive_ordinary_customers`
 
 ## [`test_stats.py`](../../tests/test_stats.py)
 

@@ -173,11 +173,12 @@ Usadas só dentro do módulo (o nome começa com `_`).
 - `def _later(cfg, t, delay)`: Instante `delay` depois de `t`, empurrado para o horário de atividade se for o caso.
 - `def _collector_payouts(rng, cfg, ring_tx, collector, people, merchants) -> pd.DataFrame`: A coletora esvazia o que recebeu: vários Pix de saída para pessoas e comércios.
 - `def _camouflage_transactions(rng, cfg, accounts, people, merchants, day_p=None) -> pd.DataFrame`: Movimentações comuns das contas criadas para a fraude, para que não sejam triviais de isolar.
+- `def _front_companies(cfg, created, people) -> tuple[set[str], pd.DataFrame]`: As contas da quadrilha abertas como PJ e os Pix de clientes que elas recebem para parecer um negócio.
 - `def _has_look_alikes(cfg) -> bool`: O cenário tem contas legítimas parecidas com fraude (salários, vaquinhas, repasses)?
 - `def _look_alike_transactions(rng, cfg, people, merchants, community, day_p=None) -> pd.DataFrame`: Pix legítimos que se parecem com partes de uma quadrilha ("negativos difíceis").
 - `def _salary_days(cfg) -> list[int]`: Dias do período (a partir de 0) em que cai o `salary_business_day`-ésimo dia útil do mês.
 - `def _contestations(rng, cfg, tx: pd.DataFrame) -> pd.DataFrame`: Coluna `contestado_em`: quando a vítima contestou o golpe (vazia nos demais Pix).
-- `def _accounts_table(rng, people, merchants, roles, victims, p_new_fraud_account) -> pd.DataFrame`: Tabela de contas: tipo, idade (contas de fraude tendem a ser novas), papel e se é vítima.
+- `def _accounts_table(rng, people, merchants, roles, victims, p_new_fraud_account, companies=()) -> pd.DataFrame`: Tabela de contas: tipo, idade (contas de fraude tendem a ser novas), papel e se é vítima.
 
 ## Quem usa este módulo
 
@@ -192,22 +193,27 @@ Usadas só dentro do módulo (o nome começa com `_`).
 - [`scripts/02_exploracao/analisar_tipo_de_rede.py`](scripts.02_exploracao.md)
 - [`scripts/02_exploracao/inferencia_atributos.py`](scripts.02_exploracao.md)
 - [`scripts/02_exploracao/testes_por_padrao.py`](scripts.02_exploracao.md)
+- [`scripts/02_exploracao/testes_por_padrao_externo.py`](scripts.02_exploracao.md)
 - [`scripts/02_exploracao/visualizar_rede.py`](scripts.02_exploracao.md)
 - [`scripts/03_modelos/avaliar_modelos.py`](scripts.03_modelos.md)
 - [`scripts/03_modelos/otimizar_hiperparametros.py`](scripts.03_modelos.md)
 - [`scripts/03_modelos/rodar_experimento.py`](scripts.03_modelos.md)
 - [`scripts/04_avaliacao/avaliar_atributos.py`](scripts.04_avaliacao.md)
 - [`scripts/04_avaliacao/avaliar_cenarios.py`](scripts.04_avaliacao.md)
+- [`scripts/04_avaliacao/avaliar_conformal.py`](scripts.04_avaliacao.md)
 - [`scripts/04_avaliacao/avaliar_deteccao_online.py`](scripts.04_avaliacao.md)
 - [`scripts/04_avaliacao/avaliar_externo.py`](scripts.04_avaliacao.md)
 - [`scripts/04_avaliacao/avaliar_fraudar.py`](scripts.04_avaliacao.md)
 - [`scripts/04_avaliacao/avaliar_gnn.py`](scripts.04_avaliacao.md)
 - [`scripts/04_avaliacao/avaliar_gnn_rotulos.py`](scripts.04_avaliacao.md)
+- [`scripts/04_avaliacao/avaliar_janelas_de_1h.py`](scripts.04_avaliacao.md)
 - [`scripts/04_avaliacao/avaliar_propagacao.py`](scripts.04_avaliacao.md)
 - [`scripts/04_avaliacao/avaliar_robustez.py`](scripts.04_avaliacao.md)
 - [`scripts/04_avaliacao/avaliar_sementes.py`](scripts.04_avaliacao.md)
+- [`scripts/05_interpretacao/avaliar_fraude_pj.py`](scripts.05_interpretacao.md)
 - [`scripts/05_interpretacao/investigar_calibrado.py`](scripts.05_interpretacao.md)
 - [`scripts/05_interpretacao/investigar_falsos_positivos.py`](scripts.05_interpretacao.md)
+- [`scripts/05_interpretacao/investigar_salario.py`](scripts.05_interpretacao.md)
 - [`scripts/ferramentas/gerar_ilustracoes.py`](scripts.ferramentas.md)
 - [`scripts/ferramentas/ilustrar_testes.py`](scripts.ferramentas.md)
 - [`tests/test_app.py`](testes.md)

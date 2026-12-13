@@ -151,8 +151,10 @@ Usadas só dentro do módulo (o nome começa com `_`).
 ## Quem usa este módulo
 
 - [`app/explorador.py`](app.md)
+- [`pixfraud.bursts`](pixfraud.bursts.md)
 - [`scripts/02_exploracao/criar_grafo.py`](scripts.02_exploracao.md)
 - [`scripts/02_exploracao/testes_por_padrao.py`](scripts.02_exploracao.md)
+- [`scripts/02_exploracao/testes_por_padrao_externo.py`](scripts.02_exploracao.md)
 - [`scripts/ferramentas/gerar_ilustracoes.py`](scripts.ferramentas.md)
 - [`tests/test_algorithms.py`](testes.md)
 - [`tests/test_patterns.py`](testes.md)

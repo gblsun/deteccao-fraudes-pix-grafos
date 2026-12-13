@@ -111,6 +111,8 @@ class SimulationConfig:
     p_fast_forwarder: float = 0.0        # fração de pessoas que repassam o salário em poucas horas
     # quadrilhas mais realistas
     p_recruited_mule: float = 0.0        # fração das laranjas que são pessoas com histórico legítimo
+    p_company_fraud_account: float = 0.0  # fração das contas abertas para a fraude que são PJ (de fachada)
+    front_company_sales: float = 0.0     # nº médio de Pix comuns de clientes que cada PJ de fachada recebe
     collector_cashout: bool = False      # a coletora tira o dinheiro para uma corretora
     cashout_delay_min: float = 180.0     # tempo médio (min) até cada saque da coletora
     collector_payouts: float = 0.0       # nº médio de Pix da coletora para pessoas e comércios, por quadrilha
@@ -133,7 +135,7 @@ class SimulationConfig:
         if unknown or not self.laundering_typologies:
             raise ValueError(f"laundering_typologies deve conter apenas {LAUNDERING_TYPOLOGIES}")
         for name in ("p_merchant", "p_contact", "p_chain", "p_new_fraud_account", "quiet_fraction",
-                     "p_organizer", "p_fast_forwarder", "p_recruited_mule", "p_contested"):
+                     "p_organizer", "p_fast_forwarder", "p_recruited_mule", "p_company_fraud_account", "p_contested"):
             if not 0.0 <= getattr(self, name) <= 1.0:
                 raise ValueError(f"{name} deve estar entre 0 e 1")
         if self.collector_cashout and self.collector_payouts > 0:
@@ -274,6 +276,9 @@ def generate_dataset(cfg: SimulationConfig) -> tuple[pd.DataFrame, pd.DataFrame]
         victims |= ring_victims
     created = np.array([a for a in roles if a not in recruited], dtype=people.dtype)
     parts.append(_camouflage_transactions(rng, cfg, created, people, merchants, day_p))
+    companies, sales = _front_companies(cfg, created, people)
+    if len(sales):
+        parts.append(sales)
     if _has_look_alikes(cfg):
         parts.append(_look_alike_transactions(rng, cfg, people, merchants, community, day_p))
 
@@ -285,7 +290,7 @@ def generate_dataset(cfg: SimulationConfig) -> tuple[pd.DataFrame, pd.DataFrame]
     tx.insert(0, "tx_id", [f"T{i:07d}" for i in range(len(tx))])
     tx = tx[["tx_id", "timestamp", "sender", "receiver", "amount", "is_fraud", "scenario"]]
 
-    accounts = _accounts_table(rng, people, merchants, roles, victims, cfg.p_new_fraud_account)
+    accounts = _accounts_table(rng, people, merchants, roles, victims, cfg.p_new_fraud_account, companies)
     if cfg.p_contested > 0:
         tx = _contestations(rng, cfg, tx)
     return accounts, tx
@@ -628,6 +633,29 @@ def _camouflage_transactions(rng, cfg, accounts, people, merchants, day_p=None) 
     })
 
 
+def _front_companies(cfg, created, people) -> tuple[set[str], pd.DataFrame]:
+    """As contas da quadrilha abertas como PJ e os Pix de clientes que elas recebem para parecer um negócio.
+
+    Usa um gerador próprio (``default_rng([seed, 2])``): com a mesma semente, mudar a fração de PJ só
+    troca o tipo das contas, e todos os outros Pix continuam iguais. Isso permite comparar a mesma rede
+    com e sem empresas de fachada. As laranjas recrutadas são pessoas e continuam PF.
+    """
+    if cfg.p_company_fraud_account == 0:
+        return set(), pd.DataFrame(columns=COLUMNS)
+    rng = np.random.default_rng([cfg.seed, 2])
+    companies = created[rng.random(len(created)) < cfg.p_company_fraud_account]
+    receiver = np.repeat(companies, rng.poisson(cfg.front_company_sales, len(companies)))
+    n = receiver.size
+    sales = pd.DataFrame({
+        "t": _random_seconds(rng, n, cfg.n_days, _day_weights(cfg)),
+        "sender": rng.choice(people, n),
+        "receiver": receiver,
+        "amount": _amounts(rng, cfg, np.ones(n, dtype=bool)),
+        "scenario": "normal",
+    })
+    return set(companies), sales
+
+
 def _has_look_alikes(cfg) -> bool:
     """O cenário tem contas legítimas parecidas com fraude (salários, vaquinhas, repasses)?"""
     return (cfg.employees_per_merchant > 0 or cfg.supplier_tx_per_week > 0 or cfg.p_organizer > 0
@@ -729,7 +757,7 @@ def _contestations(rng, cfg, tx: pd.DataFrame) -> pd.DataFrame:
     return tx
 
 
-def _accounts_table(rng, people, merchants, roles, victims, p_new_fraud_account) -> pd.DataFrame:
+def _accounts_table(rng, people, merchants, roles, victims, p_new_fraud_account, companies=()) -> pd.DataFrame:
     """Tabela de contas: tipo, idade (contas de fraude tendem a ser novas), papel e se é vítima."""
     person_ids = set(people)
     created = [a for a in roles if a not in person_ids]  # contas abertas para a fraude
@@ -751,6 +779,7 @@ def _accounts_table(rng, people, merchants, roles, victims, p_new_fraud_account)
         ]),
         "role": role,
     })
+    accounts.loc[accounts["account_id"].isin(companies), "account_type"] = "PJ"
     accounts["is_fraud"] = accounts["role"].isin(FRAUD_ROLES)
     accounts["is_victim"] = accounts["account_id"].isin(victims)
     return accounts.sort_values("account_id").reset_index(drop=True)

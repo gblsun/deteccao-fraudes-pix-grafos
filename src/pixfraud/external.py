@@ -136,6 +136,23 @@ def pattern_accounts(patterns: pd.DataFrame) -> pd.DataFrame:
     return members.drop_duplicates().sort_values(["typology", "account_id"]).reset_index(drop=True)
 
 
+def pattern_positions(patterns: pd.DataFrame, transactions: pd.DataFrame | None = None) -> pd.DataFrame:
+    """Posição de cada conta em cada tentativa: ``origem`` (só envia), ``destino`` (só recebe) ou ``meio``.
+
+    Com ``transactions``, valem só os Pix da tentativa que estão nesse recorte (por moeda ou forma de
+    pagamento). Colunas: ``attempt``, ``typology``, ``account_id`` e ``posicao``. No leque de entrada
+    (``fan_in``), por exemplo, o centro é o ``destino``; no junta-e-espalha (``gather_scatter``), o ``meio``.
+    """
+    keys = ["timestamp", "sender", "receiver", "amount"]
+    if transactions is not None:
+        patterns = patterns.merge(transactions.loc[transactions["is_fraud"], keys].drop_duplicates(), on=keys)
+    sides = pd.concat([patterns[["attempt", "typology", side]].rename(columns={side: "account_id"}).assign(lado=side)
+                       for side in ("sender", "receiver")])
+    groups = sides.groupby(["attempt", "typology", "account_id"])["lado"]
+    both, only = groups.nunique().eq(2), groups.first().map({"sender": "origem", "receiver": "destino"})
+    return only.mask(both, "meio").rename("posicao").reset_index()
+
+
 def time_windows(transactions: pd.DataFrame, days: int) -> Iterator[tuple[pd.Timestamp, pd.DataFrame, pd.DataFrame]]:
     """Divide as transações em janelas consecutivas de ``days`` dias.
 

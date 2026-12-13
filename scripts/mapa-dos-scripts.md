@@ -34,6 +34,7 @@ os resultados de cada etapa vão para a pasta de mesmo nome em `reports/`.
 | [`analisar_tipo_de_rede.py`](02_exploracao/analisar_tipo_de_rede.py) | tipo de rede: lei de potência, componente gigante, comparação com Erdős–Rényi e Barabási–Albert, passeios aleatórios a partir das vítimas, cosseno × Jaccard | `configs/cenarios.yaml` | `reports/02_exploracao/results/tipo_de_rede_*.csv`, `tipo_de_rede_graus.png` | ~2 min (3 cenários × 5 sementes) |
 | [`inferencia_atributos.py`](02_exploracao/inferencia_atributos.py) | testes de hipótese sobre os atributos, nas sementes de validação: Mann-Whitney (fraude × legítima), Kruskal-Wallis + Dunn (6 papéis) e Fisher nas categóricas, com efeito e Holm | `configs/cenarios.yaml` | `reports/02_exploracao/results/inferencia_*`, `inferencia_papeis.png` | ~3 min (4 cenários × 5 sementes) |
 | [`testes_por_padrao.py`](02_exploracao/testes_por_padrao.py) | testes de hipótese por padrão de fraude (golpe, repasse, ciclo, espalha-junta, bipartido, saída): Mann-Whitney unilateral contra as legítimas e contra um controle difícil, modelo nulo com graus preservados para as marcas estruturais e o recall de cada modelo por padrão; leitura em [testes por padrão](../docs/testes-por-padrao.md) | `configs/cenarios.yaml` | `reports/02_exploracao/results/testes_padrao_*` | ~30 min (5 sementes de validação + 10 de teste) |
+| [`testes_por_padrao_externo.py`](02_exploracao/testes_por_padrao_externo.py) | repete os testes por padrão no AMLworld, que rotula a tipologia de cada lavagem: marcas contra legítimas e contra legítimas de mesmo grau, modelo nulo e recall por tipologia | `data/external/amlworld_pix_moedas/`, `data/raw/amlworld/` | `reports/amlworld/results/h8_*`, `h8_marcas.png` | ~20 min (253 mil contas) |
 | [`visualizar_rede.py`](02_exploracao/visualizar_rede.py) | página HTML da rede inteira, com filtros, linha do tempo e um seletor do modelo que pinta o risco (todos os modelos, separados em não supervisionados e supervisionados e ordenados pela AP) | `data/synthetic/` | `reports/estudos/rede_completa.html` | ~1 min |
 | [`criar_grafo.py`](02_exploracao/criar_grafo.py) | grafos avulsos: padrões, CSVs quaisquer, trilha do dinheiro, fluxo | CSV ou padrão | o arquivo de `--saida` | segundos |
 
@@ -57,6 +58,8 @@ os resultados de cada etapa vão para a pasta de mesmo nome em `reports/`.
 | [`avaliar_sementes.py`](04_avaliacao/avaliar_sementes.py) | quantas sementes bastam? AP média e IC 95% com 10, 100, 500 e 1000 sementes; variação da média de 10 sementes sorteadas | configuração | `reports/04_avaliacao/results/sementes_*.csv`, `sementes_convergencia.png` | ~1,5 h (1000 sementes, 4 processos) |
 | [`avaliar_cenarios.py`](04_avaliacao/avaliar_cenarios.py) | repete em cada cenário de dificuldade | `configs/cenarios.yaml` | `reports/04_avaliacao/results/cenarios_*.csv`, `cenarios_*.png` | ~3 h (8 cenários × 100 sementes, 8 processos); o `calibrado`, com 10 mil pessoas, leva mais. `--acrescentar` junta um cenário novo aos já salvos sem refazer os outros |
 | [`avaliar_deteccao_online.py`](04_avaliacao/avaliar_deteccao_online.py) | detecção ao longo do tempo: bloqueou a tempo? | `configs/cenarios.yaml` | `reports/04_avaliacao/results/online_*`, `online_deteccao.png` | dezenas de minutos |
+| [`avaliar_janelas_de_1h.py`](04_avaliacao/avaliar_janelas_de_1h.py) | rajadas de 1 hora, pagadores novos e vizinhos suspeitos ajudam a achar a quadrilha, e a achá-la a tempo? | `configs/cenarios.yaml` | `reports/04_avaliacao/results/janelas_1h_*`, `janelas_1h.png` | horas (2 cenários × 30 sementes, mais 10 ao longo do tempo) |
+| [`avaliar_conformal.py`](04_avaliacao/avaliar_conformal.py) | decide conta por conta com p-valor conformal e Benjamini-Hochberg: a taxa de alarmes falsos fica abaixo da pedida? E com fraudes escondidas na calibração? | `configs/cenarios.yaml` | `reports/04_avaliacao/results/conformal_*`, `conformal.png` | ~1 h (2 cenários × 30 meses de teste) |
 | [`avaliar_atributos.py`](04_avaliacao/avaliar_atributos.py) | ablação por atributo e teto supervisionado (Random Forest com os rótulos) | `configs/cenarios.yaml` | `reports/04_avaliacao/results/atributos_*`, `atributos_*.png` | ~20 min (5 sementes) |
 | [`avaliar_propagacao.py`](04_avaliacao/avaliar_propagacao.py) | culpa por associação: com parte das fraudes conhecidas, quanto se acha do resto? | `configs/cenarios.yaml` | `reports/04_avaliacao/results/propagacao_*`, `propagacao_average_precision.png` | ~10 min (10 sementes) |
 | [`avaliar_fraudar.py`](04_avaliacao/avaliar_fraudar.py) | FRAUDAR: blocos densos (só estrutura) contra o melhor detector e combinados | `configs/cenarios.yaml` | `reports/04_avaliacao/results/fraudar_*`, `fraudar_average_precision.png` | ~15 min (10 sementes) |
@@ -72,6 +75,8 @@ os resultados de cada etapa vão para a pasta de mesmo nome em `reports/`.
 |--------|-----------|----|-------|--------------|
 | [`investigar_falsos_positivos.py`](05_interpretacao/investigar_falsos_positivos.py) | quem são as contas de maior risco que não são fraude, com o papel real e os atributos que as levam ao topo (reunião de 01/10) | `configs/cenarios.yaml`, `data/synthetic/` | `reports/05_interpretacao/results/falsos_positivos_*`, `falsos_positivos_comercio.png` | ~1 h (4 cenários × 10 sementes) |
 | [`investigar_calibrado.py`](05_interpretacao/investigar_calibrado.py) | por que os atributos de grafo perdem no `calibrado`: quem está à frente das fraudes na fila, o efeito de separar PF de PJ e que mudança do cenário derruba o grafo | `configs/cenarios.yaml` | `reports/05_interpretacao/results/calibrado_*`, `calibrado_fila.png`, `calibrado_mudancas.png` | ~1 h (18 cenários × 30 sementes, `--processos 10`) |
+| [`investigar_salario.py`](05_interpretacao/investigar_salario.py) | que atributos de grafo o salário confunde: a mesma rede com e sem os Pix de salário, um atributo de cada vez | `configs/cenarios.yaml` | `reports/05_interpretacao/results/salario_*`, `salario_atributos.png` | ~25 min (2 cenários × 30 sementes, `--processos 10`) |
+| [`avaliar_fraude_pj.py`](05_interpretacao/avaliar_fraude_pj.py) | quanto do ganho de separar PF de PJ sobra quando a fraude também usa empresas de fachada, em sementes novas | `configs/cenarios.yaml` | `reports/05_interpretacao/results/fraude_pj_*`, `fraude_pj.png` | ~1 h (5 frações × 30 sementes, `--processos 10`) |
 
 ### Ferramentas
 
@@ -102,7 +107,9 @@ sementes explicitamente, então esse padrão não muda a reprodução oficial.
 
 As avaliações longas (`avaliar_externo.py`, `avaliar_deteccao_online.py` e `avaliar_sementes.py`) salvam cada
 janela ou semente assim que terminam. Se forem interrompidas, rodar de novo continua de
-onde parou; `--refazer` recalcula tudo.
+onde parou; `--refazer` recalcula tudo. `investigar_salario.py`, `avaliar_fraude_pj.py`,
+`avaliar_conformal.py` e `avaliar_janelas_de_1h.py` também retomam (`experiment.run_resumable`): cada rede
+pronta fica em `reports/<etapa>/logs/` até o fim, e mudar o código ou a configuração descarta o que havia.
 
 ## Reproduzir os resultados
 
@@ -120,7 +127,8 @@ python scripts/reproduzir_tudo.py --listar     # mostra as etapas, o tempo médi
 ```
 
 As etapas são `dataset`, `experimento`, `robustez`, `cenarios`, `online`, `atributos`,
-`propagacao`, `fraudar`, `calibrado`, `gnn` (pulada se o torch não estiver instalado) e `externo`. O dataset usa `--seed 42`, por isso o modo completo reproduz
+`propagacao`, `fraudar`, `conformal`, `janelas_1h`, `calibrado`, `salario`, `fraude_pj`, `gnn` (pulada se o
+torch não estiver instalado), `externo` e `externo_h8`. O dataset usa `--seed 42`, por isso o modo completo reproduz
 `reports/`. Uma etapa que falha interrompe as seguintes. O `.\scripts\reproduzir_tudo.ps1`
 continua funcionando (`-Rapido`, `-Refazer`) e só chama o `.py`.
 

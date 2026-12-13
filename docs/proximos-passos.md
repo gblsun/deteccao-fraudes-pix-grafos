@@ -12,8 +12,7 @@ Os próximos passos de pesquisa com mais contexto estão em
 
 Volta para o [índice da documentação](mapa-da-pesquisa.md).
 
-Última atualização: 2026-12-13 (causa da inversão no `calibrado`; antes, pendências do diário de 08/10, da reunião de 01/10 e de H8
-reunidas aqui).
+Última atualização: 2026-12-13 (salário e fraude com empresas no `calibrado`, H8 no AMLworld).
 
 ## As 10 próximas atividades, em ordem
 
@@ -34,10 +33,14 @@ reunidas aqui).
    Achado importante: no `calibrado`, os atributos de grafo sozinhos perdem para os
    tabulares, e só os temporais se sustentam. **O porquê foi testado em 13/12/2026**
    ([seção 2.8](resultados.md)): salários e fornecedores derrubam o grafo, e os valores do BCB
-   levantam o tabular. Separar PF de PJ ajuda, mas não devolve a vantagem ao grafo. **Novo
-   passo:** ver que atributos o salário confunde e pôr contas de fraude PJ no gerador.
-5. **Validação externa**: importar o AMLworld em `data/external/` ([data/README.md](../data/README.md)),
-   rodar a etapa `externo` e repetir H8 lá, onde cada caso tem a tipologia rotulada.
+   levantam o tabular. No mesmo dia, as seções 2.9 e 2.10 mostraram que o salário confunde a
+   intermediação e que o ganho de ordenar a fila por tipo de conta some quando metade da fraude usa
+   empresas. **Novo passo:** confirmar em sementes novas a padronização dos atributos por tipo, e
+   variar mais os comércios do gerador.
+5. **Validação externa**: ~~importar o AMLworld e repetir H8 lá~~, **feito em 13/12/2026**
+   ([testes por padrão](testes-por-padrao.md)). **Novo passo:** o recorte só em dólar, usado na
+   seção 8 dos [resultados](resultados.md), parte 356 das 370 tentativas de lavagem; rodar
+   `avaliar_externo.py --dados data/external/amlworld_pix_moedas` e refazer a tabela.
 6. **Detecção conformal com FDR**: implementar o p-valor conformal com Benjamini-Hochberg
    para decidir conta por conta com erro controlado ([ideia](futuro/deteccao-conformal-com-fdr.md)).
 7. **Detecção a tempo e atributos de grupo**: janelas de 1 hora, pagadores que nunca pagaram
@@ -61,9 +64,12 @@ reunidas aqui).
   próximo do Pix real, o grafo sozinho perde para o tabular e o melhor é o `temporal`
   (AP 0,29, ~190 vezes o acaso). Isso qualifica a conclusão principal da pesquisa.
   **A causa** (seção 2.8, 30 sementes): pagamentos de salário e a fornecedores confundem o
-  grafo, e os golpes de valor alto facilitam o tabular. Perguntar se vale adotar a fila
-  separada por PF e PJ, que leva o `temporal` de 0,27 para 0,44, e se o gerador deve ter
-  contas de fraude PJ.
+  grafo, e os golpes de valor alto facilitam o tabular. **A fila separada por PF e PJ** leva o
+  `temporal` de 0,28 para 0,46, mas o ganho some se metade da fraude usar empresas (seção 2.10).
+  Perguntar que fração de fraude PJ é razoável supor.
+- [ ] **O sinal mais forte do gerador não aparece no AMLworld**: lá, o dinheiro da lavagem não sai
+  mais rápido que o das contas comuns ([testes por padrão](testes-por-padrao.md)). Discutir o
+  quanto o relatório pode se apoiar no tempo de permanência.
 
 - [ ] Respostas à [reunião de 01/10](reunioes/2026-10-01.md): falsos positivos com percentil
   100% (são comércios de verdade, C001118 e C000560), auditoria de papéis e modelos de
@@ -100,7 +106,6 @@ reunidas aqui).
 
 ## Dados
 
-- [ ] **AMLworld não importado nesta máquina** (`data/external/` não existe).
 - [ ] Calibração do gerador com o BCB, bloqueada pelo erro 504 do servidor.
 
 ## Repositório
@@ -114,6 +119,10 @@ reunidas aqui).
 
 ## Feito desde a última atualização
 
+- [x] Que atributos o salário confunde e quanto o ganho de separar PF de PJ depende de a fraude não
+  usar empresas (13/12/2026; [resultados, seções 2.9 e 2.10](resultados.md)).
+- [x] AMLworld importado nesta máquina, sem conta no Kaggle ([data/README.md](../data/README.md)), e
+  H8 repetido lá (13/12/2026).
 - [x] `reports/estudos/anel.png` e `trilha.html`, saídas dos exemplos da
   [trilha de estudos](../estudos/trilha-de-estudos.md), entraram no `.gitignore` (13/12/2026).
 - [x] Por que o grafo perde no `calibrado` (13/12/2026):

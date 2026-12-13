@@ -42,6 +42,13 @@
    ]
   },
   {
+   "caminho": "docs/codigo/pixfraud.account_type.md",
+   "titulo": "`pixfraud.account_type`",
+   "tags": [
+    "codigo"
+   ]
+  },
+  {
    "caminho": "docs/codigo/pixfraud.algorithms.md",
    "titulo": "`pixfraud.algorithms`",
    "tags": [
@@ -63,8 +70,22 @@
    ]
   },
   {
+   "caminho": "docs/codigo/pixfraud.bursts.md",
+   "titulo": "`pixfraud.bursts`",
+   "tags": [
+    "codigo"
+   ]
+  },
+  {
    "caminho": "docs/codigo/pixfraud.communities.md",
    "titulo": "`pixfraud.communities`",
+   "tags": [
+    "codigo"
+   ]
+  },
+  {
+   "caminho": "docs/codigo/pixfraud.conformal.md",
+   "titulo": "`pixfraud.conformal`",
    "tags": [
     "codigo"
    ]
@@ -1591,6 +1612,11 @@
   },
   {
    "de": "docs/codigo/mapa-do-codigo.md",
+   "para": "docs/codigo/pixfraud.account_type.md",
+   "tipo": "nota"
+  },
+  {
+   "de": "docs/codigo/mapa-do-codigo.md",
    "para": "docs/codigo/pixfraud.algorithms.md",
    "tipo": "nota"
   },
@@ -1606,7 +1632,17 @@
   },
   {
    "de": "docs/codigo/mapa-do-codigo.md",
+   "para": "docs/codigo/pixfraud.bursts.md",
+   "tipo": "nota"
+  },
+  {
+   "de": "docs/codigo/mapa-do-codigo.md",
    "para": "docs/codigo/pixfraud.communities.md",
+   "tipo": "nota"
+  },
+  {
+   "de": "docs/codigo/mapa-do-codigo.md",
+   "para": "docs/codigo/pixfraud.conformal.md",
    "tipo": "nota"
   },
   {
@@ -1935,6 +1971,36 @@
    "tipo": "arquivo"
   },
   {
+   "de": "docs/codigo/pixfraud.account_type.md",
+   "para": "docs/codigo/mapa-do-codigo.md",
+   "tipo": "nota"
+  },
+  {
+   "de": "docs/codigo/pixfraud.account_type.md",
+   "para": "docs/codigo/scripts.04_avaliacao.md",
+   "tipo": "nota"
+  },
+  {
+   "de": "docs/codigo/pixfraud.account_type.md",
+   "para": "docs/codigo/scripts.05_interpretacao.md",
+   "tipo": "nota"
+  },
+  {
+   "de": "docs/codigo/pixfraud.account_type.md",
+   "para": "docs/codigo/testes.md",
+   "tipo": "nota"
+  },
+  {
+   "de": "docs/codigo/pixfraud.account_type.md",
+   "para": "scripts/ferramentas/documentar_codigo.py",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "docs/codigo/pixfraud.account_type.md",
+   "para": "src/pixfraud/account_type.py",
+   "tipo": "arquivo"
+  },
+  {
    "de": "docs/codigo/pixfraud.algorithms.md",
    "para": "docs/codigo/mapa-do-codigo.md",
    "tipo": "nota"
@@ -2025,8 +2091,38 @@
    "tipo": "arquivo"
   },
   {
+   "de": "docs/codigo/pixfraud.bursts.md",
+   "para": "docs/codigo/mapa-do-codigo.md",
+   "tipo": "nota"
+  },
+  {
+   "de": "docs/codigo/pixfraud.bursts.md",
+   "para": "docs/codigo/scripts.04_avaliacao.md",
+   "tipo": "nota"
+  },
+  {
+   "de": "docs/codigo/pixfraud.bursts.md",
+   "para": "docs/codigo/testes.md",
+   "tipo": "nota"
+  },
+  {
+   "de": "docs/codigo/pixfraud.bursts.md",
+   "para": "scripts/ferramentas/documentar_codigo.py",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "docs/codigo/pixfraud.bursts.md",
+   "para": "src/pixfraud/bursts.py",
+   "tipo": "arquivo"
+  },
+  {
    "de": "docs/codigo/pixfraud.communities.md",
    "para": "docs/codigo/mapa-do-codigo.md",
+   "tipo": "nota"
+  },
+  {
+   "de": "docs/codigo/pixfraud.communities.md",
+   "para": "docs/codigo/pixfraud.bursts.md",
    "tipo": "nota"
   },
   {
@@ -2072,6 +2168,31 @@
   {
    "de": "docs/codigo/pixfraud.communities.md",
    "para": "src/pixfraud/communities.py",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "docs/codigo/pixfraud.conformal.md",
+   "para": "docs/codigo/mapa-do-codigo.md",
+   "tipo": "nota"
+  },
+  {
+   "de": "docs/codigo/pixfraud.conformal.md",
+   "para": "docs/codigo/scripts.04_avaliacao.md",
+   "tipo": "nota"
+  },
+  {
+   "de": "docs/codigo/pixfraud.conformal.md",
+   "para": "docs/codigo/testes.md",
+   "tipo": "nota"
+  },
+  {
+   "de": "docs/codigo/pixfraud.conformal.md",
+   "para": "scripts/ferramentas/documentar_codigo.py",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "docs/codigo/pixfraud.conformal.md",
+   "para": "src/pixfraud/conformal.py",
    "tipo": "arquivo"
   },
   {
@@ -2247,6 +2368,11 @@
   {
    "de": "docs/codigo/pixfraud.external.md",
    "para": "docs/codigo/scripts.01_dados.md",
+   "tipo": "nota"
+  },
+  {
+   "de": "docs/codigo/pixfraud.external.md",
+   "para": "docs/codigo/scripts.02_exploracao.md",
    "tipo": "nota"
   },
   {
@@ -2447,6 +2573,16 @@
   {
    "de": "docs/codigo/pixfraud.graph.md",
    "para": "docs/codigo/scripts.02_exploracao.md",
+   "tipo": "nota"
+  },
+  {
+   "de": "docs/codigo/pixfraud.graph.md",
+   "para": "docs/codigo/scripts.04_avaliacao.md",
+   "tipo": "nota"
+  },
+  {
+   "de": "docs/codigo/pixfraud.graph.md",
+   "para": "docs/codigo/scripts.05_interpretacao.md",
    "tipo": "nota"
   },
   {
@@ -2687,6 +2823,11 @@
   {
    "de": "docs/codigo/pixfraud.models.md",
    "para": "docs/codigo/scripts.02_exploracao.md",
+   "tipo": "nota"
+  },
+  {
+   "de": "docs/codigo/pixfraud.models.md",
+   "para": "docs/codigo/scripts.04_avaliacao.md",
    "tipo": "nota"
   },
   {
@@ -3496,6 +3637,11 @@
   },
   {
    "de": "docs/codigo/pixfraud.patterns.md",
+   "para": "docs/codigo/pixfraud.bursts.md",
+   "tipo": "nota"
+  },
+  {
+   "de": "docs/codigo/pixfraud.patterns.md",
    "para": "docs/codigo/scripts.02_exploracao.md",
    "tipo": "nota"
   },
@@ -3662,6 +3808,11 @@
   {
    "de": "docs/codigo/pixfraud.temporal.md",
    "para": "docs/codigo/scripts.02_exploracao.md",
+   "tipo": "nota"
+  },
+  {
+   "de": "docs/codigo/pixfraud.temporal.md",
+   "para": "docs/codigo/scripts.04_avaliacao.md",
    "tipo": "nota"
   },
   {
@@ -3876,6 +4027,11 @@
   },
   {
    "de": "docs/codigo/scripts.02_exploracao.md",
+   "para": "scripts/02_exploracao/testes_por_padrao_externo.py",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "docs/codigo/scripts.02_exploracao.md",
    "para": "scripts/02_exploracao/visualizar_rede.py",
    "tipo": "arquivo"
   },
@@ -3936,6 +4092,11 @@
   },
   {
    "de": "docs/codigo/scripts.04_avaliacao.md",
+   "para": "scripts/04_avaliacao/avaliar_conformal.py",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "docs/codigo/scripts.04_avaliacao.md",
    "para": "scripts/04_avaliacao/avaliar_deteccao_online.py",
    "tipo": "arquivo"
   },
@@ -3957,6 +4118,11 @@
   {
    "de": "docs/codigo/scripts.04_avaliacao.md",
    "para": "scripts/04_avaliacao/avaliar_gnn_rotulos.py",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "docs/codigo/scripts.04_avaliacao.md",
+   "para": "scripts/04_avaliacao/avaliar_janelas_de_1h.py",
    "tipo": "arquivo"
   },
   {
@@ -3991,12 +4157,22 @@
   },
   {
    "de": "docs/codigo/scripts.05_interpretacao.md",
+   "para": "scripts/05_interpretacao/avaliar_fraude_pj.py",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "docs/codigo/scripts.05_interpretacao.md",
    "para": "scripts/05_interpretacao/investigar_calibrado.py",
    "tipo": "arquivo"
   },
   {
    "de": "docs/codigo/scripts.05_interpretacao.md",
    "para": "scripts/05_interpretacao/investigar_falsos_positivos.py",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "docs/codigo/scripts.05_interpretacao.md",
+   "para": "scripts/05_interpretacao/investigar_salario.py",
    "tipo": "arquivo"
   },
   {
@@ -4091,6 +4267,11 @@
   },
   {
    "de": "docs/codigo/testes.md",
+   "para": "tests/test_account_type.py",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "docs/codigo/testes.md",
    "para": "tests/test_algorithms.py",
    "tipo": "arquivo"
   },
@@ -4111,12 +4292,22 @@
   },
   {
    "de": "docs/codigo/testes.md",
+   "para": "tests/test_bursts.py",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "docs/codigo/testes.md",
    "para": "tests/test_buscar.py",
    "tipo": "arquivo"
   },
   {
    "de": "docs/codigo/testes.md",
    "para": "tests/test_communities.py",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "docs/codigo/testes.md",
+   "para": "tests/test_conformal.py",
    "tipo": "arquivo"
   },
   {
@@ -4491,7 +4682,27 @@
   },
   {
    "de": "docs/diario/2026-12-13.md",
+   "para": "docs/testes-por-padrao.md",
+   "tipo": "nota"
+  },
+  {
+   "de": "docs/diario/2026-12-13.md",
+   "para": "scripts/02_exploracao/testes_por_padrao_externo.py",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "docs/diario/2026-12-13.md",
+   "para": "scripts/05_interpretacao/avaliar_fraude_pj.py",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "docs/diario/2026-12-13.md",
    "para": "scripts/05_interpretacao/investigar_calibrado.py",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "docs/diario/2026-12-13.md",
+   "para": "scripts/05_interpretacao/investigar_salario.py",
    "tipo": "arquivo"
   },
   {
@@ -7851,6 +8062,11 @@
   },
   {
    "de": "docs/resultados.md",
+   "para": "docs/glossario/coeficiente-de-agrupamento.md",
+   "tipo": "nota"
+  },
+  {
+   "de": "docs/resultados.md",
    "para": "docs/glossario/coeficiente-de-participacao.md",
    "tipo": "nota"
   },
@@ -7877,6 +8093,11 @@
   {
    "de": "docs/resultados.md",
    "para": "docs/glossario/fraudar.md",
+   "tipo": "nota"
+  },
+  {
+   "de": "docs/resultados.md",
+   "para": "docs/glossario/intermediacao.md",
    "tipo": "nota"
   },
   {
@@ -7951,7 +8172,17 @@
   },
   {
    "de": "docs/resultados.md",
+   "para": "docs/proximos-passos.md",
+   "tipo": "nota"
+  },
+  {
+   "de": "docs/resultados.md",
    "para": "docs/reunioes/2026-09-24.md",
+   "tipo": "nota"
+  },
+  {
+   "de": "docs/resultados.md",
+   "para": "docs/testes-por-padrao.md",
    "tipo": "nota"
   },
   {
@@ -8041,6 +8272,16 @@
   },
   {
    "de": "docs/resultados.md",
+   "para": "reports/05_interpretacao/figures/fraude_pj.png",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "docs/resultados.md",
+   "para": "reports/05_interpretacao/figures/salario_atributos.png",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "docs/resultados.md",
    "para": "reports/05_interpretacao/results/calibrado_comparacoes.csv",
    "tipo": "arquivo"
   },
@@ -8061,7 +8302,47 @@
   },
   {
    "de": "docs/resultados.md",
+   "para": "reports/05_interpretacao/results/fraude_pj_conjuntos.csv",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "docs/resultados.md",
+   "para": "reports/05_interpretacao/results/fraude_pj_resumo.csv",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "docs/resultados.md",
+   "para": "reports/05_interpretacao/results/salario_efeitos.csv",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "docs/resultados.md",
+   "para": "reports/05_interpretacao/results/salario_resumo.csv",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "docs/resultados.md",
+   "para": "reports/05_interpretacao/results/salario_trocas.csv",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "docs/resultados.md",
+   "para": "reports/amlworld/results/h8_dolar_recorte.csv",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "docs/resultados.md",
+   "para": "reports/amlworld/results/h8_recorte.csv",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "docs/resultados.md",
    "para": "scripts/02_exploracao/analisar_tipo_de_rede.py",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "docs/resultados.md",
+   "para": "scripts/02_exploracao/testes_por_padrao_externo.py",
    "tipo": "arquivo"
   },
   {
@@ -8111,7 +8392,17 @@
   },
   {
    "de": "docs/resultados.md",
+   "para": "scripts/05_interpretacao/avaliar_fraude_pj.py",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "docs/resultados.md",
    "para": "scripts/05_interpretacao/investigar_calibrado.py",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "docs/resultados.md",
+   "para": "scripts/05_interpretacao/investigar_salario.py",
    "tipo": "arquivo"
   },
   {
@@ -8536,12 +8827,42 @@
   },
   {
    "de": "docs/testes-por-padrao.md",
+   "para": "docs/resultados.md",
+   "tipo": "nota"
+  },
+  {
+   "de": "docs/testes-por-padrao.md",
    "para": "notebooks/03_testes_por_padrao.ipynb",
    "tipo": "arquivo"
   },
   {
    "de": "docs/testes-por-padrao.md",
+   "para": "reports/amlworld/figures/h8_marcas.png",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "docs/testes-por-padrao.md",
+   "para": "reports/amlworld/results/h8_marcas.csv",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "docs/testes-por-padrao.md",
+   "para": "reports/amlworld/results/h8_modelos.csv",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "docs/testes-por-padrao.md",
+   "para": "reports/amlworld/results/h8_nulo.csv",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "docs/testes-por-padrao.md",
    "para": "scripts/02_exploracao/testes_por_padrao.py",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "docs/testes-por-padrao.md",
+   "para": "scripts/02_exploracao/testes_por_padrao_externo.py",
    "tipo": "arquivo"
   },
   {
@@ -8871,7 +9192,22 @@
   },
   {
    "de": "reports/mapa-dos-resultados.md",
+   "para": "reports/05_interpretacao/figures/fraude_pj.png",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "reports/mapa-dos-resultados.md",
+   "para": "reports/05_interpretacao/figures/salario_atributos.png",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "reports/mapa-dos-resultados.md",
    "para": "reports/amlworld/figures/amlworld_pix_tipologias.png",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "reports/mapa-dos-resultados.md",
+   "para": "reports/amlworld/figures/h8_marcas.png",
    "tipo": "arquivo"
   },
   {
@@ -8991,6 +9327,11 @@
   },
   {
    "de": "scripts/mapa-dos-scripts.md",
+   "para": "scripts/02_exploracao/testes_por_padrao_externo.py",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "scripts/mapa-dos-scripts.md",
    "para": "scripts/02_exploracao/visualizar_rede.py",
    "tipo": "arquivo"
   },
@@ -9031,6 +9372,11 @@
   },
   {
    "de": "scripts/mapa-dos-scripts.md",
+   "para": "scripts/04_avaliacao/avaliar_conformal.py",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "scripts/mapa-dos-scripts.md",
    "para": "scripts/04_avaliacao/avaliar_deteccao_online.py",
    "tipo": "arquivo"
   },
@@ -9056,6 +9402,11 @@
   },
   {
    "de": "scripts/mapa-dos-scripts.md",
+   "para": "scripts/04_avaliacao/avaliar_janelas_de_1h.py",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "scripts/mapa-dos-scripts.md",
    "para": "scripts/04_avaliacao/avaliar_propagacao.py",
    "tipo": "arquivo"
   },
@@ -9076,12 +9427,22 @@
   },
   {
    "de": "scripts/mapa-dos-scripts.md",
+   "para": "scripts/05_interpretacao/avaliar_fraude_pj.py",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "scripts/mapa-dos-scripts.md",
    "para": "scripts/05_interpretacao/investigar_calibrado.py",
    "tipo": "arquivo"
   },
   {
    "de": "scripts/mapa-dos-scripts.md",
    "para": "scripts/05_interpretacao/investigar_falsos_positivos.py",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "scripts/mapa-dos-scripts.md",
+   "para": "scripts/05_interpretacao/investigar_salario.py",
    "tipo": "arquivo"
   },
   {

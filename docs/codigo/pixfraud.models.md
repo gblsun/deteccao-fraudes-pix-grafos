@@ -45,5 +45,8 @@ reexportam o que está aqui.
 - [`pixfraud.online`](pixfraud.online.md)
 - [`pixfraud.tuning.search_space`](pixfraud.tuning.search_space.md)
 - [`pixfraud.tuning.search`](pixfraud.tuning.search.md)
+- [`scripts/02_exploracao/testes_por_padrao_externo.py`](scripts.02_exploracao.md)
 - [`scripts/02_exploracao/visualizar_rede.py`](scripts.02_exploracao.md)
+- [`scripts/04_avaliacao/avaliar_conformal.py`](scripts.04_avaliacao.md)
+- [`scripts/04_avaliacao/avaliar_janelas_de_1h.py`](scripts.04_avaliacao.md)
 - [`tests/test_tuning.py`](testes.md)

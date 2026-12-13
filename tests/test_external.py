@@ -8,6 +8,7 @@ from pixfraud.external import (
     load_amlworld_patterns,
     load_paysim,
     pattern_accounts,
+    pattern_positions,
     time_windows,
 )
 from pixfraud.graph import build_graph
@@ -89,6 +90,19 @@ def test_load_amlworld_patterns(tmp_path):
     members = pattern_accounts(patterns)
     assert set(members.loc[members["typology"] == "cycle", "account_id"]) == {"70_100428660", "1124_800825340"}
     assert len(members) == 5
+
+
+def test_pattern_positions(tmp_path):
+    path = tmp_path / "HI-Small_Patterns.txt"
+    path.write_text(PATTERNS, encoding="utf-8")
+    patterns = load_amlworld_patterns(path)
+    position = pattern_positions(patterns).set_index(["typology", "account_id"])["posicao"]
+    assert position["fan_out"].to_dict() == {"952_8139F54E0": "origem", "21174_800737690": "destino",
+                                             "1_8000F5340": "destino"}
+    assert set(position["cycle"]) == {"meio"}  # no ciclo, todo mundo recebe e envia
+    # no recorte só com o primeiro Pix do ciclo, ele fica partido: uma ponta envia e a outra recebe
+    cut = pattern_positions(patterns, patterns.iloc[[2]].assign(is_fraud=True))
+    assert sorted(cut["posicao"]) == ["destino", "origem"] and set(cut["typology"]) == {"cycle"}
 
 
 def test_time_windows_relabel_each_window():

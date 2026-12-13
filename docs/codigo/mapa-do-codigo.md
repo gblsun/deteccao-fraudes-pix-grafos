@@ -15,10 +15,13 @@ Uma nota por módulo do pacote `pixfraud`, por pasta de scripts e por diretório
 | Módulo | O que faz |
 |---|---|
 | [`pixfraud`](pixfraud.md) | Detecção de fraudes em transações PIX com teoria dos grafos e machine learning. |
+| [`pixfraud.account_type`](pixfraud.account_type.md) | Comparar cada conta só com as do mesmo tipo: pessoa física (PF) ou empresa (PJ). |
 | [`pixfraud.algorithms`](pixfraud.algorithms.md) | Algoritmos clássicos de teoria dos grafos aplicados às transações. |
 | [`pixfraud.anomaly`](pixfraud.anomaly.md) | Detectores de anomalia não supervisionados aplicados aos atributos das contas. |
 | [`pixfraud.bcb`](pixfraud.bcb.md) | Acesso aos dados abertos do PIX publicados pelo Banco Central do Brasil. |
+| [`pixfraud.bursts`](pixfraud.bursts.md) | Atributos para achar a quadrilha cedo: rajadas de 1 hora e o grupo de vizinhos suspeitos. |
 | [`pixfraud.communities`](pixfraud.communities.md) | Comunidades, núcleos, subgrafos densos e egonets. |
+| [`pixfraud.conformal`](pixfraud.conformal.md) | Detecção conformal: do escore de qualquer modelo a uma decisão conta por conta, com FDR controlada. |
 | [`pixfraud.evaluation`](pixfraud.evaluation.md) | Métricas de desempenho dos detectores, calculadas por conta. |
 | [`pixfraud.experiment`](pixfraud.experiment.md) | Núcleo do experimento: transações -> grafo -> atributos -> detectores -> métricas. |
 | [`pixfraud.exploration`](pixfraud.exploration.md) | O que o explorador interativo (`app/explorador.py`) e a página da rede precisam calcular. |

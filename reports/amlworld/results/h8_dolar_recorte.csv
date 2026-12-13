@@ -1,0 +1,9 @@
+typology,tentativas,transacoes,no_recorte,inteiras
+bipartite,49,263,81,0
+cycle,54,287,108,1
+fan_in,40,318,111,12
+fan_out,48,342,107,1
+gather_scatter,51,716,294,0
+random,41,191,60,0
+scatter_gather,44,626,255,0
+stack,43,466,162,0

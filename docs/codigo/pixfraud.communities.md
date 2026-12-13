@@ -190,6 +190,7 @@ Usadas só dentro do módulo (o nome começa com `_`).
 
 ## Quem usa este módulo
 
+- [`pixfraud.bursts`](pixfraud.bursts.md)
 - [`pixfraud.explorer`](pixfraud.explorer.md)
 - [`pixfraud.features`](pixfraud.features.md)
 - [`pixfraud.models.torch_utils`](pixfraud.models.torch_utils.md)

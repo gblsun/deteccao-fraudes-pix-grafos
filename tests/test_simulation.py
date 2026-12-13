@@ -339,3 +339,27 @@ def test_random_structure_varies_with_the_seed():
     assert roles["comercio"] == summary["n_comercios"]
     assert audit_roles(accounts, tx).empty
     assert generate_dataset(replace(cfg, seed=5))[1].equals(tx)  # reprodutível
+
+
+def test_company_fraud_accounts_only_change_the_type():
+    cfg = replace(SMALL, p_recruited_mule=0.3)
+    accounts, tx = generate_dataset(cfg)
+    companies, same_tx = generate_dataset(replace(cfg, p_company_fraud_account=1.0))
+    pd.testing.assert_frame_equal(tx, same_tx)  # a mesma rede: só o tipo da conta muda
+    pd.testing.assert_frame_equal(accounts.drop(columns="account_type"), companies.drop(columns="account_type"))
+    assert accounts.loc[accounts["is_fraud"], "account_type"].eq("PF").all()
+    changed = accounts["account_type"] != companies["account_type"]
+    assert changed.any() and companies.loc[changed, "is_fraud"].all()
+    recruited = companies["is_fraud"] & companies["account_id"].isin(tx.loc[tx["scenario"] == "normal", "sender"])
+    assert companies.loc[recruited & companies["account_id"].str.startswith("P"), "account_type"].eq("PF").all()
+
+
+def test_front_companies_receive_ordinary_customers():
+    accounts, tx = generate_dataset(replace(SMALL, p_company_fraud_account=1.0, front_company_sales=20))
+    _, before = generate_dataset(replace(SMALL, p_company_fraud_account=1.0))
+    front = set(accounts.loc[accounts["is_fraud"] & accounts["account_type"].eq("PJ"), "account_id"])
+    assert front
+    sales = tx[tx["receiver"].isin(front) & tx["scenario"].eq("normal")]
+    already = before["receiver"].isin(front) & before["scenario"].eq("normal")
+    assert len(tx) - len(before) == len(sales) - already.sum()  # só entraram vendas
+    assert not sales["is_fraud"].any() and len(sales) / len(front) > 10

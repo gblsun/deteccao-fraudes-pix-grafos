@@ -17,6 +17,9 @@ Volta para o [índice da documentação](mapa-da-pesquisa.md).
 
 Por quê: [diário do dia](diario/2026-12-13.md).
 
+- **Gera o histórico de mudanças a partir dos commits** ([f2f840a](https://github.com/gblsun/deteccao-fraudes-pix-grafos/commit/f2f840ac864b))
+  - Novos: 1 arquivo de código (`gerar_historico.py`), 1 arquivo de teste (`test_historico.py`)
+  - Alterados: 1 arquivo de código, 10 documentos
 - **Ignora as saídas dos exemplos da trilha de estudos** ([3143eaa](https://github.com/gblsun/deteccao-fraudes-pix-grafos/commit/3143eaaa88ac))
   - Alterados: 1 documento, 1 outro arquivo
 - **Explica por que o grafo perde no cenário calibrado** ([4949f94](https://github.com/gblsun/deteccao-fraudes-pix-grafos/commit/4949f946888e))

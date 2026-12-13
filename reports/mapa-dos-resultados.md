@@ -88,6 +88,10 @@ Cada etapa da pesquisa (ver [fluxo da pesquisa](../docs/fluxo-da-pesquisa.md)) t
 | `atributos_teto.csv`, `atributos_teto_resumo.csv` | `avaliar_atributos.py` | AP dos detectores e do Random Forest supervisionado, por conjunto |
 | `propagacao_execucoes.csv`, `propagacao_resumo.csv`, `propagacao_comparacoes.csv` | `avaliar_propagacao.py` | (cenário, semente, fração conhecida, método): AP nas contas ainda desconhecidas |
 | `fraudar_execucoes.csv`, `fraudar_resumo.csv`, `fraudar_comparacoes.csv` | `avaliar_fraudar.py` | (cenário, semente, método): AP, precision@k, contas marcadas e cobertura das fraudes pelos blocos |
+| `conformal_execucoes.csv`, `conformal_resumo.csv` | `avaliar_conformal.py` | (cenário, mês de teste, atributos, modelo, calibração, q): contas marcadas, `fdp` (alarmes falsos entre elas) e recall |
+| `janelas_1h_execucoes.csv`, `janelas_1h_resumo.csv`, `janelas_1h_comparacoes.csv` | `avaliar_janelas_de_1h.py` | (cenário, semente, atributos, modelo, fila): AP com o mês inteiro, média e teste pareado contra o conjunto sem acréscimo |
+| `janelas_1h_papeis.csv` | `avaliar_janelas_de_1h.py` | (cenário, semente, atributos, modelo, papel): recall no top-k |
+| `janelas_1h_online.csv`, `janelas_1h_online_resumo.csv`, `janelas_1h_online_comparacoes.csv` | `avaliar_janelas_de_1h.py` | (cenário, semente, ritmo dos cortes, atributos, modelo): detecção em 72 h, atraso, contas revisadas e dinheiro retido |
 | `gnn_execucoes.csv`, `gnn_resumo.csv`, `gnn_comparacoes.csv` | `avaliar_gnn.py` | (cenário, semente, método): AP e precision@k das GNN, do DBSCAN e do Random Forest |
 | `sementes_execucoes.csv` | `avaliar_sementes.py` | (semente, atributos, modelo), até 1000 sementes; também é o progresso salvo |
 | `sementes_convergencia.csv` | `avaliar_sementes.py` | (nº de sementes, atributos, modelo): AP média, desvio e IC 95% usando as sementes 1..n |
@@ -103,6 +107,8 @@ Cada etapa da pesquisa (ver [fluxo da pesquisa](../docs/fluxo-da-pesquisa.md)) t
 | `atributos_teto.png` | `avaliar_atributos.py` | detectores não supervisionados × Random Forest com os rótulos |
 | `propagacao_average_precision.png` | `avaliar_propagacao.py` | AP da propagação de risco, dos detectores e da combinação |
 | `fraudar_average_precision.png` | `avaliar_fraudar.py` | AP do FRAUDAR, do DBSCAN e da combinação por cenário |
+| `conformal.png` | `avaliar_conformal.py` | alarmes falsos observados contra a taxa pedida, e fraudes achadas |
+| `janelas_1h.png` | `avaliar_janelas_de_1h.py` | AP no mês inteiro e dinheiro retido ao longo do tempo, com cada acréscimo |
 | `gnn_average_precision.png` | `avaliar_gnn.py` | AP das GNN e das referências por cenário |
 | `sementes_convergencia.png` | `avaliar_sementes.py` | AP média e meia-largura do IC 95% contra o nº de sementes |
 | `testes_04_avaliacao.png` | `ilustrar_testes.py` | t pareado, z do Wilcoxon e χ² do Friedman sob H₀, com a zona crítica, e a diferença de AP por semente contra a normal |
@@ -120,9 +126,15 @@ Cada etapa da pesquisa (ver [fluxo da pesquisa](../docs/fluxo-da-pesquisa.md)) t
 | `calibrado_comparacoes.csv` | `investigar_calibrado.py` | (cenário, variante, métrica, modelo): grafo e completo contra tabular, pareado por semente |
 | `calibrado_variantes.csv` | `investigar_calibrado.py` | (cenário, atributos, métrica, modelo): cada variante da fila contra a original |
 | `calibrado_fila.csv` | `investigar_calibrado.py` | (cenário, semente, atributos, modelo, variante, grupo): legítimas à frente da fraude mediana e o peso do grupo entre as legítimas |
+| `salario_efeitos.csv` | `investigar_salario.py` | (cenário, semente, grupo, atributo, rede): delta de Cliff das fraudes contra assalariados e outras legítimas, com e sem os Pix de salário |
+| `salario_trocas.csv`, `salario_resumo.csv`, `salario_comparacoes.csv` | `investigar_salario.py` | (cenário, semente, variante, modelo): AP do grafo trocando um atributo, todos menos um ou a rede inteira; média e teste pareado contra a original |
+| `fraude_pj_execucoes.csv`, `fraude_pj_resumo.csv` | `avaliar_fraude_pj.py` | (fração de fraude PJ, semente, variante da fila, atributos, modelo): AP, e a média com IC 95% |
+| `fraude_pj_comparacoes.csv`, `fraude_pj_conjuntos.csv` | `avaliar_fraude_pj.py` | teste pareado de cada variante contra a fila original, e de `grafo` e `completo` contra o `tabular` |
 
 | Figura (`figures/`) | Script | Mostra |
 |---------|--------|--------|
+| `salario_atributos.png` | `investigar_salario.py` | o que o salário muda em cada atributo de grafo e a AP com cada rede corrigida |
+| `fraude_pj.png` | `avaliar_fraude_pj.py` | AP de cada forma de separar PF de PJ conforme a fraude usa mais empresas |
 | `falsos_positivos_comercio.png` | `investigar_falsos_positivos.py` | fração das k contas de maior risco que são comércios, por modelo e cenário |
 | `calibrado_fila.png` | `investigar_calibrado.py` | de que grupo são as legítimas à frente da fraude mediana, no `realista` e no `calibrado` |
 | `calibrado_mudancas.png` | `investigar_calibrado.py` | AP do grafo e do tabular ao ligar ou desligar cada mudança entre os dois cenários |
@@ -163,6 +175,17 @@ Saída de `avaliar_externo.py` sobre o AMLworld (ver [`data/README.md`](../data/
 (recall@k por tipologia de lavagem), além de `<dataset>_janelas/` (cada janela salva, **não versionada**) e
 `figures/<dataset>_tipologias.png`. O `<dataset>` é `amlworld_pix` (só ACH e Wire) ou
 `amlworld` (todas as formas de pagamento).
+
+Saída de `testes_por_padrao_externo.py` (H8 no AMLworld): `h8_*` é o recorte em todas as moedas, o que
+vale, e `h8_dolar_*`, o recorte em dólar, para comparar.
+
+| Tabela (`results/`) | Uma linha por... |
+|---------|------------------|
+| `h8_recorte.csv` | tipologia: quantas tentativas e transações de lavagem sobraram no recorte |
+| `h8_contas.csv` | (tipologia, posição): nº de contas |
+| `h8_marcas.csv` | (referência, padrão, atributo): Mann-Whitney unilateral, p de Holm e delta de Cliff |
+| `h8_nulo.csv` | (tipologia, estatística): observado contra 50 redes sorteadas com os mesmos graus |
+| `h8_modelos.csv` | (modelo, tipologia): recall no top-k e teste contra um sorteio |
 
 ## `coletor_ativo/`: coletora que esvazia o dinheiro
 
@@ -286,6 +309,21 @@ atributos de grafo: os comércios dominam a fila nos dois cenários (30 sementes
 e os valores do BCB levantam o tabular (30 sementes, IC 95%).
 *Fonte: `investigar_calibrado.py`.*
 ![Qual mudança derruba o grafo](05_interpretacao/figures/calibrado_mudancas.png)
+
+**Figura 21** — O que o salário faz com cada atributo de grafo no `calibrado` (a intermediação troca
+de sinal) e a AP com a rede corrigida (30 sementes, IC 95%).
+*Fonte: `investigar_salario.py`.*
+![O que o salário faz com os atributos de grafo](05_interpretacao/figures/salario_atributos.png)
+
+**Figura 22** — H8 no AMLworld: tamanho do efeito da marca prevista de cada tipologia, contra
+legítimas sorteadas e contra legítimas com o mesmo nº de parceiros.
+*Fonte: `testes_por_padrao_externo.py`.*
+![Marca prevista de cada tipologia no AMLworld](amlworld/figures/h8_marcas.png)
+
+**Figura 23** — AP de cada forma de separar pessoa física de empresa, conforme a fração das contas de
+fraude que são empresas de fachada (`calibrado`, 30 sementes novas, IC 95%).
+*Fonte: `avaliar_fraude_pj.py`.*
+![Separar PF de PJ quando a fraude usa empresas](05_interpretacao/figures/fraude_pj.png)
 
 ## Material interativo
 

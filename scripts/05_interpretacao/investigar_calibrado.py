@@ -53,6 +53,7 @@ import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 from sklearn.metrics import average_precision_score  # noqa: E402
 
+from pixfraud.account_type import is_company, rank_within_type, standardize_within_type  # noqa: E402
 from pixfraud.anomaly import DETECTORS  # noqa: E402
 from pixfraud.experiment import (  # noqa: E402
     load_experiment_config,
@@ -166,7 +167,7 @@ def _one_network(name, simulation, config, seed, rate):
     accounts, tx = generate_dataset(replace(simulation, seed=seed))
     prepared = prepare(accounts, tx, config)
     features, labels = prepared.features, prepared.labels
-    company = accounts.set_index("account_id")["account_type"].eq("PJ").reindex(features.index)
+    company = is_company(accounts, features.index)
     group = _legit_group(accounts, tx).reindex(features.index)
     population = group[~labels].value_counts(normalize=True)
     models = seeded_models(config["modelos"], seed)
@@ -175,7 +176,7 @@ def _one_network(name, simulation, config, seed, rate):
     runs, queues = [], []
     for set_name in SETS:
         table = features[FEATURE_SETS[set_name]]
-        by_type = _standardize_by_type(table, company)
+        by_type = standardize_within_type(table, company)
         for model in MODELS:
             def detect(x, model=model):
                 """Escore do detector ``model`` na tabela ``x``."""
@@ -184,7 +185,7 @@ def _one_network(name, simulation, config, seed, rate):
             original, typed = detect(table), detect(by_type)
             scores = {
                 "original": original,
-                "fila_por_tipo": original.groupby(company).rank(pct=True),
+                "fila_por_tipo": rank_within_type(original, company),
                 "atributos_por_tipo": typed,
                 "so_pf": detect(table[~company]),
                 "sem_comercios": original[not_merchant],
@@ -215,18 +216,6 @@ def _legit_group(accounts: pd.DataFrame, tx: pd.DataFrame) -> pd.Series:
     group[info["role"] == "comercio"] = "comercio"
     group[info["is_fraud"]] = "fraude"
     return group
-
-
-def _standardize_by_type(table: pd.DataFrame, company: pd.Series) -> pd.DataFrame:
-    """Cada atributo, em log, com média 0 e desvio 1 entre as contas do mesmo tipo (PF ou PJ).
-
-    Os detectores aplicam ``log1p`` por dentro e não aceitam negativos (``prepare_matrix``); por
-    isso a coluna é deslocada para começar em 0 e passa por ``expm1``, que o ``log1p`` desfaz.
-    """
-    logs = np.log1p(table.astype(float))
-    grouped = logs.groupby(company)
-    z = (logs - grouped.transform("mean")) / grouped.transform("std").replace(0, 1).fillna(1)
-    return np.expm1(z - z.min())
 
 
 def _shares(queues: pd.DataFrame) -> pd.DataFrame:

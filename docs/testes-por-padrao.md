@@ -52,8 +52,78 @@ contas de cada formato?
 **Ressalvas**: poucas contas por padrão em cada rede (7 a 46). Os formatos vêm do gerador. Com 50
 grafos nulos, o menor p empírico é ≈ 0,02.
 
+## H8 fora do gerador: o AMLworld
+
+**Atravessar dinheiro e ter caminhos paralelos se sustentam num dataset que não fomos nós que
+geramos; repassar rápido, não.** O AMLworld diz a tipologia de cada tentativa de lavagem, então dá
+para repetir os testes lá
+([`testes_por_padrao_externo.py`](../scripts/02_exploracao/testes_por_padrao_externo.py); as
+hipóteses foram escritas no código antes de ver os resultados).
+
+Os dados são as transferências ACH e Wire em todas as moedas: 253 mil contas, 700 mil transações e
+370 tentativas de lavagem. A primeira versão usava só dólar, e nela só 14 das 370 tentativas ficavam
+inteiras; com todas as moedas, são 358.
+
+Cada conta é comparada com duas referências: 2000 legítimas sorteadas e legítimas de **mesmo grau**
+(nº de parceiros quase igual). A segunda é a que importa: contra as sorteadas, quase tudo separa,
+porque uma conta legítima típica tem um parceiro só. Delta de Cliff, positivo = como previsto:
+
+| Tipologia e posição | Marca prevista | × legítimas | × mesmo grau |
+|---|---|:---:|:---:|
+| espalha-e-junta, origem | caminhos paralelos | +1,00 | **+0,99** |
+| espalha-e-junta, meio | atravessa | +0,88 | **+0,32** |
+| espalha-e-junta, meio | fica pouco tempo | +0,75 | −0,33 |
+| ciclo | atravessa | +0,89 | **+0,35** |
+| ciclo | fica pouco tempo | +0,75 | −0,03 |
+| ciclo | ciclos curtos | +0,31 | −0,01 |
+| pilha, origem | caminhos paralelos | +0,77 | **+0,22** |
+| pilha, meio | atravessa | +0,87 | **+0,33** |
+| pilha, meio | fica pouco tempo | +0,83 | −0,21 |
+| aleatório, meio | atravessa | +0,88 | **+0,32** |
+| aleatório, meio | fica pouco tempo | +0,86 | −0,05 |
+| junta-e-espalha, centro | atravessa | +0,85 | +0,07 |
+| junta-e-espalha, centro | fica pouco tempo | +0,84 | +0,01 |
+
+*Em negrito, p de Holm < 0,001 contra as de mesmo grau; as outras dessa coluna têm p ≥ 0,47. Contra
+as legítimas sorteadas, todas têm p < 0,001. Leques e bipartidos só têm hipóteses de grau, todas
+confirmadas contra as sorteadas (+0,54 a +0,99). Fonte:
+[`h8_marcas.csv`](../reports/amlworld/results/h8_marcas.csv).*
+
+![Marca prevista de cada tipologia no AMLworld](../reports/amlworld/figures/h8_marcas.png)
+
+- **O tempo de permanência é o aviso mais importante.** Ele é o sinal mais forte no dataset
+  sintético, onde as laranjas repassam em ~30 minutos por construção. No AMLworld, a lavagem dura
+  dias. Golpe no Pix e lavagem bancária são coisas diferentes, então isso não prova que o sinal
+  falha no Pix; prova que ele **depende de uma hipótese nossa**.
+- **As marcas de forma continuam sendo do grupo.** Contra 50 redes sorteadas com os mesmos graus,
+  caminhos paralelos, densidade e ciclos curtos são mais comuns nas 8 tipologias (p = 0,02, o
+  menor possível com 50 redes). Mas o ciclo não distingue a conta da vizinha legítima de mesmo
+  grau ([`h8_nulo.csv`](../reports/amlworld/results/h8_nulo.csv)).
+- **Os modelos** (atributos `completo`, k = 5618 contas; um sorteio acharia 2,2% de cada tipologia):
+
+  | Tipologia | kNN | PCA | ECOD | Isolation Forest |
+  |---|:---:|:---:|:---:|:---:|
+  | ciclo | **55%** | 51% | 28% | 18% |
+  | espalha-e-junta | 44% | **45%** | 25% | 19% |
+  | aleatório | 33% | **35%** | 24% | 15% |
+  | leque de saída | 30% | **32%** | 16% | 13% |
+  | junta-e-espalha | **28%** | 25% | 13% | 10% |
+  | leque de entrada | 25% | **25%** | 17% | 14% |
+  | pilha | **19%** | 18% | 13% | 7% |
+  | bipartido | 13% | **14%** | 8% | 8% |
+
+  Fonte: [`h8_modelos.csv`](../reports/amlworld/results/h8_modelos.csv). O DBSCAN ficou de fora
+  porque a vizinhança de 253 mil contas não cabe na memória.
+
+**Ressalvas**: é uma rede só, sem repetição. As contas de uma mesma tentativa não são
+independentes, então os p-valores saem menores do que deveriam; o tamanho do efeito é mais confiável.
+O teste conta ciclos de até 5 contas, e 21 das 54 tentativas de ciclo são maiores. Os valores de
+moedas diferentes entram somados nos atributos dos modelos; as marcas testadas não dependem da moeda.
+
 ## Próximos passos
 
 - Atributos de grupo: densidade e ciclos entre os vizinhos suspeitos.
 - Para o golpe: janelas de 1 hora e pagadores que nunca pagaram a conta antes.
-- Repetir H8 no AMLworld, que rotula a tipologia de cada caso.
+- ~~Repetir H8 no AMLworld~~: feito em 13/12/2026 (seção acima).
+- No AMLworld, testar ciclos de mais de 5 contas e refazer a avaliação da seção 8 dos
+  [resultados](resultados.md) com todas as moedas.

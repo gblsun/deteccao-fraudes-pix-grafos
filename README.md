@@ -111,11 +111,14 @@ associação, validação no AMLworld) estão em [docs/resultados.md](docs/resul
 │   ├── flow.py                fluxo máximo, corte mínimo ("onde bloquear"), propagação de risco
 │   ├── algorithms.py          ramificação máxima, caminho gargalo, VF2, HITS, SimRank
 │   ├── patterns.py            padrões de fraude (fan-in, cadeia, ciclo...) e injeção
+│   ├── bursts.py              rajadas de 1 hora e vizinhos suspeitos
+│   ├── account_type.py        comparar PF com PF e PJ com PJ
 │   ├── features.py            atributos por conta, em conjuntos (tabular, grafo...)
 │   ├── anomaly.py             Isolation Forest e DBSCAN
 │   ├── evaluation.py          métricas de desempenho
 │   ├── stats.py               testes estatísticos, bootstrap, comparações pareadas, modelo nulo
 │   ├── experiment.py          núcleo do experimento (uma semente ou várias)
+│   ├── conformal.py           decisão conta por conta com alarmes falsos controlados
 │   ├── online.py              detecção ao longo do tempo: a conta foi bloqueada a tempo?
 │   ├── visualization.py       desenho, HTML interativo, Gephi, grafo de calor, heatmap
 │   └── explorer.py            página da rede inteira (sigma.js), com filtros e linha do tempo

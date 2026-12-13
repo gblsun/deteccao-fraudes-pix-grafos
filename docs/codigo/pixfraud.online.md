@@ -90,4 +90,5 @@ Repasses usam primeiro o dinheiro que chegou antes.
 ## Quem usa este módulo
 
 - [`scripts/04_avaliacao/avaliar_deteccao_online.py`](scripts.04_avaliacao.md)
+- [`scripts/04_avaliacao/avaliar_janelas_de_1h.py`](scripts.04_avaliacao.md)
 - [`tests/test_online.py`](testes.md)

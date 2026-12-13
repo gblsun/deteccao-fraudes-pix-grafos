@@ -284,10 +284,88 @@ tipo. AP sem ajuste de taxa, na ordem IF / DBSCAN:
   ([`calibrado_variantes.csv`](../reports/05_interpretacao/results/calibrado_variantes.csv)).
 * **Esses ganhos são otimistas.** No gerador, nenhuma conta de fraude é PJ; no Pix real,
   golpistas também usam empresas. Além disso, a melhor variante foi escolhida nas mesmas
-  sementes em que foi medida.
-* **Hipótese ainda não testada:** o salário confunde o grafo porque liga pessoas comuns a um
-  comércio que paga muita gente, e o OddBall, o agrupamento e o k-núcleo delas mudam na
-  direção das laranjas. Falta ver atributo por atributo.
+  sementes em que foi medida. O item 2.10 mede o ganho sem esses dois otimismos.
+* **Que atributos o salário confunde?** A hipótese desta seção era o agrupamento, o OddBall e
+  o k-núcleo. O item 2.9 a testou: o agrupamento quase não muda, e os outros dois nem fazem
+  parte do conjunto `grafo`, que é o que cai. Quem muda é a intermediação.
+
+**2.9. O salário confunde a intermediação e, em segundo lugar, o PageRank.** Cada rede foi
+comparada com ela mesma: os atributos de grafo calculados com todos os Pix e de novo sem os de
+salário, em 30 sementes
+([`investigar_salario.py`](../scripts/05_interpretacao/investigar_salario.py)). Como o resto da
+rede é idêntico, toda diferença vem do salário.
+
+O [delta de Cliff](glossario/delta-de-cliff.md) abaixo compara fraudes com assalariados: 0 quer
+dizer que o atributo não separa os dois, e o sinal diz quem tem o valor maior
+([`salario_efeitos.csv`](../reports/05_interpretacao/results/salario_efeitos.csv)).
+
+| Atributo, fraude × assalariado no `calibrado` | com salário | sem salário |
+|---|:---:|:---:|
+| [intermediação](glossario/intermediacao.md) | **−0,24** | **+0,21** |
+| [PageRank](glossario/pagerank.md) | +0,82 | +0,97 |
+| grau de entrada | −0,26 | −0,13 |
+| grau de saída | −0,32 | −0,30 |
+| [agrupamento](glossario/coeficiente-de-agrupamento.md) | −0,92 | −0,94 |
+| grau médio dos vizinhos | −0,77 | −0,75 |
+
+![O que o salário faz com os atributos de grafo](../reports/05_interpretacao/figures/salario_atributos.png)
+
+* **A intermediação troca de sinal.** Sem o salário, as fraudes ficam mais vezes no caminho
+  entre outras contas; com ele, quem fica são os assalariados. A explicação provável está no
+  desenho da rede: sem a folha, o comércio quase só recebe, e os caminhos terminam nele. Com a
+  folha, tudo o que chega ao comércio passa a seguir pelos funcionários.
+* **Ela carrega a maior parte do prejuízo.** Limpar só a intermediação leva a AP do grafo no
+  `calibrado` de 0,018 para 0,034 (Isolation Forest) e 0,036 (DBSCAN), quase o mesmo que limpar
+  os seis atributos (0,037 e 0,034). No `realista` com salários, ela recupera 0,06 dos 0,15
+  perdidos com IF, e o PageRank, 0,03. Limpar só o agrupamento muda no máximo 0,001
+  ([`salario_trocas.csv`](../reports/05_interpretacao/results/salario_trocas.csv)).
+* **Dá para corrigir sem saber o que é salário.** O banco não tem essa etiqueta, mas sabe quem é
+  empresa. Calcular os atributos de grafo **sem os Pix enviados por PJ** leva a AP no `calibrado`
+  de 0,018 para **0,079** (IF) e **0,086** (DBSCAN), nas 30 sementes. É mais que tirar só os
+  salários, porque os pagamentos a fornecedores saem junto
+  ([`salario_resumo.csv`](../reports/05_interpretacao/results/salario_resumo.csv)).
+* **Ainda é pouco:** 0,086 é ~57 vezes o acaso (0,0015), perto do tabular (0,08) e longe dos 0,27
+  do `temporal`. A correção também ignora o dinheiro que sai de uma empresa de fachada.
+
+**2.10. O ganho de ordenar a fila dentro de cada tipo de conta só existe se a fraude quase não
+usar empresas.** Com 25% das contas abertas para a fraude em nome de empresa, sobra parte dele;
+com 50%, some; com 100%, vira perda. O teste usa o `calibrado` em **30 sementes novas** (101 a
+130), para não medir a variante nas redes em que ela foi escolhida
+([`avaliar_fraude_pj.py`](../scripts/05_interpretacao/avaliar_fraude_pj.py)).
+
+AP do conjunto `temporal`, conforme a fração das contas de fraude que são PJ de fachada
+([`fraude_pj_resumo.csv`](../reports/05_interpretacao/results/fraude_pj_resumo.csv)):
+
+| Variante, detector | 0% | 25% | 50% | 50%, com clientes | 100% |
+|---|:---:|:---:|:---:|:---:|:---:|
+| original, IF | 0,28 | 0,28 | 0,28 | 0,23 | 0,28 |
+| posição na fila dentro do tipo, IF | **0,46** | **0,39** | 0,31 | 0,28 | 0,19 |
+| atributos padronizados por tipo, IF | 0,40 | 0,36 | 0,30 | 0,28 | 0,23 |
+| original, DBSCAN | 0,25 | 0,25 | 0,25 | 0,20 | 0,25 |
+| posição na fila dentro do tipo, DBSCAN | 0,44 | 0,33 | 0,23 | 0,23 | 0,09 |
+| atributos padronizados por tipo, DBSCAN | 0,36 | 0,56 | **0,64** | **0,53** | **0,45** |
+
+*"Com clientes": cada empresa de fachada recebe ~20 Pix de pessoas comuns, para parecer um negócio.
+A fila original não usa o tipo da conta, por isso não muda com a fração de PJ.*
+
+![Separar PF de PJ quando a fraude usa empresas](../reports/05_interpretacao/figures/fraude_pj.png)
+
+* **O ganho de 0,27 para 0,44 era real, mas dependia da hipótese do gerador.** Em sementes novas e
+  sem empresas na fraude, ele se repete: 0,28 para 0,46 com Isolation Forest, nas 30 sementes. Com
+  50% de PJ, a diferença é de +0,02 (p de Holm 0,98); com 100%, −0,10. Jogar as empresas para o fim
+  da fila ("só PF") tem o mesmo defeito.
+* **Padronizar os atributos dentro do tipo é mais seguro que reordenar a fila.** Com o DBSCAN, ganha
+  da fila original em todas as frações, nas 30 sementes (+0,11 a +0,39). Com o Isolation Forest,
+  ganha até 25% e perde um pouco com 100% (−0,05).
+* **O 0,64 também é otimista.** No gerador, os comércios de verdade são todos parecidos, então uma
+  empresa que repassa dinheiro salta aos olhos entre eles. Empresas reais variam muito mais. Essa
+  variante foi destacada depois de ver os números, então falta confirmá-la em outras sementes.
+* **O grafo recupera a vantagem com as duas correções juntas** (sem os Pix enviados por PJ e com a
+  fila por tipo). Com Isolation Forest, vai de 0,02 para 0,39 sem fraude PJ e para 0,14 com metade,
+  contra 0,09 e 0,04 do tabular com a mesma fila; vence em todas as frações (p de Holm ≤ 0,001). Com
+  o DBSCAN, só vence sem fraude PJ; com 25% ou mais, empata
+  ([`fraude_pj_conjuntos.csv`](../reports/05_interpretacao/results/fraude_pj_conjuntos.csv)). Isso
+  corrige a conclusão do item 2.8, que só tinha testado a fila.
 
 ### Quais atributos separam fraude de normal em cada cenário
 
@@ -458,6 +536,34 @@ lavagem é de 1,6% por janela.
 A diferença para o sintético é grande e tem explicações plausíveis: o AMLworld trata de
 lavagem (não de golpes contra vítimas), as contas de lavagem têm bastante movimento
 comum, e o rótulo marca como suspeita toda conta que tocou uma transação de lavagem.
+
+**O recorte em dólar parte as quadrilhas, e isso pesa nos números acima.** Descoberto em
+13/12/2026: as tentativas de lavagem do AMLworld usam várias moedas. Só com dólar, 14 das 370
+tentativas ficam inteiras, e 63% dos Pix de lavagem delas somem. Com ACH/Wire em **todas as
+moedas**, 358 ficam inteiras ([`h8_recorte.csv`](../reports/amlworld/results/h8_recorte.csv) e
+[`h8_dolar_recorte.csv`](../reports/amlworld/results/h8_dolar_recorte.csv)). A tabela desta seção
+ainda é a do recorte em dólar; refazê-la está nos [próximos passos](proximos-passos.md).
+
+**Os testes por padrão de fraude (H8) repetidos no AMLworld** usam o recorte em todas as moedas,
+uma rede só de 253 mil contas
+([`testes_por_padrao_externo.py`](../scripts/02_exploracao/testes_por_padrao_externo.py)). O que
+se sustenta fora do nosso gerador:
+
+* **Atravessar dinheiro é marca de lavagem; repassar rápido, não.** Contra contas legítimas com o
+  mesmo nº de parceiros, quem está no meio da lavagem repassa uma fração maior do que recebe
+  (delta de Cliff de +0,32 a +0,35 em 4 das 5 tipologias). Já o tempo de permanência do dinheiro
+  não separa (de −0,33 a +0,01): no espalha-e-junta, o dinheiro fica ~2 dias, mais que nas
+  legítimas. No sintético, esse tempo é o sinal mais forte, **porque nós o pusemos lá**.
+* **Caminhos paralelos denunciam a origem do espalha-e-junta** quase sem erro (delta +0,99 contra
+  contas de mesmo grau).
+* **Forma é marca do grupo, não da conta**, como no sintético: os ciclos curtos são muito mais
+  comuns que no acaso, mas uma conta de um ciclo não tem mais ciclos que uma legítima de mesmo
+  grau (−0,01).
+* **Os modelos acham de 7% a 55% de cada tipologia**, contra 2,2% num sorteio. O kNN e o PCA
+  acham metade dos ciclos (55% e 51%) e 45% do espalha-e-junta. Bipartido (no máximo 14%) e pilha
+  (19%) são os que mais escapam. Com o recorte em dólar, o PCA achava 16% dos ciclos, e não 51%.
+
+Detalhes, tabela e ressalvas em [testes por padrão](testes-por-padrao.md).
 
 **Com todas as formas de pagamento** (sem restringir a ACH/Wire; mesmas 4 janelas, agora
 de 1 dia, por causa do tamanho — 100 a 134 mil contas cada), a fraude fica ainda mais rara
@@ -746,7 +852,9 @@ No gerador padrão a coletora só recebe. Com o parâmetro, ela repassa ~90% do 
    `calibrado`, o cenário mais próximo do Pix real, o grafo sozinho perde para o tabular, e
    só os atributos temporais se sustentam (seção 2.7). A causa são duas mudanças somadas: os
    salários e fornecedores confundem o grafo, e os valores reais dos golpes fortalecem o
-   tabular (seção 2.8).
+   tabular (seção 2.8). O salário confunde a intermediação (2.9). Sem os Pix enviados por
+   empresas e com a fila separada por tipo de conta, o grafo volta a vencer com Isolation Forest,
+   mas o ganho encolhe quanto mais a fraude usa empresas (2.10).
 2. **Grafo e tempo se complementam**: a estrutura denuncia intermediários e coletoras; o
    tempo de permanência denuncia as laranjas, que são as contas em que o dinheiro ainda
    pode ser bloqueado.
@@ -756,7 +864,8 @@ No gerador padrão a coletora só recebe. Com o parâmetro, ela repassa ~90% do 
 4. **Poucos rótulos rendem muito**: com 25% das fraudes conhecidas, combinar a propagação
    de risco com o detector leva a AP de 0,46 para 0,95 no cenário mais difícil.
 5. Fora do gerador, no AMLworld, a tarefa é bem mais difícil, mas a ordem entre as
-   abordagens se mantém.
+   abordagens se mantém. Das marcas de fraude, atravessar dinheiro e ter caminhos paralelos se
+   sustentam lá; repassar rápido, não (seção 8).
 6. **Estrutura densa e atributos se complementam**: o FRAUDAR sozinho perde, mas combinado
    com o detector soma até +0,19 de AP, enquanto a rede legítima não se partir em círculos
    pequenos e densos (seção 9).
@@ -795,7 +904,9 @@ No gerador padrão a coletora só recebe. Com o parâmetro, ela repassa ~90% do 
    (seção 13).
 9. Coletora ativa: levar a conferência por papel (percentil das coletoras) para um script, e
    decidir se `collector_payouts` passa a valer no gerador padrão.
-10. Calibrado: a hipótese da seção 2.7 foi testada em 13/12/2026 (seção 2.8). Falta descobrir
-    que atributos de grafo o salário confunde, criar um que distinga quem recebe salário de
-    uma laranja, e pôr contas de fraude PJ no gerador para medir o ganho de separar PF de PJ
-    sem otimismo.
+10. Calibrado: ~~ver que atributos o salário confunde e pôr contas de fraude PJ no gerador~~,
+    feito em 13/12/2026 (seções 2.9 e 2.10). Falta confirmar em sementes novas a padronização dos
+    atributos por tipo com DBSCAN e dar variedade aos comércios do gerador, que hoje são
+    parecidos demais entre si.
+11. AMLworld: refazer a tabela da seção 8 com todas as moedas, que deixam as tentativas de lavagem
+    inteiras.

@@ -76,7 +76,11 @@ vítimas ──golpe──▶ contas laranja ──repasse──▶ [intermediá
   do que recebeu em vários Pix para pessoas e comércios (`saida_coletor`);
 * as contas criadas para a fraude fazem alguns Pix comuns (camuflagem); com
   `p_recruited_mule`, parte das laranjas é uma pessoa que já existia, com todo o seu
-  histórico (conta cedida ou alugada).
+  histórico (conta cedida ou alugada);
+* com `p_company_fraud_account`, parte das contas abertas para a fraude é uma empresa (PJ) de
+  fachada, e `front_company_sales` é quantos Pix de clientes comuns ela recebe, em média, para
+  parecer um negócio. O sorteio usa um gerador próprio (`default_rng([seed, 2])`): com a mesma
+  semente, mudar a fração só troca o tipo das contas, e as vendas só acrescentam Pix.
 
 ### Negativos difíceis
 
@@ -106,6 +110,7 @@ resultados, lembre-se de que, com a configuração padrão:
 | P2P e P2B têm o mesmo valor, e o golpe vale ~3x um Pix comum (BCB: R$ 257, R$ 114 e ~9x) | valores fora da escala real | `amount_mu`, `merchant_amount_mu`, `fraud_amount_shift`, `p_merchant` (valores no `calibrado`) |
 | as laranjas repassam em ~30 min | o tempo de permanência (`dwell_time_min`) é um sinal forte | `forward_delay_min: 360` |
 | **só a fraude repassa dinheiro**: comércios só recebem, e nenhuma pessoa legítima recebe e repassa logo | comércios nunca parecem contas de passagem; repasse rápido denuncia a fraude | negativos difíceis: `employees_per_merchant`, `supplier_tx_per_week`, `p_organizer`, `p_fast_forwarder` |
+| **nenhuma conta de fraude é empresa** | comparar cada conta só com as do mesmo tipo (PF ou PJ) parece melhor do que é | `p_company_fraud_account`, `front_company_sales` |
 | as laranjas são contas novas, com ~3 Pix de camuflagem | a falta de histórico denuncia a laranja | `p_recruited_mule` |
 | a coletora só acumula | a coletora é um "sumidouro" fácil de achar | `collector_cashout: true` |
 | toda quadrilha lava em cadeia ou repassa direto | uma única forma de lavagem | `laundering_typologies` |
@@ -218,6 +223,25 @@ Os arquivos originais ficam no Kaggle. Anote aqui a versão e a data de acesso.
 | **AMLworld** (IBM; Altman et al., 2023) | transações bancárias sintéticas com rótulo de lavagem e padrões em grafo (fan-in, fan-out, ciclos, cadeias...) | `HI-Small_Trans.csv`, `HI-Small_Patterns.txt`, `LI-Small_*` etc. | grandes: recorte com `--dias` ou `--linhas`. Só pagamentos em dólar, por padrão (`--moeda`) |
 | **PaySim** (Lopez-Rojas et al., 2016) | simulação de dinheiro móvel | `PS_20174392719_1491204439457_log.csv` | quase toda conta de origem aparece uma única vez, então a estrutura em grafo é fraca; serve de contraste |
 
+**Versão usada:** AMLworld HI-Small, baixado em 13/12/2026.
+
+| Arquivo | Bytes | SHA-256 |
+|---------|-------|---------|
+| `HI-Small_Trans.csv` | 475.664.283 | `b19d39f515523373f991b689c07e11e7b0b95c17a2c27a87d91584ae16c5b040` |
+| `HI-Small_Patterns.txt` | 323.844 | `2c546b5ce6009e73851f0139af053cf845f08bf92f3bc82fe1eb937dec2ef39b` |
+
+### Baixar sem conta no Kaggle
+
+Os dois arquivos são públicos e vieram assim, sem token:
+
+```bash
+mkdir -p data/raw/amlworld && cd data/raw/amlworld
+url=https://www.kaggle.com/api/v1/datasets/download/ealtman2019/ibm-transactions-for-anti-money-laundering-aml
+for f in HI-Small_Trans.csv HI-Small_Patterns.txt; do curl -fsSL "$url/$f" -o "$f"; done
+```
+
+Se vier um `.zip`, descompacte e confira o SHA-256.
+
 ### Baixar pela API do Kaggle
 
 1. Em kaggle.com: foto do perfil → *Settings* → *API* → *Create New Token*. Salve o
@@ -239,6 +263,10 @@ kaggle datasets download ealtman2019/ibm-transactions-for-anti-money-laundering-
 python scripts/importar_dataset.py amlworld data/raw/HI-Small_Trans.csv --padroes data/raw/HI-Small_Patterns.txt --saida data/external/amlworld
 # só transferências eletrônicas (ACH e Wire), as mais parecidas com o Pix
 python scripts/importar_dataset.py amlworld data/raw/HI-Small_Trans.csv --padroes data/raw/HI-Small_Patterns.txt --formatos ACH Wire --saida data/external/amlworld_pix
+
+# ACH e Wire em todas as moedas: só aqui as tentativas de lavagem ficam inteiras (358 de 370; em dólar, 14)
+python scripts/01_dados/importar_dataset.py amlworld data/raw/amlworld/HI-Small_Trans.csv --padroes data/raw/amlworld/HI-Small_Patterns.txt --formatos ACH Wire --moeda todas --saida data/external/amlworld_pix_moedas
+python scripts/02_exploracao/testes_por_padrao_externo.py   # H8, ver docs/testes-por-padrao.md
 
 # mesma configuração do sintético, janelas de 3 dias como repetições, recall por tipologia
 python scripts/avaliar_externo.py --dados data/external/amlworld_pix --saida reports/amlworld

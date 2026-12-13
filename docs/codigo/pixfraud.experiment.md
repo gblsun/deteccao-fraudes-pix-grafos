@@ -77,6 +77,20 @@ com a coluna `semente` já incluída nas métricas, sempre na ordem das
 sementes. Com `processes` > 1, as sementes rodam em paralelo: o
 resultado é o mesmo, mais rápido, e a memória cresce com o nº de processos.
 
+### `run_resumable` (função)
+
+```python
+def run_resumable(function: Callable, jobs: list[tuple], folder: str | Path, processes: int=1) -> Iterator
+```
+
+`function(*job)` para cada job, em paralelo, salvando cada resultado assim que fica pronto.
+
+Se a execução cair no meio (queda de energia, sessão encerrada), rodar de novo reaproveita o que
+está em `folder`. O nome de cada arquivo é um resumo dos argumentos e do código de `function` e
+dos módulos do pacote em uso: mudar a configuração ou esse código recalcula. A pasta é
+apagada quando todos terminam.
+Produz os resultados na ordem dos jobs.
+
 ### `load_scenarios` (função)
 
 ```python
@@ -160,6 +174,7 @@ o que for específico de cada script: sementes, cenários, duração...
 
 Usadas só dentro do módulo (o nome começa com `_`).
 
+- `def _run_and_save(function: Callable, job: tuple, file: Path) -> None`: Roda um job e grava o resultado de uma vez só (um arquivo pela metade nunca fica com o nome final).
 - `def _run_one_seed(simulation, config, seed, feature_sets, models)`: Gera a rede de uma semente, prepara os atributos e roda os detectores nela.
 - `def _git(*args: str) -> str | None`: Saída de um comando do git no repositório do pacote, ou `None` se o git não estiver disponível.
 
@@ -174,22 +189,27 @@ Usadas só dentro do módulo (o nome começa com `_`).
 - [`scripts/02_exploracao/analisar_tipo_de_rede.py`](scripts.02_exploracao.md)
 - [`scripts/02_exploracao/inferencia_atributos.py`](scripts.02_exploracao.md)
 - [`scripts/02_exploracao/testes_por_padrao.py`](scripts.02_exploracao.md)
+- [`scripts/02_exploracao/testes_por_padrao_externo.py`](scripts.02_exploracao.md)
 - [`scripts/02_exploracao/visualizar_rede.py`](scripts.02_exploracao.md)
 - [`scripts/03_modelos/avaliar_modelos.py`](scripts.03_modelos.md)
 - [`scripts/03_modelos/otimizar_hiperparametros.py`](scripts.03_modelos.md)
 - [`scripts/03_modelos/rodar_experimento.py`](scripts.03_modelos.md)
 - [`scripts/04_avaliacao/avaliar_atributos.py`](scripts.04_avaliacao.md)
 - [`scripts/04_avaliacao/avaliar_cenarios.py`](scripts.04_avaliacao.md)
+- [`scripts/04_avaliacao/avaliar_conformal.py`](scripts.04_avaliacao.md)
 - [`scripts/04_avaliacao/avaliar_deteccao_online.py`](scripts.04_avaliacao.md)
 - [`scripts/04_avaliacao/avaliar_externo.py`](scripts.04_avaliacao.md)
 - [`scripts/04_avaliacao/avaliar_fraudar.py`](scripts.04_avaliacao.md)
 - [`scripts/04_avaliacao/avaliar_gnn.py`](scripts.04_avaliacao.md)
 - [`scripts/04_avaliacao/avaliar_gnn_rotulos.py`](scripts.04_avaliacao.md)
+- [`scripts/04_avaliacao/avaliar_janelas_de_1h.py`](scripts.04_avaliacao.md)
 - [`scripts/04_avaliacao/avaliar_propagacao.py`](scripts.04_avaliacao.md)
 - [`scripts/04_avaliacao/avaliar_robustez.py`](scripts.04_avaliacao.md)
 - [`scripts/04_avaliacao/avaliar_sementes.py`](scripts.04_avaliacao.md)
+- [`scripts/05_interpretacao/avaliar_fraude_pj.py`](scripts.05_interpretacao.md)
 - [`scripts/05_interpretacao/investigar_calibrado.py`](scripts.05_interpretacao.md)
 - [`scripts/05_interpretacao/investigar_falsos_positivos.py`](scripts.05_interpretacao.md)
+- [`scripts/05_interpretacao/investigar_salario.py`](scripts.05_interpretacao.md)
 - [`scripts/ferramentas/ilustrar_testes.py`](scripts.ferramentas.md)
 - [`tests/test_experiment.py`](testes.md)
 - [`tests/test_exploration.py`](testes.md)

@@ -37,7 +37,7 @@ mostra qual parâmetro desliga qual sinal. Eles se dividem em quatro grupos:
 | atalhos originais | `fraud_hours`, `p_new_fraud_account`, `quiet_fraction`, `forward_delay_min` |
 | calibração com o BCB | `p_merchant`, `amount_mu`, `merchant_amount_mu` e `merchant_amount_sigma`, `fraud_amount_shift`, `calendar`, e a escala (`n_people`, `n_merchants`, `n_rings`) |
 | negativos difíceis | `employees_per_merchant`, `salary_business_day`, `supplier_tx_per_week`, `p_organizer`, `p_fast_forwarder` |
-| quadrilhas | `p_recruited_mule`, `collector_cashout` e `cashout_delay_min`, `collector_payouts`, `laundering_typologies`, `p_contested` e `contest_delay_h` |
+| quadrilhas | `p_recruited_mule`, `p_company_fraud_account` e `front_company_sales` (empresas de fachada), `collector_cashout` e `cashout_delay_min`, `collector_payouts`, `laundering_typologies`, `p_contested` e `contest_delay_h` |
 
 Todos ficam desligados no `base`, que por isso continua gerando o mesmo dataset de sempre.
 Os cenários `negativos_dificeis`, `quadrilhas_realistas` e `calibrado` os ligam. O

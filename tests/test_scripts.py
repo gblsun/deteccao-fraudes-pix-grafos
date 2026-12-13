@@ -121,10 +121,12 @@ def test_gerar_dataset_sorteia_semente_e_reproduz_com_seed(tmp_path):
 def test_reproduzir_tudo_lista_as_etapas_em_ordem():
     etapas = [linha.split()[0] for linha in _run("reproduzir_tudo.py", "--listar").splitlines()
               if linha.split() and linha.split()[0] in {"dataset", "experimento", "robustez", "cenarios", "online",
-                                                         "atributos", "propagacao", "fraudar", "auditoria",
-                                                         "falsos_positivos", "calibrado", "gnn", "gnn_rotulos"}]
+                                                         "atributos", "propagacao", "fraudar", "conformal",
+                                                         "janelas_1h", "auditoria", "falsos_positivos", "calibrado",
+                                                         "salario", "fraude_pj", "gnn", "gnn_rotulos"}]
     esperadas = ["dataset", "experimento", "robustez", "cenarios", "online", "atributos", "propagacao", "fraudar",
-                 "auditoria", "falsos_positivos", "calibrado", "gnn", "gnn_rotulos"]
+                 "conformal", "janelas_1h", "auditoria", "falsos_positivos", "calibrado", "salario", "fraude_pj",
+                 "gnn", "gnn_rotulos"]
     from pixfraud import gnn
 
     assert etapas == [e for e in esperadas if not e.startswith("gnn") or gnn.available()]
@@ -426,6 +428,107 @@ def test_investigar_calibrado(tmp_path):
     # desligar o grupo devolve o valor do realista (aqui, o padrão do gerador)
     assert "employees_per_merchant" not in meta["cenarios"]["calibrado_sem_salarios"]
     assert meta["cenarios"]["realista_com_salarios"]["employees_per_merchant"] == 3
+
+
+def _two_scenarios(tmp_path) -> list[str]:
+    """Configuração pequena com um ``realista`` e um ``calibrado`` de mentira, como argumentos de script."""
+    (tmp_path / "config.yaml").write_text(CONFIG, encoding="utf-8")
+    (tmp_path / "cenarios.yaml").write_text("realista: {quiet_fraction: 0.3, n_days: 10}\n"
+                                            "calibrado: {quiet_fraction: 0.3, employees_per_merchant: 3, n_days: 10}\n",
+                                            encoding="utf-8")
+    return ["--config", str(tmp_path / "config.yaml"), "--arquivo-cenarios", str(tmp_path / "cenarios.yaml"),
+            "--saida", str(tmp_path)]
+
+
+def test_investigar_salario(tmp_path):
+    _run("investigar_salario.py", *_two_scenarios(tmp_path), "--sementes", "2")
+    results = tmp_path / "results"
+    effects = pd.read_csv(results / "salario_efeitos.csv")
+    assert set(effects["rede"]) == {"original", "sem_salario"} and effects["delta"].between(-1, 1).all()
+    swaps = pd.read_csv(results / "salario_trocas.csv")
+    assert {"original", "sem_salario", "sem_pj_para_pf", "sem_envios_de_pj"} <= set(swaps["atributos"])
+    assert swaps["average_precision"].between(0, 1).all()
+    assert (tmp_path / "figures" / "salario_atributos.png").stat().st_size > 0
+    _check_metadata(results / "salario_meta.json", cenarios={"realista_com_salarios", "calibrado"})
+    assert not (tmp_path / "logs" / "salario").exists()  # o progresso é apagado quando termina
+
+
+def test_avaliar_fraude_pj(tmp_path):
+    _run("avaliar_fraude_pj.py", *_two_scenarios(tmp_path), "--sementes", "2")
+    results = tmp_path / "results"
+    runs = pd.read_csv(results / "fraude_pj_execucoes.csv")
+    assert set(runs["semente"]) == {101, 102}
+    ap = runs.pivot_table(index=["semente", "atributos", "modelo"], columns=["variante", "cenario"],
+                          values="average_precision")
+    # sem usar o tipo da conta, trocar PF por PJ não muda nada; jogar as PJ para o fim perde tudo
+    pd.testing.assert_series_equal(ap["original"]["pj_0"], ap["original"]["pj_100"], check_names=False)
+    assert ap["so_pf"]["pj_100"].lt(ap["so_pf"]["pj_0"]).all()
+    assert (tmp_path / "figures" / "fraude_pj.png").stat().st_size > 0
+    _check_metadata(results / "fraude_pj_meta.json")
+
+
+def test_testes_por_padrao_externo(tmp_path):
+    # um dataset sintético fazendo o papel do AMLworld, com os Pix de cada cenário como "tentativa"
+    accounts, tx = generate_dataset(SimulationConfig(n_people=150, n_merchants=8, n_days=5, n_rings=3,
+                                                     victims_per_ring=5))
+    for column in ("sender", "receiver"):
+        tx[column] = "1_" + tx[column]
+    accounts["account_id"] = "1_" + accounts["account_id"]
+    tx["timestamp"] = tx["timestamp"].dt.floor("min")
+    save_dataset(accounts, tx, tmp_path / "externo")
+    lines = []
+    for name, group in zip(("GATHER-SCATTER", "STACK"), (tx[tx["is_fraud"]].iloc[::2], tx[tx["is_fraud"]].iloc[1::2]),
+                           strict=True):
+        lines.append(f"BEGIN LAUNDERING ATTEMPT - {name}")
+        lines += [f"{t.timestamp:%Y/%m/%d %H:%M},001,{t.sender[2:]},001,{t.receiver[2:]},{t.amount},US Dollar,"
+                  f"{t.amount},US Dollar,ACH,1" for t in group.itertuples()]
+        lines.append(f"END LAUNDERING ATTEMPT - {name}\n")
+    (tmp_path / "padroes.txt").write_text("\n".join(lines), encoding="utf-8")
+    (tmp_path / "config.yaml").write_text(CONFIG, encoding="utf-8")
+    _run("testes_por_padrao_externo.py", "--config", str(tmp_path / "config.yaml"), "--dados",
+         str(tmp_path / "externo"), "--padroes", str(tmp_path / "padroes.txt"), "--amostras-nulas", "3",
+         "--amostra-legitimas", "50", "--modelos", "pca", "--saida", str(tmp_path))
+    results = tmp_path / "results"
+    kept = pd.read_csv(results / "h8_recorte.csv")
+    assert set(kept["typology"]) == {"gather_scatter", "stack"}
+    marks = pd.read_csv(results / "h8_marcas.csv")
+    assert set(marks["referencia"]) == {"legitimas", "mesmo_grau"} and marks["delta de Cliff"].between(-1, 1).all()
+    # contra contas de mesmo grau, o grau não é testado: seria igual por construção
+    assert not marks.loc[marks["referencia"] == "mesmo_grau", "atributo"].isin(["in_degree", "out_degree"]).any()
+    assert pd.read_csv(results / "h8_modelos.csv")["recall_top_k"].between(0, 1).all()
+    assert (tmp_path / "figures" / "h8_marcas.png").stat().st_size > 0
+    _check_metadata(results / "h8_meta.json")
+
+
+def test_avaliar_conformal(tmp_path):
+    _run("avaliar_conformal.py", *_two_scenarios(tmp_path), "--sementes", "2", "--meses", "2", "--meses-treino", "2",
+         "--cenarios", "calibrado", "--conjuntos", "temporal")
+    results = tmp_path / "results"
+    runs = pd.read_csv(results / "conformal_execucoes.csv")
+    assert runs["semente"].nunique() == 2 and runs[["fdp", "recall"]].stack().between(0, 1).all()
+    assert (runs["falsos"] <= runs["marcadas"]).all()
+    flagged = runs[runs["calibracao"] != "topo"].pivot_table(index=["semente", "modelo", "calibracao"], columns="q",
+                                                              values="marcadas")
+    assert (flagged[0.05] <= flagged[0.2]).all()  # aceitar mais alarmes falsos nunca marca menos contas
+    # fraude escondida na calibração só pode aumentar os p-valores, e portanto marcar menos
+    table = flagged[0.2].unstack("calibracao")
+    assert (table["suja"] <= table["limpa"]).all()
+    assert (tmp_path / "figures" / "conformal.png").stat().st_size > 0
+    _check_metadata(results / "conformal_meta.json", cenarios={"calibrado"})
+
+
+def test_avaliar_janelas_de_1h(tmp_path):
+    _run("avaliar_janelas_de_1h.py", *_two_scenarios(tmp_path), "--sementes", "2", "--sementes-online", "2",
+         "--cenarios", "calibrado")
+    results = tmp_path / "results"
+    runs = pd.read_csv(results / "janelas_1h_execucoes.csv")
+    assert runs["atributos"].nunique() == 8 and runs["average_precision"].between(0, 1).all()
+    online = pd.read_csv(results / "janelas_1h_online.csv")
+    found = online.pivot_table(index=["semente", "atributos", "modelo"], columns="ritmo", values="contas_revisadas")
+    # com a mesma lista, olhar mais vezes só pode mostrar mais contas diferentes
+    assert (found["1h_mesma_lista"] >= found["6h"]).all() and (found["1h_mesma_lista"] >= found["1h_lista_curta"]).all()
+    assert (tmp_path / "figures" / "janelas_1h.png").stat().st_size > 0
+    _check_metadata(results / "janelas_1h_meta.json", cenarios={"calibrado"})
 
 
 def test_auditar_papeis(tmp_path):

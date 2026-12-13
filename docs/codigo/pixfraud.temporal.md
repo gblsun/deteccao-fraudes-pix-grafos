@@ -104,4 +104,6 @@ Usadas só dentro do módulo (o nome começa com `_`).
 - [`app/explorador.py`](app.md)
 - [`pixfraud.features`](pixfraud.features.md)
 - [`scripts/02_exploracao/criar_grafo.py`](scripts.02_exploracao.md)
+- [`scripts/02_exploracao/testes_por_padrao_externo.py`](scripts.02_exploracao.md)
+- [`scripts/04_avaliacao/avaliar_janelas_de_1h.py`](scripts.04_avaliacao.md)
 - [`tests/test_temporal.py`](testes.md)

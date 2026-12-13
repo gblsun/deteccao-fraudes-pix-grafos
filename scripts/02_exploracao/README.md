@@ -4,6 +4,8 @@ Scripts desta etapa da pesquisa: a forma da rede e a inferência sobre os atribu
 
 - [`analisar_tipo_de_rede.py`](analisar_tipo_de_rede.py): tipo de rede: lei de potência, componente gigante, comparação com modelos clássicos
 - [`inferencia_atributos.py`](inferencia_atributos.py): testes de hipótese sobre os atributos (Mann-Whitney, Kruskal-Wallis + Dunn, Fisher)
+- [`testes_por_padrao.py`](testes_por_padrao.py): testes de hipótese por padrão de fraude no dataset sintético
+- [`testes_por_padrao_externo.py`](testes_por_padrao_externo.py): os mesmos testes no AMLworld, com a tipologia rotulada
 - [`visualizar_rede.py`](visualizar_rede.py): página HTML da rede inteira, com filtros, linha do tempo e um seletor do modelo que pinta o risco
 - [`criar_grafo.py`](criar_grafo.py): grafos avulsos: padrões, CSVs quaisquer, trilha do dinheiro, fluxo
 

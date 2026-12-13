@@ -6,6 +6,8 @@ Scripts desta etapa da pesquisa: repetir com várias sementes e cenários e comp
 - [`avaliar_sementes.py`](avaliar_sementes.py): quantas sementes bastam? AP média e IC 95% com 10, 100, 500 e 1000 sementes
 - [`avaliar_cenarios.py`](avaliar_cenarios.py): repete em cada cenário de dificuldade
 - [`avaliar_deteccao_online.py`](avaliar_deteccao_online.py): detecção ao longo do tempo: bloqueou a tempo?
+- [`avaliar_janelas_de_1h.py`](avaliar_janelas_de_1h.py): janelas de 1 hora e atributos de grupo, no mês inteiro e ao longo do tempo
+- [`avaliar_conformal.py`](avaliar_conformal.py): decisão conta por conta com a taxa de alarmes falsos controlada
 - [`avaliar_atributos.py`](avaliar_atributos.py): ablação por atributo e teto supervisionado (Random Forest com os rótulos)
 - [`avaliar_propagacao.py`](avaliar_propagacao.py): culpa por associação: com parte das fraudes conhecidas, quanto se acha do resto?
 - [`avaliar_fraudar.py`](avaliar_fraudar.py): FRAUDAR: blocos densos (só estrutura) contra o melhor detector e combinados

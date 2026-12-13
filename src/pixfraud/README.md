@@ -47,18 +47,21 @@ rodadas); `bcb.py` serve para calibrar e validar o gerador.
 | Módulo | Para que serve | Funções principais |
 |--------|----------------|--------------------|
 | [`simulation.py`](simulation.py) | gera contas e Pix sintéticos com quadrilhas; parâmetros que desligam os atalhos do gerador | `generate_dataset`, `SimulationConfig`, `with_overrides` |
-| [`external.py`](external.py) | converte AMLworld e PaySim para o formato do projeto; tipologias e janelas de tempo | `load_amlworld`, `load_amlworld_patterns`, `time_windows` |
+| [`external.py`](external.py) | converte AMLworld e PaySim para o formato do projeto; tipologias e janelas de tempo | `load_amlworld`, `load_amlworld_patterns`, `pattern_positions`, `time_windows` |
 | [`bcb.py`](bcb.py) | baixa estatísticas agregadas do Pix (dados abertos do Banco Central) | `fetch` |
 | [`graph.py`](graph.py) | monta o grafo direcionado e ponderado; trilha do dinheiro; resumo | `build_graph`, `money_trail`, `describe` |
 | [`temporal.py`](temporal.py) | caminhos que respeitam a ordem dos Pix; tempo de permanência | `temporal_trail`, `dwell_time`, `temporal_features` |
 | [`communities.py`](communities.py) | comunidades (Louvain), k-núcleos, subgrafo mais denso, OddBall | `detect_communities`, `oddball_scores`, `structural_features` |
+| [`bursts.py`](bursts.py) | rajadas de 1 hora, pagadores novos e vizinhos suspeitos | `burst_features`, `group_features` |
+| [`account_type.py`](account_type.py) | comparar cada conta só com as do mesmo tipo (PF ou PJ); rede sem os Pix enviados por empresas | `rank_within_type`, `standardize_within_type`, `without_company_payments` |
 | [`features.py`](features.py) | atributos por conta, agrupados em conjuntos (tabular, grafo...) | `build_features`, `FEATURE_SETS` |
 | [`models/`](models/mapa-dos-modelos.md) | **todos os modelos, um arquivo por modelo**, em `unsupervised/` (por família: `proximity/`, `statistical/`, `isolation/`, `boundary/`, `neural/`, `graph/`), `semi_supervised/` (PageRank personalizado, label spreading) e `supervised/` (`trees/`, `neural/`); o que cada um faz e como se saiu está no [mapa dos modelos](models/mapa-dos-modelos.md) | `DETECTORS`, `GRAPH_DETECTORS`, `SUPERVISED`, `Detection` |
 | [`tuning/`](tuning/__init__.py) | otimização de hiperparâmetros: grades de [`configs/busca_hiperparametros.yaml`](../../configs/busca_hiperparametros.yaml) que se ampliam sozinhas quando o vencedor cai na ponta, escolhidas em redes de validação (sementes separadas das de avaliação) | `load_search_spaces`, `expand`, `score_candidates`, `choose` |
 | [`anomaly.py`](anomaly.py), [`graph_models.py`](graph_models.py), [`gnn.py`](gnn.py) | nomes antigos, mantidos para scripts, notebooks e notas que já os usam: só reexportam de `models/` (as funções de propagação também continuam em `flow.py`) | os mesmos de antes |
 | [`evaluation.py`](evaluation.py) | precision, recall, AP, precision@k; recall por grupo | `evaluate`, `recall_by_group` |
-| [`experiment.py`](experiment.py) | o pipeline inteiro, uma semente ou várias; cenários | `prepare`, `run_detectors`, `run_seeds`, `load_scenarios` |
+| [`experiment.py`](experiment.py) | o pipeline inteiro, uma semente ou várias; cenários; execução longa que retoma depois de uma queda | `prepare`, `run_detectors`, `run_seeds`, `run_resumable`, `load_scenarios` |
 | [`stats.py`](stats.py) | Mann-Whitney com delta de Cliff, Kruskal-Wallis + Dunn, Friedman + Nemenyi, bootstrap, testes pareados, permutação e hipergeométrico contra o acaso, qui-quadrado/Fisher, modelo nulo | `compare_groups`, `kruskal_groups`, `friedman_models`, `compare_runs`, `permutation_test_metric` |
+| [`conformal.py`](conformal.py) | p-valor conformal por conta e Benjamini-Hochberg: decidir com a taxa de alarmes falsos controlada | `conformal_pvalues`, `benjamini_hochberg`, `calibration_needed` |
 | [`online.py`](online.py) | detecção ao longo do tempo e dinheiro recuperável (MED) | `checkpoint_flags`, `recovered_amount` |
 | [`flow.py`](flow.py) | fluxo máximo, corte mínimo ("onde bloquear"), propagação de risco | `max_money_flow`, `blocking_accounts`, `propagate_risk` |
 | [`algorithms.py`](algorithms.py) | algoritmos clássicos aplicados ao dinheiro (Edmonds, gargalo, VF2, HITS, Jaccard e cosseno...) | `widest_path`, `find_pattern`, `hubs_authorities`, `similar_accounts`, `cosine_similarity` |

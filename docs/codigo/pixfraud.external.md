@@ -89,6 +89,18 @@ def pattern_accounts(patterns: pd.DataFrame) -> pd.DataFrame
 
 Contas de cada tipologia (`account_id`, `typology`); uma conta pode estar em várias.
 
+### `pattern_positions` (função)
+
+```python
+def pattern_positions(patterns: pd.DataFrame, transactions: pd.DataFrame | None=None) -> pd.DataFrame
+```
+
+Posição de cada conta em cada tentativa: `origem` (só envia), `destino` (só recebe) ou `meio`.
+
+Com `transactions`, valem só os Pix da tentativa que estão nesse recorte (por moeda ou forma de
+pagamento). Colunas: `attempt`, `typology`, `account_id` e `posicao`. No leque de entrada
+(`fan_in`), por exemplo, o centro é o `destino`; no junta-e-espalha (`gather_scatter`), o `meio`.
+
 ### `time_windows` (função)
 
 ```python
@@ -117,5 +129,6 @@ Usadas só dentro do módulo (o nome começa com `_`).
 ## Quem usa este módulo
 
 - [`scripts/01_dados/importar_dataset.py`](scripts.01_dados.md)
+- [`scripts/02_exploracao/testes_por_padrao_externo.py`](scripts.02_exploracao.md)
 - [`scripts/04_avaliacao/avaliar_externo.py`](scripts.04_avaliacao.md)
 - [`tests/test_external.py`](testes.md)

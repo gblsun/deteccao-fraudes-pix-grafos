@@ -106,6 +106,65 @@ resultados salvos; o script recusa se forem diferentes.
 - `def _plot_metric(summary: pd.DataFrame, names: list, fraud_rate: pd.Series, path: Path, n: int) -> None`: Matriz conjunto de atributos × cenário da média da métrica, um painel por modelo.
 - `def _plot_effects(effects: pd.DataFrame, names: list, path: Path) -> None`: Matriz atributo × cenário do delta de Cliff médio (> 0: maior nas contas fraudulentas).
 
+## [`avaliar_conformal.py`](../../scripts/04_avaliacao/avaliar_conformal.py)
+
+Detecção conformal: dá para decidir conta por conta com a taxa de alarmes falsos controlada?
+
+Simula um banco que tem os meses anteriores e quer decidir que contas marcar no mês atual. Cada mês é uma
+rede de outra semente. Para cada mês de teste:
+
+1. o detector dá um escore às contas do mês e às de `--meses` meses anteriores, juntas;
+2. o p-valor de cada conta é a fração da calibração (meses anteriores) com escore pelo menos tão alto
+   (`pixfraud.conformal`);
+3. Benjamini-Hochberg marca as contas para cada `q`: a garantia é que, em média, no máximo `q` das
+   marcadas sejam alarmes falsos (FDR).
+
+Modelos: Isolation Forest, PCA e kNN, sem rótulo, e um Random Forest treinado em `--meses-treino` meses
+**ainda mais antigos**, com as fraudes deles já confirmadas. Nenhum modelo vê rótulo do mês de teste nem dos
+de calibração.
+
+Calibração:
+* `limpa`: só contas legítimas dos meses anteriores (é quando a garantia vale);
+* `escondidas_10` e `escondidas_50`: 10% ou metade das fraudes dos meses anteriores nunca foi
+  descoberta e ficou na calibração como se fosse legítima;
+* `suja`: nenhuma foi descoberta (o caso pessimista);
+* `limpa_por_tipo`: limpa, comparando PF com PF e PJ com PJ.
+
+Regra de comparação `topo`: marcar sempre a mesma fração de contas, a taxa média de fraude do cenário.
+
+Métricas por mês de teste: contas marcadas, fração de alarmes falsos entre elas (0 se nenhuma) e fração das
+fraudes achadas (recall). A média da segunda é a FDR.
+
+Saídas em reports/04_avaliacao/results/: conformal_execucoes.csv, conformal_resumo.csv (média e IC 95%) e
+conformal_meta.json; figura conformal.png. Os atributos de cada rede pronta ficam em <saida>/logs/ até o
+fim: rodar de novo depois de uma queda retoma dali.
+
+Uso:
+    python scripts/04_avaliacao/avaliar_conformal.py --sementes 30 --processos 8
+
+**Opções de linha de comando**
+
+| Opção | Padrão | Para quê |
+|---|---|---|
+| `--config` | `'configs/experimento.yaml'` |  |
+| `--arquivo-cenarios` | `'configs/cenarios.yaml'` |  |
+| `--cenarios` | `['realista', 'calibrado']` |  |
+| `--conjuntos` | `['temporal', 'completo']` |  |
+| `--sementes` | `30` | nº de meses de teste por cenário |
+| `--primeira-semente` | `201` |  |
+| `--meses` | `5` | meses anteriores usados na calibração |
+| `--meses-treino` | `5` | meses antes deles, para o Random Forest |
+| `--q` | `[0.05, 0.1, 0.2]` | taxas de alarme falso pedidas |
+| `--processos` | `1` | redes ao mesmo tempo (memória!) |
+| `--saida` | `'reports/04_avaliacao'` |  |
+
+**Funções**
+
+- `def main() -> None`: Ponto de entrada: lê os argumentos da linha de comando e roda o script (ver a docstring do módulo).
+- `def _features(simulation, config, seed) -> pd.DataFrame`: Uma rede (um mês): os atributos de cada conta, se é PJ e se é fraude.
+- `def _one_month(test, calibration_months, train_months, sets, config, seed, qs, rate) -> list[dict]`: As decisões de um mês de teste, para cada conjunto, modelo, calibração e q.
+- `def _plot(runs: pd.DataFrame, scenarios: list, set_name: str, qs: list, path: Path, n: int) -> None`: FDR observada contra a pedida e recall: calibração limpa (linha cheia) e com 10% escondidas (tracejada).
+
 ## [`avaliar_deteccao_online.py`](../../scripts/04_avaliacao/avaliar_deteccao_online.py)
 
 Avalia a detecção ao longo do tempo: a quadrilha é sinalizada a tempo de bloquear o dinheiro?
@@ -328,6 +387,58 @@ Uso:
 
 - `def main() -> None`: Ponto de entrada: lê os argumentos da linha de comando e roda o script (ver a docstring do módulo).
 - `def _plot(summary: pd.DataFrame, args, path: Path) -> None`: Matriz método × (cenário, fração conhecida) da AP média.
+
+## [`avaliar_janelas_de_1h.py`](../../scripts/04_avaliacao/avaliar_janelas_de_1h.py)
+
+Janelas de 1 hora e atributos de grupo ajudam a achar a quadrilha, e a achá-la a tempo?
+
+**Estudo 1, com o mês inteiro.** Acrescenta aos conjuntos `temporal` e `completo`:
+
+* `hora`: rajadas de 1 hora e pagadores que nunca tinham pago a conta (`pixfraud.bursts`);
+* `grupo`: vizinhos suspeitos, ligações e ciclos entre eles, em duas etapas: o conjunto original dá um
+  primeiro escore, as 5% contas mais suspeitas viram o "grupo", e o detector roda de novo com os atributos
+  de grupo. Nenhum rótulo é usado.
+
+Mede a AP, com a fila normal e com a fila dentro do tipo da conta (PF ou PJ, ver
+`pixfraud.account_type`), e o recall no top-k de cada papel (k = nº de fraudes).
+
+**Estudo 2, ao longo do tempo.** Refaz a fila a cada corte, só com os Pix feitos até ali, e bloqueia cada
+conta quando ela aparece no topo (`pixfraud.online`). Três ritmos de trabalho:
+
+* `6h`: cortes de 6 h, uma lista de k contas por corte (como em avaliar_deteccao_online.py);
+* `1h_lista_curta`: cortes de 1 h, k/6 contas por lista, ou seja, o mesmo nº de posições por dia;
+* `1h_mesma_lista`: cortes de 1 h, k contas por lista. Listas seguidas repetem quase as mesmas contas,
+  então o trabalho de verdade é `contas_revisadas`: quantas contas **diferentes** apareceram.
+
+Saídas em reports/04_avaliacao/results/: janelas_1h_execucoes.csv, janelas_1h_resumo.csv,
+janelas_1h_comparacoes.csv (cada acréscimo × conjunto original, pareado por semente), janelas_1h_papeis.csv,
+janelas_1h_online.csv, janelas_1h_online_resumo.csv, janelas_1h_online_comparacoes.csv e
+janelas_1h_meta.json; figura janelas_1h.png. Cada rede pronta fica em <saida>/logs/ até o fim: rodar de
+novo depois de uma queda retoma dali.
+
+Uso:
+    python scripts/04_avaliacao/avaliar_janelas_de_1h.py --sementes 30 --sementes-online 10 --processos 8
+
+**Opções de linha de comando**
+
+| Opção | Padrão | Para quê |
+|---|---|---|
+| `--config` | `'configs/experimento.yaml'` |  |
+| `--arquivo-cenarios` | `'configs/cenarios.yaml'` |  |
+| `--cenarios` | `['realista', 'calibrado']` |  |
+| `--sementes` | `30` | estudo 1: nº de sementes |
+| `--sementes-online` | `10` | estudo 2: nº de sementes |
+| `--processos` | `1` | sementes rodando ao mesmo tempo (memória!) |
+| `--saida` | `'reports/04_avaliacao'` |  |
+
+**Funções**
+
+- `def main() -> None`: Ponto de entrada: lê os argumentos da linha de comando e roda o script (ver a docstring do módulo).
+- `def _scores(table, hourly, graph, detect) -> dict[str, pd.Series]`: Escore de cada acréscimo. O do conjunto sem grupo é também a primeira etapa do atributo de grupo.
+- `def _whole_month(name, simulation, config, seed)`: Estudo 1: uma rede, com todos os conjuntos, detectores e as duas filas.
+- `def _over_time(name, simulation, config, seed) -> list[dict]`: Estudo 2: a fila refeita a cada hora; os cortes de 6 h são um a cada seis dos mesmos instantes.
+- `def _plot(summary: pd.DataFrame, online: pd.DataFrame, scenarios: list, path: Path, args) -> None`: Em cima, a AP de cada acréscimo no mês inteiro; embaixo, o dinheiro retido em cada ritmo (saque em 1 h).
+- `def _bars(ax, x, rows, width, color) -> None`: Barras da média com o IC 95%.
 
 ## [`avaliar_propagacao.py`](../../scripts/04_avaliacao/avaliar_propagacao.py)
 

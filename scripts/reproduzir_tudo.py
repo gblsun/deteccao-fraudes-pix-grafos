@@ -33,8 +33,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).parents[1]
 RESULTADOS = ("dataset", "realismo", "inferencia", "padroes", "otimizacao", "modelos", "experimento", "robustez",
-              "cenarios", "online", "atributos", "propagacao", "fraudar", "auditoria", "falsos_positivos", "calibrado",
-              "gnn", "gnn_rotulos", "externo")
+              "cenarios", "online", "atributos", "propagacao", "fraudar", "conformal", "janelas_1h", "auditoria",
+              "falsos_positivos", "calibrado", "salario", "fraude_pj", "gnn", "gnn_rotulos", "externo", "externo_h8")
 EXTRAS = ("rede", "ilustracoes", "testes", "historico", "codigo", "notas", "graphify",
           "relatorio")
 AMLWORLD = ("amlworld_pix", "amlworld")
@@ -54,11 +54,16 @@ META = {
     "atributos": "04_avaliacao/results/atributos_meta.json",
     "propagacao": "04_avaliacao/results/propagacao_meta.json",
     "fraudar": "04_avaliacao/results/fraudar_meta.json",
+    "conformal": "04_avaliacao/results/conformal_meta.json",
+    "janelas_1h": "04_avaliacao/results/janelas_1h_meta.json",
     "gnn": "04_avaliacao/results/gnn_meta.json",
     "gnn_rotulos": "04_avaliacao/results/gnn_rotulos_meta.json",
     "auditoria": "01_dados/results/auditoria_meta.json",
     "falsos_positivos": "05_interpretacao/results/falsos_positivos_meta.json",
     "calibrado": "05_interpretacao/results/calibrado_meta.json",
+    "salario": "05_interpretacao/results/salario_meta.json",
+    "fraude_pj": "05_interpretacao/results/fraude_pj_meta.json",
+    "externo_h8": "amlworld/results/h8_meta.json",
 }
 # tempo aproximado do modo completo (scripts/mapa-dos-scripts.md), para etapas sem *_meta.json nem histórico
 APROXIMADO = {"dataset": 10, "online": 30 * 60, "fraudar": 17 * 60, "gnn": 25 * 60, "gnn_rotulos": 40 * 60,
@@ -86,6 +91,8 @@ def plano(rapido: bool, refazer: bool, saida: str, dados: str) -> list[tuple[str
     py = sys.executable
     sementes = "2" if rapido else "10"
     poucas = "2" if rapido else "5"
+    trinta = "2" if rapido else "30"
+    processos = ["--processos", "1" if rapido else "8"]
     # seções 1 e 2 dos resultados: 100 sementes (docs/resultados.md, seção 12) e os três
     # detectores que elas comparam, para os números refeitos baterem com os publicados
     relatorio = "2" if rapido else "100"
@@ -140,14 +147,26 @@ def plano(rapido: bool, refazer: bool, saida: str, dados: str) -> list[tuple[str
          [py, "scripts/04_avaliacao/avaliar_propagacao.py", "--sementes", sementes, "--saida", avaliacao]),
         ("fraudar", "FRAUDAR (blocos densos)",
          [py, "scripts/04_avaliacao/avaliar_fraudar.py", "--sementes", sementes, "--saida", avaliacao]),
+        ("conformal", "decisão conta por conta com a taxa de alarmes falsos controlada",
+         [py, "scripts/04_avaliacao/avaliar_conformal.py", "--sementes", trinta, *processos, "--saida", avaliacao]),
+        ("janelas_1h", "janelas de 1 hora e atributos de grupo",
+         [py, "scripts/04_avaliacao/avaliar_janelas_de_1h.py", "--sementes", trinta,
+          "--sementes-online", sementes, *processos, *(["--cenarios", "realista"] if rapido else []),
+          "--saida", avaliacao]),
         ("auditoria", "o papel de cada conta confere com o que ela fez?",
          [py, "scripts/01_dados/auditar_papeis.py", "--sementes", sementes, "--dados", dados, "--saida", dados_]),
         ("falsos_positivos", "quem são os falsos positivos no topo do risco",
          [py, "scripts/05_interpretacao/investigar_falsos_positivos.py", "--sementes", poucas, "--dados", dados,
           "--saida", interpretacao]),
         ("calibrado", "por que o grafo perde no cenário calibrado",
-         [py, "scripts/05_interpretacao/investigar_calibrado.py", "--sementes", "2" if rapido else "30",
-          "--processos", "1" if rapido else "8", "--saida", interpretacao]),
+         [py, "scripts/05_interpretacao/investigar_calibrado.py", "--sementes", trinta, *processos,
+          "--saida", interpretacao]),
+        ("salario", "que atributos de grafo o salário confunde",
+         [py, "scripts/05_interpretacao/investigar_salario.py", "--sementes", trinta, *processos,
+          "--saida", interpretacao]),
+        ("fraude_pj", "o ganho de separar PF de PJ quando a fraude usa empresas",
+         [py, "scripts/05_interpretacao/avaliar_fraude_pj.py", "--sementes", trinta, *processos,
+          "--saida", interpretacao]),
     ]
     if gnn_disponivel():  # dependência opcional: pip install -e ".[gnn]"
         etapas.append(("gnn", "redes neurais para grafos (DOMINANT e GraphSAGE)",
@@ -161,6 +180,10 @@ def plano(rapido: bool, refazer: bool, saida: str, dados: str) -> list[tuple[str
                 etapas.append(("externo", f"AMLworld ({nome})",
                                [py, "scripts/04_avaliacao/avaliar_externo.py", "--dados", f"data/external/{nome}",
                                 "--saida", f"{saida}/amlworld", *opcao_refazer]))
+        if (ROOT / "data" / "external" / "amlworld_pix_moedas").exists():
+            etapas.append(("externo_h8", "H8 no AMLworld (todas as moedas)",
+                           [py, "scripts/02_exploracao/testes_por_padrao_externo.py",
+                            "--saida", f"{saida}/amlworld"]))
     etapas += [
         ("rede", "página HTML da rede inteira",
          [py, "scripts/02_exploracao/visualizar_rede.py", "--dados", dados,
