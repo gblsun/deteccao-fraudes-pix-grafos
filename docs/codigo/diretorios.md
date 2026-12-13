@@ -10,7 +10,9 @@ Cada diretório do repositório e o que ele guarda. As pastas `results/` e `figu
 
 | Diretório | O que guarda | Guia |
 |---|---|---|
-| `.claude/` | configuração do Claude Code para este repositório (permissões, leituras bloqueadas) |  |
+| `.claude/` | configuração do Claude Code para este repositório (permissões, leituras bloqueadas, skills) |  |
+| &nbsp;&nbsp;`skills/` | skills do Claude Code: roteiros de trabalho que ele segue neste repositório |  |
+| &nbsp;&nbsp;&nbsp;&nbsp;`documentar/` | a skill /documentar: o passo a passo para documentar uma mudança e fazer o commit |  |
 | `.github/` | configuração do GitHub |  |
 | &nbsp;&nbsp;`workflows/` | integração contínua: roda o lint e os testes a cada push |  |
 | `.obsidian/` | configuração do cofre do Obsidian (cores do grafo, plugins, espaço de trabalho) |  |

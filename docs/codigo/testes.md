@@ -88,6 +88,7 @@ Testes da documentação: links que funcionam, docstrings, README e mapa em cada
 - `test_code_docs_are_up_to_date`: docs/codigo/ (uma nota por módulo, pasta de scripts e diretório) acompanha as docstrings.
 - `test_every_directory_is_described`: Todo diretório versionado tem uma descrição em documentar_codigo.DIRECTORIES.
 - `test_code_graph_leaves_out_private_and_generated_files`: O grafo do Graphify (graphify-out/, ver docs/obsidian.md) não lê o PDF original da proposta (arquivo de submissão) nem dados e resultados gerados.
+- `test_code_graph_is_up_to_date`: O grafo do Graphify conhece as funções e classes de hoje, sem faltar nem sobrar.
 
 ## [`test_evaluation.py`](../../tests/test_evaluation.py)
 

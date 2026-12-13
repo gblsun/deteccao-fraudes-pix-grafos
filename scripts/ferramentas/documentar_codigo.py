@@ -37,7 +37,9 @@ HEADER = ("> Nota gerada por [`documentar_codigo.py`](../../scripts/ferramentas/
 
 # O que cada diretório guarda. Todo diretório versionado precisa estar aqui (tests/test_docs.py confere).
 DIRECTORIES = {
-    ".claude": "configuração do Claude Code para este repositório (permissões, leituras bloqueadas)",
+    ".claude": "configuração do Claude Code para este repositório (permissões, leituras bloqueadas, skills)",
+    ".claude/skills": "skills do Claude Code: roteiros de trabalho que ele segue neste repositório",
+    ".claude/skills/documentar": "a skill /documentar: o passo a passo para documentar uma mudança e fazer o commit",
     ".github": "configuração do GitHub",
     ".github/workflows": "integração contínua: roda o lint e os testes a cada push",
     ".obsidian": "configuração do cofre do Obsidian (cores do grafo, plugins, espaço de trabalho)",

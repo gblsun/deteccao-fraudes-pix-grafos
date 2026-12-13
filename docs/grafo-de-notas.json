@@ -560,6 +560,13 @@
    ]
   },
   {
+   "caminho": "docs/diario/2026-12-13.md",
+   "titulo": "Diário 2026-12-13",
+   "tags": [
+    "diario"
+   ]
+  },
+  {
    "caminho": "docs/diario/diario-de-pesquisa.md",
    "titulo": "Diário de pesquisa",
    "tags": [
@@ -1318,6 +1325,11 @@
   {
    "de": "CLAUDE.md",
    "para": ".claude/settings.json",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "CLAUDE.md",
+   "para": ".claude/skills/documentar/SKILL.md",
    "tipo": "arquivo"
   },
   {
@@ -4436,6 +4448,26 @@
    "tipo": "arquivo"
   },
   {
+   "de": "docs/diario/2026-12-13.md",
+   "para": ".claude/skills/documentar/SKILL.md",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "docs/diario/2026-12-13.md",
+   "para": "docs/proximos-passos.md",
+   "tipo": "nota"
+  },
+  {
+   "de": "docs/diario/2026-12-13.md",
+   "para": "scripts/reproduzir_tudo.py",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "docs/diario/2026-12-13.md",
+   "para": "tests/test_docs.py",
+   "tipo": "arquivo"
+  },
+  {
    "de": "docs/diario/diario-de-pesquisa.md",
    "para": "docs/diario/2026-09-21.md",
    "tipo": "nota"
@@ -4468,6 +4500,11 @@
   {
    "de": "docs/diario/diario-de-pesquisa.md",
    "para": "docs/diario/2026-12-12.md",
+   "tipo": "nota"
+  },
+  {
+   "de": "docs/diario/diario-de-pesquisa.md",
+   "para": "docs/diario/2026-12-13.md",
    "tipo": "nota"
   },
   {
@@ -7353,6 +7390,11 @@
   {
    "de": "docs/modelos/fichamento.md",
    "para": "src/pixfraud/features.py",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "docs/obsidian.md",
+   "para": ".claude/skills/documentar/SKILL.md",
    "tipo": "arquivo"
   },
   {

@@ -49,7 +49,7 @@ instalado.
 | `test_scripts.py` | `scripts/` | os scripts de avaliação rodam e gravam o que prometem; progresso salvo é reaproveitado |
 | `test_app.py` | `app/` | o explorador Streamlit abre todas as abas sem erro e gera uma rede nova a partir de uma semente digitada |
 | `test_exploration.py` | `exploration` | resumo da rede calculado à mão (golpes sem contar repasses, componente gigante), top-k (achou, alarme falso, perdeu), ordem dos modelos por grupo e AP, mesma semente = mesma rede |
-| `test_docs.py` | documentação | links relativos existem, toda nota tem tag, cada pasta tem nota-mapa, docstrings, `docs/grafo-de-notas.json` atualizado |
+| `test_docs.py` | documentação | links relativos existem, toda nota tem tag, cada pasta tem nota-mapa, docstrings, `docs/grafo-de-notas.json` e o grafo do Graphify atualizados |
 
 ## Escrevendo um teste novo
 

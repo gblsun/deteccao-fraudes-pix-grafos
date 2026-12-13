@@ -26,6 +26,7 @@ assim. É o registro que nenhum resultado salvo em `reports/` guarda.
 | [2026-09-29](2026-09-29.md) | anotações da reunião de 24/09: 1000 sementes, tipo de rede, cosseno, passeios aleatórios e coletora ativa |
 | [2026-10-08](2026-10-08.md) | kNN, k-means e PCA; modelos em pastas por tipo e família; todos os modelos nos cenários realistas; otimização de hiperparâmetros (validação × teste); explorador com escolha de semente; testes de hipótese |
 | [2026-12-12](2026-12-12.md) | seções 1 e 2 com 100 sementes, GNN com 10, cenários de realismo: no `calibrado`, o grafo sozinho perde para o tabular |
+| [2026-12-13](2026-12-13.md) | skill `/documentar` e teste que avisa quando o grafo do código fica velho |
 
 Cada nota diária deve apontar para o que ela menciona: a seção de
 [resultados](../resultados.md), o script que rodou em [`scripts/`](../../scripts/mapa-dos-scripts.md)

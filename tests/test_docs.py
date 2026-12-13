@@ -2,6 +2,7 @@
 
 import ast
 import importlib.util
+import json
 import re
 import subprocess
 from pathlib import Path
@@ -146,3 +147,26 @@ def test_code_graph_leaves_out_private_and_generated_files():
     text = graph.read_text(encoding="utf-8")
     for forbidden in ("proposta-original.pdf", "data/synthetic", "data/raw", "reports/04_avaliacao/results"):
         assert forbidden not in text, f"graphify-out/graph.json menciona {forbidden}: confira o .graphifyignore"
+
+
+def test_code_graph_is_up_to_date():
+    """O grafo do Graphify conhece as funções e classes de hoje, sem faltar nem sobrar.
+
+    Compara nomes por arquivo e não roda o Graphify, que o CI não instala. Mudança só no corpo
+    de uma função passa: exigir o grafo novo a cada linha editada encheria o histórico do git."""
+    graph = ROOT / "graphify-out" / "graph.json"
+    if not graph.exists() or VERSIONED is None:
+        pytest.skip("sem grafo do Graphify ou fora de um repositório git")
+    nodes = json.loads(graph.read_text(encoding="utf-8"))["nodes"]
+    in_graph = {(n["source_file"], n["label"].strip(".").removesuffix("()"))
+                for n in nodes if n.get("_callable") and n["source_file"].endswith(".py")}
+    top_level, defined = set(), set()
+    for path in (p for p in VERSIONED if p.suffix == ".py" and p.exists()):
+        tree, name = ast.parse(path.read_text(encoding="utf-8")), path.relative_to(ROOT).as_posix()
+        kinds = (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)
+        top_level |= {(name, n.name) for n in tree.body if isinstance(n, kinds)}
+        defined |= {(name, n.name) for n in ast.walk(tree) if isinstance(n, kinds)}
+    missing, gone = sorted(top_level - in_graph), sorted(in_graph - defined)
+    assert not missing and not gone, (
+        f"grafo do código desatualizado: rode graphify update . (faltam {missing[:5]}, sobram {gone[:5]})"
+    )

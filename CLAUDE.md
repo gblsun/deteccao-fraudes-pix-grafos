@@ -72,6 +72,9 @@ ninguém se canse lendo.
 
 ## Ao editar notas
 
+- Ao terminar uma mudança, siga a skill `/documentar`
+  ([.claude/skills/documentar/SKILL.md](.claude/skills/documentar/SKILL.md)): o que atualizar,
+  como conferir os números, o que regenerar e quando fazer o commit.
 - Links Markdown relativos (`[texto](../caminho.md)`), nunca `[[wikilinks]]`.
 - Toda nota nova tem frontmatter `tags: [...]` com uma das tags de
   [docs/obsidian.md](docs/obsidian.md); pasta nova com documentação segue o padrão

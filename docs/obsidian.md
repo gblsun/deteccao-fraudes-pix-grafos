@@ -121,6 +121,18 @@ graphify path "prepare" "graph_features"  # prepare -> build_features -> graph_f
 graphify explain "propagate_risk"
 ```
 
+O teste `tests/test_docs.py::test_code_graph_is_up_to_date` avisa quando uma função ou classe
+foi criada, renomeada ou apagada e o grafo não acompanhou. Ele compara só os nomes: mudança
+dentro de uma função passa. Se o `update` disser que nada mudou e o teste continuar falhando,
+rode `graphify update . --force`.
+
+### A skill `/documentar`
+
+[`.claude/skills/documentar/SKILL.md`](../.claude/skills/documentar/SKILL.md) é o roteiro que o
+Claude Code segue para documentar uma mudança: o que atualizar, como conferir cada número no
+arquivo de origem, o que regenerar e quando fazer o commit. Digite `/documentar` no Claude Code
+para chamá-la. Ela lembra o que fazer; quem garante são os testes de `tests/test_docs.py`.
+
 ### Busca única nos dois grafos
 
 `python scripts/ferramentas/buscar.py termo` procura ao mesmo tempo no grafo do código (nome das
