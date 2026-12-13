@@ -203,6 +203,14 @@ Testes de `pixfraud.graph`: criação de grafos, trilha do dinheiro e resumo.
 - `test_money_trail_directions`
 - `test_describe`
 
+## [`test_historico.py`](../../tests/test_historico.py)
+
+Testes do histórico de mudanças (scripts/ferramentas/gerar_historico.py), num repositório git pequeno.
+
+- `test_history_lists_each_day_with_what_was_created_and_changed`
+- `test_kind_of_file`
+- `test_saved_history_matches_the_commits`: A nota versionada lista todos os commits até o mais novo que ela conhece, e não está velha demais.
+
 ## [`test_network.py`](../../tests/test_network.py)
 
 Testes de `pixfraud.network`: lei de potência, componente gigante e passeios aleatórios.

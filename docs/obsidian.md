@@ -56,7 +56,7 @@ o grafo por ela:
 | `mapa` | azul | as notas-mapa de cada pasta (a raiz do grafo), incluindo notas-índice como `rede-pix.md` e `revisao-bibliografica.md` |
 | `leitura` | verde | os fichamentos de `docs/leituras/` |
 | `glossario` | roxo | os termos de `docs/glossario/` |
-| `diario` / `ata` | laranja | as notas datadas de `docs/diario/` e `docs/reunioes/` |
+| `diario` / `ata` | laranja | as notas datadas de `docs/diario/` e `docs/reunioes/`, e o `docs/historico-de-mudancas.md` |
 | `resultado` / `metodo` | vermelho | `docs/resultados.md` e `docs/modelos.md` |
 | `pesquisa` | azul-petróleo | `docs/proposta.md` e `docs/cronograma.md` |
 | `meta` | cinza | documentação sobre o próprio cofre (esta nota) |

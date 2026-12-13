@@ -145,6 +145,43 @@ Exemplos:
 - `def como_json(grafo: dict) -> str`: O texto exato que vai para o arquivo (estável, para o teste comparar).
 - `def main() -> None`: Ponto de entrada: lê os argumentos da linha de comando e roda o script (ver a docstring do módulo).
 
+## [`gerar_historico.py`](../../scripts/ferramentas/gerar_historico.py)
+
+Gera o histórico de mudanças: o que foi criado e alterado em cada dia, lido dos commits.
+
+Grava docs/historico-de-mudancas.md, com uma seção por dia, do mais novo para o mais antigo. Cada
+commit vira um item com o título, o link para o GitHub e a contagem de arquivos novos, alterados e
+apagados por tipo (código, figura, resultado, nota...). Não usa LLM: só lê o git.
+
+O histórico diz **o que** mudou; o **porquê** fica no diário (docs/diario/), para onde cada dia
+aponta quando há nota. Ficam de fora os commits de merge, que só repetem o conteúdo de outros, e os
+arquivos que os próprios scripts regeneram (`GENERATED`).
+
+Um commit não consegue listar a si mesmo, então o mais recente entra na próxima atualização.
+
+Exemplos:
+    python scripts/ferramentas/gerar_historico.py                    # grava docs/historico-de-mudancas.md
+    python scripts/ferramentas/gerar_historico.py --dia 2026-12-13   # só mostra um dia, sem gravar
+
+**Opções de linha de comando**
+
+| Opção | Padrão | Para quê |
+|---|---|---|
+| `--saida` | `SAIDA` | nota de saída |
+| `--dia` | `None` | mostra só este dia (AAAA-MM-DD), sem gravar |
+
+**Funções**
+
+- `def kind_of(path: str) -> str`: Tipo do arquivo (chave de `KINDS`), pela pasta e pela extensão.
+- `def read_commits(root: Path=ROOT, tip: str='HEAD') -> list[dict]`: Commits sem os merges, do mais novo para o mais antigo: hash, dia, título e (ação, caminho) dos arquivos.
+- `def _short_name(path: str) -> str`: Nome do arquivo; com a pasta junto quando o nome sozinho não diz nada.
+- `def describe_files(files: list[tuple[str, str]]) -> list[str]`: Uma linha por ação: "Novos: 1 arquivo de código (`x.py`), 6 arquivos de resultado".
+- `def render_day(day: str, commits: list[dict], root: Path=ROOT) -> str`: Seção de um dia, com o link para o diário se a nota daquele dia existir.
+- `def days_of(commits: list[dict]) -> list[tuple[str, list[dict]]]`: Commits agrupados por dia, do mais novo para o mais antigo (a ordem dentro do dia é a do git).
+- `def build_history(root: Path=ROOT) -> str`: O texto inteiro da nota.
+- `def is_shallow(root: Path=ROOT) -> bool`: O clone só tem parte dos commits (`git clone --depth`)?
+- `def main() -> None`: Ponto de entrada: lê os argumentos da linha de comando e roda o script (ver a docstring do módulo).
+
 ## [`gerar_ilustracoes.py`](../../scripts/ferramentas/gerar_ilustracoes.py)
 
 Gera as ilustrações do README: os padrões de fraude e a animação de uma quadrilha.

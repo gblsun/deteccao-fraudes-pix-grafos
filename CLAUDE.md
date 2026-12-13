@@ -48,6 +48,9 @@ nº 105/2001), que protege os dados de transações Pix.
   [.claude/settings.json](.claude/settings.json) bloqueia a leitura dos piores.
 - Ao ler a documentação de uma pasta, abra a **nota-mapa** (`scripts/mapa-dos-scripts.md`,
   `docs/glossario/glossario.md`...), não o `README.md`, que é só um ponteiro para o GitHub.
+- **O que mudou num dia:** `python scripts/ferramentas/gerar_historico.py --dia AAAA-MM-DD` mostra só
+  aquele dia. Não abra o `docs/historico-de-mudancas.md` inteiro, que cresce a cada commit, nem o
+  edite à mão: ele é gerado dos commits. O porquê das mudanças está no diário.
 
 ## Norma de escrita: explícito sem ser cansativo
 

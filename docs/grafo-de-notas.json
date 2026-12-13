@@ -959,6 +959,13 @@
    ]
   },
   {
+   "caminho": "docs/historico-de-mudancas.md",
+   "titulo": "Histórico de mudanças",
+   "tags": [
+    "diario"
+   ]
+  },
+  {
    "caminho": "docs/leituras/akoglu2015graph.md",
    "titulo": "akoglu2015graph",
    "tags": [
@@ -4024,6 +4031,11 @@
   },
   {
    "de": "docs/codigo/scripts.ferramentas.md",
+   "para": "scripts/ferramentas/gerar_historico.py",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "docs/codigo/scripts.ferramentas.md",
    "para": "scripts/ferramentas/gerar_ilustracoes.py",
    "tipo": "arquivo"
   },
@@ -4165,6 +4177,11 @@
   {
    "de": "docs/codigo/testes.md",
    "para": "tests/test_graph_tools.py",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "docs/codigo/testes.md",
+   "para": "tests/test_historico.py",
    "tipo": "arquivo"
   },
   {
@@ -4459,6 +4476,11 @@
   },
   {
    "de": "docs/diario/2026-12-13.md",
+   "para": "docs/historico-de-mudancas.md",
+   "tipo": "nota"
+  },
+  {
+   "de": "docs/diario/2026-12-13.md",
    "para": "docs/proximos-passos.md",
    "tipo": "nota"
   },
@@ -4470,6 +4492,11 @@
   {
    "de": "docs/diario/2026-12-13.md",
    "para": "scripts/05_interpretacao/investigar_calibrado.py",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "docs/diario/2026-12-13.md",
+   "para": "scripts/ferramentas/gerar_historico.py",
    "tipo": "arquivo"
   },
   {
@@ -4520,6 +4547,11 @@
   {
    "de": "docs/diario/diario-de-pesquisa.md",
    "para": "docs/diario/2026-12-13.md",
+   "tipo": "nota"
+  },
+  {
+   "de": "docs/diario/diario-de-pesquisa.md",
+   "para": "docs/historico-de-mudancas.md",
    "tipo": "nota"
   },
   {
@@ -6168,6 +6200,61 @@
    "tipo": "arquivo"
   },
   {
+   "de": "docs/historico-de-mudancas.md",
+   "para": "docs/diario/2026-09-21.md",
+   "tipo": "nota"
+  },
+  {
+   "de": "docs/historico-de-mudancas.md",
+   "para": "docs/diario/2026-09-22.md",
+   "tipo": "nota"
+  },
+  {
+   "de": "docs/historico-de-mudancas.md",
+   "para": "docs/diario/2026-09-26.md",
+   "tipo": "nota"
+  },
+  {
+   "de": "docs/historico-de-mudancas.md",
+   "para": "docs/diario/2026-09-28.md",
+   "tipo": "nota"
+  },
+  {
+   "de": "docs/historico-de-mudancas.md",
+   "para": "docs/diario/2026-09-29.md",
+   "tipo": "nota"
+  },
+  {
+   "de": "docs/historico-de-mudancas.md",
+   "para": "docs/diario/2026-10-08.md",
+   "tipo": "nota"
+  },
+  {
+   "de": "docs/historico-de-mudancas.md",
+   "para": "docs/diario/2026-12-12.md",
+   "tipo": "nota"
+  },
+  {
+   "de": "docs/historico-de-mudancas.md",
+   "para": "docs/diario/2026-12-13.md",
+   "tipo": "nota"
+  },
+  {
+   "de": "docs/historico-de-mudancas.md",
+   "para": "docs/diario/diario-de-pesquisa.md",
+   "tipo": "nota"
+  },
+  {
+   "de": "docs/historico-de-mudancas.md",
+   "para": "docs/mapa-da-pesquisa.md",
+   "tipo": "nota"
+  },
+  {
+   "de": "docs/historico-de-mudancas.md",
+   "para": "scripts/ferramentas/gerar_historico.py",
+   "tipo": "arquivo"
+  },
+  {
    "de": "docs/leituras/akoglu2015graph.md",
    "para": "docs/leituras/easley2010networks.md",
    "tipo": "nota"
@@ -7165,6 +7252,11 @@
   {
    "de": "docs/mapa-da-pesquisa.md",
    "para": "docs/glossario/glossario.md",
+   "tipo": "nota"
+  },
+  {
+   "de": "docs/mapa-da-pesquisa.md",
+   "para": "docs/historico-de-mudancas.md",
    "tipo": "nota"
   },
   {
@@ -9010,6 +9102,11 @@
   {
    "de": "scripts/mapa-dos-scripts.md",
    "para": "scripts/ferramentas/exportar_grafo_de_notas.py",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "scripts/mapa-dos-scripts.md",
+   "para": "scripts/ferramentas/gerar_historico.py",
    "tipo": "arquivo"
   },
   {

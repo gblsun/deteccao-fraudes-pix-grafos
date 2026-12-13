@@ -35,7 +35,8 @@ ROOT = Path(__file__).parents[1]
 RESULTADOS = ("dataset", "realismo", "inferencia", "padroes", "otimizacao", "modelos", "experimento", "robustez",
               "cenarios", "online", "atributos", "propagacao", "fraudar", "auditoria", "falsos_positivos", "calibrado",
               "gnn", "gnn_rotulos", "externo")
-EXTRAS = ("rede", "ilustracoes", "testes", "codigo", "notas", "graphify", "relatorio")
+EXTRAS = ("rede", "ilustracoes", "testes", "historico", "codigo", "notas", "graphify",
+          "relatorio")
 AMLWORLD = ("amlworld_pix", "amlworld")
 HISTORICO = ROOT / "data" / "tempos_reproduzir.csv"
 # *_meta.json de cada etapa, relativo à pasta de saída (uma subpasta por etapa da pesquisa):
@@ -61,7 +62,8 @@ META = {
 }
 # tempo aproximado do modo completo (scripts/mapa-dos-scripts.md), para etapas sem *_meta.json nem histórico
 APROXIMADO = {"dataset": 10, "online": 30 * 60, "fraudar": 17 * 60, "gnn": 25 * 60, "gnn_rotulos": 40 * 60,
-              "rede": 60, "ilustracoes": 60, "testes": 60, "codigo": 5, "notas": 5, "graphify": 30, "relatorio": 20}
+              "rede": 60, "ilustracoes": 60, "testes": 60, "historico": 2, "codigo": 5, "notas": 5, "graphify": 30,
+              "relatorio": 20}
 
 
 def gnn_disponivel() -> bool:
@@ -168,6 +170,7 @@ def plano(rapido: bool, refazer: bool, saida: str, dados: str) -> list[tuple[str
         ("testes", "figuras didáticas dos testes de hipótese, uma por etapa",
          [py, "scripts/ferramentas/ilustrar_testes.py", "--saida", saida,
           "--execucoes", f"{modelos}/results/modelos_execucoes.csv"]),
+        ("historico", "histórico de mudanças (dos commits)", [py, "scripts/ferramentas/gerar_historico.py"]),
         ("codigo", "documentação do código (docs/codigo/)", [py, "scripts/ferramentas/documentar_codigo.py"]),
         ("notas", "grafo de notas do Obsidian", [py, "scripts/ferramentas/exportar_grafo_de_notas.py"]),
     ]

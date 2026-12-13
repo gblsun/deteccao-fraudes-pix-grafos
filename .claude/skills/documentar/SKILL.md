@@ -1,6 +1,6 @@
 ---
 name: documentar
-description: Documenta o trabalho feito neste repositório e deixa tudo em dia antes do commit - resultados, próximos passos, glossário, diário do dia, docs/codigo, grafo de notas e grafo do Graphify. Use ao terminar uma mudança em código, experimento ou nota, ou quando o autor pedir para documentar, atualizar a documentação ou atualizar o Graphify.
+description: Documenta o trabalho feito neste repositório e deixa tudo em dia antes do commit - resultados, próximos passos, glossário, diário do dia, histórico de mudanças, docs/codigo, grafo de notas e grafo do Graphify. Use ao terminar uma mudança em código, experimento ou nota, ou quando o autor pedir para documentar, atualizar a documentação ou atualizar o Graphify.
 ---
 
 # Documentar
@@ -47,11 +47,14 @@ Hipótese não testada é escrita como hipótese.
 Se mudou algum `.py`:
 
 ```powershell
-.venv\Scripts\python scripts/reproduzir_tudo.py --etapas codigo notas graphify --extras --sem-abrir
+.venv\Scripts\python scripts/reproduzir_tudo.py --etapas historico codigo notas graphify --extras --sem-abrir
 ```
 
 Se mudaram só notas, deixe o Graphify de fora (o `graph.json` tem ~3 MB e cada versão pesa no
-histórico do git): `--etapas codigo notas`.
+histórico do git): `--etapas historico codigo notas`.
+
+A etapa `historico` refaz `docs/historico-de-mudancas.md` a partir dos commits. O commit que você está
+preparando só aparece nele na próxima vez; é esperado, não faça um segundo commit só por isso.
 
 - "Graphify não instalado: pulado" quer dizer que o grafo **não** foi atualizado:
   `.venv\Scripts\python -m pip install graphifyy` e rode de novo.

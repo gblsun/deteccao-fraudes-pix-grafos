@@ -28,6 +28,8 @@ agregados e públicos. Detalhes em `CLAUDE.md`.
   e o que deu no sintético (notebook `notebooks/03_testes_por_padrao.ipynb`).
 - [docs/proximos-passos.md](docs/proximos-passos.md): o que ficou em aberto; comece por
   aqui ao retomar o trabalho.
+- [docs/historico-de-mudancas.md](docs/historico-de-mudancas.md): o que mudou em cada dia, gerado dos
+  commits. Não leia inteiro: `python scripts/ferramentas/gerar_historico.py --dia AAAA-MM-DD`.
 
 ## Código e reprodução
 

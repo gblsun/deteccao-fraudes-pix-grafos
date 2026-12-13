@@ -83,6 +83,7 @@ os resultados de cada etapa vão para a pasta de mesmo nome em `reports/`.
 | [`ilustrar_testes.py`](ferramentas/ilustrar_testes.py) | figuras didáticas dos testes, uma por etapa: a estatística sob H₀ com a zona crítica e o valor observado, e os dados contra a normal (histograma, Q-Q plot, Shapiro-Wilk) | rede de validação, `reports/03_modelos/results/modelos_execucoes.csv` | `reports/<etapa>/figures/testes_<etapa>.png` | ~1 min |
 | [`documentar_codigo.py`](ferramentas/documentar_codigo.py) | documentação do código gerada das docstrings: uma nota por módulo (funções, assinaturas, quem usa), por pasta de scripts (opções de linha de comando) e por diretório; `--verificar` só confere | código de `src/`, `scripts/`, `app/` e `tests/` | `docs/codigo/` | segundos |
 | [`exportar_grafo_de_notas.py`](ferramentas/exportar_grafo_de_notas.py) | grafo de notas do Obsidian em JSON, para agentes de IA (ver [obsidian.md](../docs/obsidian.md)) | notas `.md` do cofre | `docs/grafo-de-notas.json` | segundos |
+| [`gerar_historico.py`](ferramentas/gerar_historico.py) | histórico de mudanças: o que foi criado e alterado em cada dia, lido dos commits; `--dia AAAA-MM-DD` mostra um dia só | commits do git | `docs/historico-de-mudancas.md` | segundos |
 | [`buscar.py`](ferramentas/buscar.py) | busca única no código (Graphify) e no texto de todas as notas, sem acentos nem LLM; para agentes de IA (ver [obsidian.md](../docs/obsidian.md)) | `graphify-out/graph.json`, notas `.md`, `docs/grafo-de-notas.json` | só imprime | ~1 s |
 | [`ilustrar_grafos_de_conhecimento.py`](ferramentas/ilustrar_grafos_de_conhecimento.py) | figuras do README: grafo de notas (cores do Obsidian) e mapa do código (Graphify) | `docs/grafo-de-notas.json`, `graphify-out/graph.json` | `reports/ilustracoes/grafo_de_notas.png`, `grafo_do_codigo.png` | segundos |
 
@@ -124,7 +125,7 @@ As etapas são `dataset`, `experimento`, `robustez`, `cenarios`, `online`, `atri
 continua funcionando (`-Rapido`, `-Refazer`) e só chama o `.py`.
 
 **Extras** (`--extras`, ou escolhidas uma a uma em `--etapas`): `rede`
-(`visualizar_rede.py`), `ilustracoes` (`gerar_ilustracoes.py`), `notas`
+(`visualizar_rede.py`), `ilustracoes` (`gerar_ilustracoes.py`), `historico` (`gerar_historico.py`), `notas`
 (`exportar_grafo_de_notas.py`), `graphify` (`graphify update .`, pulada se o Graphify não
 estiver instalado) e `relatorio` (`gerar_relatorio.py`, docx em `relatorio/saida/`). No
 fim, abre no navegador a página da rede e a do Graphify (`graphify-out/graph.html`) e
