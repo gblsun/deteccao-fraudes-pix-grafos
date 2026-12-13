@@ -4717,6 +4717,11 @@
   },
   {
    "de": "docs/diario/2026-12-13.md",
+   "para": "src/pixfraud/bursts.py",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "docs/diario/2026-12-13.md",
    "para": "src/pixfraud/conformal.py",
    "tipo": "arquivo"
   },
@@ -8022,6 +8027,11 @@
   },
   {
    "de": "docs/proximos-passos.md",
+   "para": "scripts/04_avaliacao/avaliar_janelas_de_1h.py",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "docs/proximos-passos.md",
    "para": "scripts/05_interpretacao/investigar_calibrado.py",
    "tipo": "arquivo"
   },
@@ -8277,6 +8287,11 @@
   },
   {
    "de": "docs/resultados.md",
+   "para": "reports/04_avaliacao/figures/janelas_1h.png",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "docs/resultados.md",
    "para": "reports/04_avaliacao/figures/online_deteccao.png",
    "tipo": "arquivo"
   },
@@ -8298,6 +8313,21 @@
   {
    "de": "docs/resultados.md",
    "para": "reports/04_avaliacao/results/gnn_resumo.csv",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "docs/resultados.md",
+   "para": "reports/04_avaliacao/results/janelas_1h_online_resumo.csv",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "docs/resultados.md",
+   "para": "reports/04_avaliacao/results/janelas_1h_papeis.csv",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "docs/resultados.md",
+   "para": "reports/04_avaliacao/results/janelas_1h_resumo.csv",
    "tipo": "arquivo"
   },
   {
@@ -8447,6 +8477,11 @@
   },
   {
    "de": "docs/resultados.md",
+   "para": "scripts/04_avaliacao/avaliar_janelas_de_1h.py",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "docs/resultados.md",
    "para": "scripts/04_avaliacao/avaliar_propagacao.py",
    "tipo": "arquivo"
   },
@@ -8473,6 +8508,11 @@
   {
    "de": "docs/resultados.md",
    "para": "src/pixfraud/algorithms.py",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "docs/resultados.md",
+   "para": "src/pixfraud/bursts.py",
    "tipo": "arquivo"
   },
   {
@@ -9223,6 +9263,11 @@
   {
    "de": "reports/mapa-dos-resultados.md",
    "para": "reports/04_avaliacao/figures/gnn_average_precision.png",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "reports/mapa-dos-resultados.md",
+   "para": "reports/04_avaliacao/figures/janelas_1h.png",
    "tipo": "arquivo"
   },
   {

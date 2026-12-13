@@ -12,7 +12,7 @@ Os próximos passos de pesquisa com mais contexto estão em
 
 Volta para o [índice da documentação](mapa-da-pesquisa.md).
 
-Última atualização: 2026-12-13 (salário e fraude com empresas no `calibrado`, H8 no AMLworld).
+Última atualização: 2026-12-13 (salário e fraude com empresas no `calibrado`, H8 no AMLworld, detecção conformal, janelas de 1 hora).
 
 ## As 10 próximas atividades, em ordem
 
@@ -44,9 +44,10 @@ Volta para o [índice da documentação](mapa-da-pesquisa.md).
 6. ~~**Detecção conformal com FDR**~~: **feito em 13/12/2026**
    ([resultados, seção 7.1](resultados.md)). **Novo passo:** limpar a calibração das fraudes não
    descobertas, que é o que derruba a detecção ([ideia](futuro/deteccao-conformal-com-fdr.md)).
-7. **Detecção a tempo e atributos de grupo**: janelas de 1 hora, pagadores que nunca pagaram
-   a conta antes e densidade e ciclos entre os vizinhos suspeitos (próximos passos de
-   [H8](testes-por-padrao.md) e seção 16, item 3 dos [resultados](resultados.md)).
+7. ~~**Detecção a tempo e atributos de grupo**~~: **feito em 13/12/2026**
+   ([resultados, seção 5.1](resultados.md)). Cortes e rajadas de 1 hora ajudam com DBSCAN; os
+   vizinhos suspeitos, não. **Novo passo:** tirar da lista a conta já revisada e liberada, e montar o
+   grupo a partir das contestações.
 8. **Limpar as duplicatas de modelos**: comparar as duas GraphSAGE
    (`sage_supervised_scores` × `graphsage_scores`) e os dois FRAUDAR (blocos × remoção
    gulosa) e ficar com uma de cada; no FRAUDAR, pesos com o tempo e critério de parada
@@ -122,6 +123,8 @@ Volta para o [índice da documentação](mapa-da-pesquisa.md).
 
 - [x] Que atributos o salário confunde e quanto o ganho de separar PF de PJ depende de a fraude não
   usar empresas (13/12/2026; [resultados, seções 2.9 e 2.10](resultados.md)).
+- [x] Janelas de 1 hora e atributos de grupo (13/12/2026;
+  [`avaliar_janelas_de_1h.py`](../scripts/04_avaliacao/avaliar_janelas_de_1h.py)).
 - [x] Detecção conformal com a taxa de alarmes falsos controlada (13/12/2026;
   [`avaliar_conformal.py`](../scripts/04_avaliacao/avaliar_conformal.py)).
 - [x] AMLworld importado nesta máquina, sem conta no Kaggle ([data/README.md](../data/README.md)), e

@@ -17,6 +17,9 @@ Volta para o [índice da documentação](mapa-da-pesquisa.md).
 
 Por quê: [diário do dia](diario/2026-12-13.md).
 
+- **Mostra que a detecção conformal cumpre a taxa de alarmes falsos** ([59e67b1](https://github.com/gblsun/deteccao-fraudes-pix-grafos/commit/59e67b1d2d5e))
+  - Novos: 1 figura (`conformal.png`), 3 arquivos de resultado (`conformal_execucoes.csv`, `conformal_meta.json`, `conformal_resumo.csv`)
+  - Alterados: 7 documentos
 - **Mede a fraude com empresas de fachada e repete H8 no AMLworld** ([85ed140](https://github.com/gblsun/deteccao-fraudes-pix-grafos/commit/85ed1402f4a5))
   - Novos: 8 arquivos de código, 3 arquivos de teste (`test_account_type.py`, `test_bursts.py`, `test_conformal.py`), 4 figuras, 22 arquivos de resultado
   - Alterados: 5 arquivos de código, 4 arquivos de teste, 15 documentos, 2 outros arquivos

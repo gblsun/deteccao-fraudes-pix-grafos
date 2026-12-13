@@ -465,6 +465,68 @@ No cenário `sem_atalhos` (43 contas fraudulentas e ~R$ 70 mil roubados por seme
 * com 3 sementes, essas diferenças são descritivas: o menor p possível no teste pareado é
   0,25.
 
+### 5.1. Olhar de hora em hora e contar rajadas dobra o dinheiro retido; os vizinhos suspeitos, não
+
+**No `calibrado`, com DBSCAN, o dinheiro retido vai de 41% para 84%** quando a fila é refeita a cada
+hora, em vez de a cada 6 h, e os atributos temporais ganham rajadas de 1 hora. A equipe quase não
+trabalha mais: 30 contas diferentes revisadas, contra 26
+([`avaliar_janelas_de_1h.py`](../scripts/04_avaliacao/avaliar_janelas_de_1h.py)). Foram testados dois
+acréscimos ([`pixfraud.bursts`](../src/pixfraud/bursts.py)):
+
+* **hora**: o máximo de pagadores diferentes em 1 hora, o máximo de pagadores que nunca tinham pago
+  a conta e a fração dos Pix recebidos que vem de pagador novo;
+* **grupo**: entre as 5% contas mais suspeitas numa primeira passada, quantas são vizinhas da conta,
+  quantas ligações há entre elas e quantos ciclos curtos passam por ali.
+
+**Ao longo do tempo** (10 sementes, atributos temporais, saque em 1 h). Cada lista tem k contas, o nº
+de fraudes do mês
+([`janelas_1h_online_resumo.csv`](../reports/04_avaliacao/results/janelas_1h_online_resumo.csv)):
+
+| Dinheiro retido, DBSCAN | `realista`: original | + hora | + grupo | `calibrado`: original | + hora | + grupo |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|
+| cortes de 6 h | 55% | 64% | 61% | 41% | 72% | 26% |
+| cortes de 1 h | 75% | **82%** | 76% | 61% | **84%** | 36% |
+| cortes de 1 h, lista 6 vezes menor | 15% | 7% | 8% | 0% | 1% | 15% |
+
+![Janelas de 1 hora e atributos de grupo](../reports/04_avaliacao/figures/janelas_1h.png)
+
+* **Refazer a fila a cada hora é o ganho mais seguro.** Com os atributos temporais originais, retém de
+  0,19 a 0,23 a mais do dinheiro nos dois cenários e nos dois detectores, nas 10 sementes (p de Holm
+  0,008), revisando só 2 a 4 contas diferentes a mais no mês. Quase não acha **mais** fraudes (+0,02 a
+  +0,08): acha as mesmas **antes**.
+* **Encurtar a lista na mesma proporção estraga tudo.** As mesmas poucas contas legítimas ficam no
+  topo hora após hora e ocupam as vagas: no `calibrado` com DBSCAN, só 3,5 contas diferentes aparecem
+  no mês inteiro. Na prática, a conta já revisada e liberada deveria sair da lista, e isso não foi
+  simulado.
+* **As rajadas ajudam o DBSCAN e atrapalham o Isolation Forest.** No `calibrado`, com cortes de 1 h, o
+  DBSCAN ganha +0,22 de dinheiro retido (p de Holm 0,03) e o Isolation Forest perde 0,29. A
+  explicação provável é o comércio, que recebe de muita gente nova em 1 hora: no Isolation Forest,
+  esses valores altos viram o principal sinal de estranheza.
+
+**Com o mês inteiro** (30 sementes, AP;
+[`janelas_1h_resumo.csv`](../reports/04_avaliacao/results/janelas_1h_resumo.csv)):
+
+| Fila, conjunto e detector | `realista`: original | + hora | + grupo | `calibrado`: original | + hora | + grupo |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|
+| normal, temporal, DBSCAN | 0,50 | **0,60** | 0,54 | 0,24 | **0,31** | 0,17 |
+| normal, temporal, IF | **0,59** | 0,37 | 0,25 | **0,27** | 0,10 | 0,09 |
+| normal, completo, DBSCAN | 0,52 | **0,57** | 0,53 | 0,14 | **0,21** | 0,13 |
+| normal, completo, IF | 0,27 | **0,30** | 0,28 | 0,06 | **0,08** | 0,06 |
+| por tipo de conta, completo, IF | 0,57 | **0,74** | 0,57 | 0,30 | **0,53** | 0,34 |
+
+* **As rajadas melhoram 6 das 8 filas normais**, todas menos o `temporal` com Isolation Forest, e
+  trocam quem é achado: no `calibrado` com DBSCAN, o `temporal` passa de 0% para 78% das coletoras e
+  de 2% para 59% dos intermediários, mas deixa de achar as laranjas (24% para 0%)
+  ([`janelas_1h_papeis.csv`](../reports/04_avaliacao/results/janelas_1h_papeis.csv)).
+* **O atributo de grupo não funcionou.** Na fila normal, só melhora o `temporal` com DBSCAN no
+  `realista` (+0,04); no `calibrado`, piora o `temporal` nos dois detectores (−0,08 e −0,18). Ele depende da primeira passada: quando os
+  mais suspeitos são comércios e assalariados, os vizinhos deles herdam a suspeita. H8 mostrou que a
+  forma é marca do grupo, mas achar o grupo exige uma primeira fila melhor, ou contas já contestadas
+  (seção 6).
+* **Com a fila por tipo de conta**, `completo` + hora com Isolation Forest chega a 0,53 no
+  `calibrado`, entre as maiores APs sem rótulo da pesquisa nesse cenário. Vale a ressalva da seção
+  2.10: aqui nenhuma fraude é empresa.
+
 ## 6. Culpa por associação: usar as contestações que já existem
 
 Se parte das contas fraudulentas já é conhecida (por contestações no MED), a
@@ -910,7 +972,8 @@ No gerador padrão a coletora só recebe. Com o parâmetro, ela repassa ~90% do 
    pode ser bloqueado.
 3. **Detectar não basta: é preciso detectar rápido.** Com atributos temporais, a conta é
    sinalizada ~3 h depois do golpe, contra quase um dia com os tabulares; isso muda o
-   quanto do dinheiro ficaria retido.
+   quanto do dinheiro ficaria retido. Refazer a fila de hora em hora e contar rajadas de
+   pagadores novos leva o dinheiro retido no `calibrado` de 41% para 84% com DBSCAN (seção 5.1).
 4. **A promessa "no máximo 10% de alarmes falsos" pode ser cumprida** com a detecção conformal. Com
    fraudes passadas para treinar, ela ainda acha 98% das fraudes do `calibrado`; sem rótulo, de 0% a
    19%. Fraudes antigas não descobertas são o ponto fraco (seção 7.1).
@@ -941,8 +1004,9 @@ No gerador padrão a coletora só recebe. Com o parâmetro, ela repassa ~90% do 
 1. Testar o conjunto `completo` **sem o PageRank** (seção 7) e recalibrar o gerador com os
    números do BCB (`p_merchant` ≈ 0,49, valores de P2P e P2B separados).
 2. Novas tipologias no gerador, guiadas pelo AMLworld: espalha e junta, ciclo e bipartido.
-3. Detecção em janelas mais curtas (cortes de 1 h), já que o atraso é o que decide a
-   recuperação; e atributos temporais novos (rajadas de pagadores em minutos).
+3. ~~Detecção em cortes de 1 h e rajadas de pagadores~~: feito em 13/12/2026 (seção 5.1). Falta
+   tirar da lista a conta já revisada e liberada, e montar o atributo de grupo a partir das
+   contestações, e não da primeira fila.
 4. Aprofundar a culpa por associação: propagação com decaimento no tempo, e um cenário em
    que as contestações chegam com atraso, como no MED real.
 5. GNN (já rodada com 10 sementes, seção 10): com poucos rótulos (seção 11), testar uma perda para

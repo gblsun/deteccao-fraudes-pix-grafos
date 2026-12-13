@@ -330,6 +330,11 @@ com a calibração só de legítimas e com 10% das fraudes passadas escondidas n
 *Fonte: `avaliar_conformal.py`.*
 ![Decisão conformal](04_avaliacao/figures/conformal.png)
 
+**Figura 25** — Rajadas de 1 hora e vizinhos suspeitos: AP com o mês inteiro (30 sementes) e dinheiro
+retido ao refazer a fila a cada 6 h ou a cada hora (10 sementes), com IC 95%.
+*Fonte: `avaliar_janelas_de_1h.py`.*
+![Janelas de 1 hora e atributos de grupo](04_avaliacao/figures/janelas_1h.png)
+
 ## Material interativo
 
 Não são figuras estáticas, então ficam fora da lista numerada acima:

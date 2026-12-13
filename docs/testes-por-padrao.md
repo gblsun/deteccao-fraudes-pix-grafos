@@ -122,8 +122,10 @@ moedas diferentes entram somados nos atributos dos modelos; as marcas testadas n
 
 ## Próximos passos
 
-- Atributos de grupo: densidade e ciclos entre os vizinhos suspeitos.
-- Para o golpe: janelas de 1 hora e pagadores que nunca pagaram a conta antes.
+- ~~Atributos de grupo: densidade e ciclos entre os vizinhos suspeitos~~: testados em 13/12/2026, não
+  ajudam quando o grupo sai da própria fila de risco ([resultados, seção 5.1](resultados.md)). Falta
+  tentar a partir das contas já contestadas.
+- ~~Janelas de 1 hora e pagadores que nunca pagaram a conta antes~~: testados, ajudam com DBSCAN.
 - ~~Repetir H8 no AMLworld~~: feito em 13/12/2026 (seção acima).
 - No AMLworld, testar ciclos de mais de 5 contas e refazer a avaliação da seção 8 dos
   [resultados](resultados.md) com todas as moedas.
