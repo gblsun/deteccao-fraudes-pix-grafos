@@ -33,7 +33,7 @@ Uso:
 
 import argparse
 import time
-from concurrent.futures import ProcessPoolExecutor, as_completed
+from concurrent.futures import as_completed
 from pathlib import Path
 
 import matplotlib
@@ -50,6 +50,7 @@ from pixfraud.experiment import (  # noqa: E402
     COMPARISONS,
     load_experiment_config,
     load_scenarios,
+    process_pool,
     run_seeds,
     save_metadata,
 )
@@ -192,7 +193,7 @@ def _run(simulation, config, seeds: list[int], processes: int, models: list[str]
         for i, seed in enumerate(seeds, 1):
             save(_one_seed(simulation, config, seed, models), i)
         return
-    with ProcessPoolExecutor(max_workers=processes) as pool:
+    with process_pool(processes) as pool:
         futures = [pool.submit(_one_seed, simulation, config, s, models) for s in seeds]
         for i, future in enumerate(as_completed(futures), 1):
             save(future.result(), i)

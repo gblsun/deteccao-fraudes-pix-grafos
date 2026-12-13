@@ -43,7 +43,6 @@ Uso:
 
 import argparse
 import time
-from concurrent.futures import ProcessPoolExecutor
 from dataclasses import replace
 from pathlib import Path
 
@@ -66,6 +65,7 @@ from pixfraud.experiment import (  # noqa: E402
     load_experiment_config,
     load_scenarios,
     prepare,
+    process_pool,
     save_metadata,
     seeded_models,
 )
@@ -144,7 +144,7 @@ def main() -> None:
                 for n in names for seed in range(1, args.sementes + 1)]
         rows = []
         if args.processos > 1:
-            with ProcessPoolExecutor(max_workers=args.processos) as pool:
+            with process_pool(args.processos) as pool:
                 for job, done in zip(jobs, pool.map(_evaluate_star, jobs)):
                     rows += done
                     print(f"{job[1]}: semente {job[2]}/{args.sementes} concluída", flush=True)

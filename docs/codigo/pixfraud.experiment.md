@@ -63,6 +63,17 @@ Assim cada repetição de um estudo muda também a aleatoriedade dos
 detectores (Isolation Forest, One-Class SVM aproximado, autoencoder), e
 não só o dataset.
 
+### `process_pool` (função)
+
+```python
+def process_pool(processes: int) -> ProcessPoolExecutor
+```
+
+Processos em paralelo, sempre iniciados do zero (`spawn`), como no Windows.
+
+No Linux, o padrão até o Python 3.13 é copiar o processo atual (`fork`). Se ele já abriu threads
+(scikit-learn, NumPy), a cópia pode esperar para sempre por uma delas: os testes do GitHub travavam assim.
+
 ### `run_seeds` (função)
 
 ```python

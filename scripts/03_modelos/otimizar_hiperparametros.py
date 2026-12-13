@@ -34,14 +34,13 @@ Uso:
 import argparse
 import json
 import time
-from concurrent.futures import ProcessPoolExecutor
 from dataclasses import replace
 from pathlib import Path
 
 import pandas as pd
 import yaml
 
-from pixfraud.experiment import load_experiment_config, load_scenarios, prepare, save_metadata
+from pixfraud.experiment import load_experiment_config, load_scenarios, prepare, process_pool, save_metadata
 from pixfraud.features import FEATURE_SETS
 from pixfraud.simulation import generate_dataset, load_config, with_overrides
 from pixfraud.tuning import (
@@ -105,7 +104,7 @@ def main() -> None:
     todo = {m: candidates(m, configured[m], spaces[m]) for m in models}
     tested = {m: {params_key(p) for p in todo[m]} for m in models}
     rows, rounds, history = [], 0, []
-    with ProcessPoolExecutor(max_workers=max(1, args.processos)) as pool:
+    with process_pool(max(1, args.processos)) as pool:
         while todo and rounds < args.rodadas:
             rounds += 1
             total = sum(len(v) for v in todo.values())

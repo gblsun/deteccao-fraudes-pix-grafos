@@ -40,7 +40,6 @@ Uso:
 
 import argparse
 import time
-from concurrent.futures import ProcessPoolExecutor
 from dataclasses import replace
 from pathlib import Path
 
@@ -59,6 +58,7 @@ from pixfraud.experiment import (  # noqa: E402
     load_experiment_config,
     load_scenarios,
     prepare,
+    process_pool,
     save_metadata,
     seeded_models,
 )
@@ -110,7 +110,7 @@ def main() -> None:
     jobs = [(name, with_overrides(base, overrides), config, seed, args.taxa)
             for name, overrides in scenarios.items() for seed in range(1, args.sementes + 1)]
     runs, queues = [], []
-    with ProcessPoolExecutor(max_workers=args.processos) as pool:
+    with process_pool(args.processos) as pool:
         for job, (run, queue) in zip(jobs, pool.map(_one_network, *zip(*jobs)), strict=True):
             runs += run
             queues += queue

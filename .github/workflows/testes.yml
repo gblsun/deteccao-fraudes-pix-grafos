@@ -17,6 +17,7 @@ jobs:
 
   pytest:
     runs-on: ubuntu-latest
+    timeout-minutes: 60  # sem isto, um teste travado ocupa 6 horas
     strategy:
       fail-fast: false
       matrix:

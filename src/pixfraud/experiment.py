@@ -12,6 +12,7 @@ import hashlib
 import importlib.metadata
 import inspect
 import json
+import multiprocessing
 import pickle
 import platform
 import shutil
@@ -107,6 +108,15 @@ def seeded_models(models_config: dict, seed: int) -> dict:
     return models
 
 
+def process_pool(processes: int) -> ProcessPoolExecutor:
+    """Processos em paralelo, sempre iniciados do zero (``spawn``), como no Windows.
+
+    No Linux, o padrão até o Python 3.13 é copiar o processo atual (``fork``). Se ele já abriu threads
+    (scikit-learn, NumPy), a cópia pode esperar para sempre por uma delas: os testes do GitHub travavam assim.
+    """
+    return ProcessPoolExecutor(max_workers=processes, mp_context=multiprocessing.get_context("spawn"))
+
+
 def run_seeds(
     simulation: SimulationConfig,
     config: dict,
@@ -128,7 +138,7 @@ def run_seeds(
             yield _run_one_seed(simulation, config, seed, feature_sets, models)
         return
     # Cada semente é independente: roda em processos separados, na ordem das sementes.
-    with ProcessPoolExecutor(max_workers=processes) as pool:
+    with process_pool(processes) as pool:
         futures = [pool.submit(_run_one_seed, simulation, config, seed, feature_sets, models) for seed in seeds]
         for future in futures:
             yield future.result()
@@ -150,7 +160,7 @@ def run_resumable(function: Callable, jobs: list[tuple], folder: str | Path, pro
     for path in sorted(used):
         code.update(Path(path).read_bytes())
     files = [folder / (hashlib.sha256(code.digest() + repr(job).encode()).hexdigest()[:24] + ".pkl") for job in jobs]
-    with ProcessPoolExecutor(max_workers=processes) as pool:
+    with process_pool(processes) as pool:
         futures = [None if file.exists() else pool.submit(_run_and_save, function, job, file)
                    for job, file in zip(jobs, files, strict=True)]
         for future, file in zip(futures, files, strict=True):
