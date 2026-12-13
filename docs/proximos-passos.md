@@ -67,7 +67,7 @@ reunidas aqui).
   (só os recebimentos têm lei de potência), cosseno × Jaccard e coletora ativa
   ([resultados, seção 13](resultados.md)).
 - [ ] **Confirmar as 100 sementes**: já adotadas nas seções 1 e 2 (12/12/2026). Mostrar que
-  as médias mudaram no máximo 0,03 em relação às 10 sementes e que só diferenças pequenas
+  as médias mudaram no máximo 0,02 (seção 1) e 0,045 (seção 2) em relação às 10 sementes e que só diferenças pequenas
   (≈ 0,01 a 0,03) mudaram de "não significativa" para "significativa". Argumento no
   [diário de 29/09](diario/2026-09-29.md) e em [resultados, seção 12](resultados.md).
 - [ ] Seções 10 e 11 dos [resultados](resultados.md): a GNN só compensa com muitos rótulos;

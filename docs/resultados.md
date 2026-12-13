@@ -71,7 +71,7 @@ clássicos (+0,23 no [Isolation Forest](glossario/isolation-forest.md) e +0,13 n
 `completo` supera o tabular (+0,18, 99 de 100 sementes).
 
 **O que mudou de 10 para 100 sementes (dezembro de 2026).** As médias mudaram no máximo
-0,03 e **nenhuma conclusão mudou**. Os intervalos de confiança ficaram cerca de três vezes
+0,02 e **nenhuma conclusão mudou**. Os intervalos de confiança ficaram cerca de três vezes
 mais estreitos. Duas diferenças pequenas, que com 10 sementes não eram significativas,
 passaram a ser: `completo − tabular` no DBSCAN (+0,01; antes +0,02, p = 0,46) e
 `grafo − tabular` no Isolation Forest (−0,03; antes −0,04, n.s.). É o efeito previsto na
@@ -149,7 +149,7 @@ com os dois detectores em todos os cenários seguintes **até o `quadrilhas_real
 `calibrado`, a vantagem se inverte (item 2.7).
 
 **O que mudou de 10 para 100 sementes (dezembro de 2026).** Nenhuma conclusão mudou; as
-médias mudaram no máximo 0,03. Três detalhes ficaram mais precisos: no `base`, a pequena
+médias mudaram no máximo 0,045 (0,04 no Isolation Forest e no DBSCAN). Três detalhes ficaram mais precisos: no `base`, a pequena
 vantagem do tabular com Isolation Forest (−0,03) passou a ser significativa; no
 `sem_horario` com DBSCAN, o que era empate virou uma vantagem pequena do tabular (−0,03,
 antes −0,02 n.s.); e no `realista` e no `repasse_lento` com DBSCAN, o grafo vence em 93 e

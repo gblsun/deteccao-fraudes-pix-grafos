@@ -553,6 +553,13 @@
    ]
   },
   {
+   "caminho": "docs/diario/2026-12-12.md",
+   "titulo": "Diário 2026-12-12",
+   "tags": [
+    "diario"
+   ]
+  },
+  {
    "caminho": "docs/diario/diario-de-pesquisa.md",
    "titulo": "Diário de pesquisa",
    "tags": [
@@ -4394,6 +4401,41 @@
    "tipo": "arquivo"
   },
   {
+   "de": "docs/diario/2026-12-12.md",
+   "para": "CLAUDE.md",
+   "tipo": "nota"
+  },
+  {
+   "de": "docs/diario/2026-12-12.md",
+   "para": "docs/glossario/average-precision.md",
+   "tipo": "nota"
+  },
+  {
+   "de": "docs/diario/2026-12-12.md",
+   "para": "docs/proximos-passos.md",
+   "tipo": "nota"
+  },
+  {
+   "de": "docs/diario/2026-12-12.md",
+   "para": "docs/resultados.md",
+   "tipo": "nota"
+  },
+  {
+   "de": "docs/diario/2026-12-12.md",
+   "para": "scripts/04_avaliacao/avaliar_cenarios.py",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "docs/diario/2026-12-12.md",
+   "para": "scripts/04_avaliacao/avaliar_gnn.py",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "docs/diario/2026-12-12.md",
+   "para": "scripts/04_avaliacao/avaliar_robustez.py",
+   "tipo": "arquivo"
+  },
+  {
    "de": "docs/diario/diario-de-pesquisa.md",
    "para": "docs/diario/2026-09-21.md",
    "tipo": "nota"
@@ -4421,6 +4463,11 @@
   {
    "de": "docs/diario/diario-de-pesquisa.md",
    "para": "docs/diario/2026-10-08.md",
+   "tipo": "nota"
+  },
+  {
+   "de": "docs/diario/diario-de-pesquisa.md",
+   "para": "docs/diario/2026-12-12.md",
    "tipo": "nota"
   },
   {
