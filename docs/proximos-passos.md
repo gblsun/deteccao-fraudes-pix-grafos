@@ -108,15 +108,14 @@ reunidas aqui).
 - [ ] Incluir `avaliar_sementes.py` e `analisar_tipo_de_rede.py` no `reproduzir_tudo.py`.
 - [ ] A etapa `gnn_rotulos` já tem resultado com 10 sementes, mas ainda não rodou dentro de
   uma reprodução completa.
-- [ ] `reports/estudos/anel.png` e `trilha.html` são saídas dos exemplos da
-  [trilha de estudos](../estudos/trilha-de-estudos.md) e ficaram fora do git: decidir se
-  entram no `.gitignore`.
 - [ ] O Controle Inteligente de Aplicativos do Windows bloqueia a `_liblinear.pyd` do
   scikit-learn 1.9.1 nesta máquina; o `.venv` usa o 1.8.0. Se outro computador tiver o
   mesmo erro, `pip install scikit-learn==1.8.0`.
 
 ## Feito desde a última atualização
 
+- [x] `reports/estudos/anel.png` e `trilha.html`, saídas dos exemplos da
+  [trilha de estudos](../estudos/trilha-de-estudos.md), entraram no `.gitignore` (13/12/2026).
 - [x] Por que o grafo perde no `calibrado` (13/12/2026):
   [`investigar_calibrado.py`](../scripts/05_interpretacao/investigar_calibrado.py), 18
   cenários × 30 sementes, nova etapa `calibrado` do `reproduzir_tudo.py`

@@ -45,6 +45,10 @@ site/
 # Relatório gerado pelo Pandoc (pode conter dados pessoais acrescentados à mão)
 relatorio/saida/
 
+# Saídas dos exemplos da trilha de estudos (estudos/trilha-de-estudos.md): cada pessoa gera as suas
+reports/estudos/anel.png
+reports/estudos/trilha.html
+
 # Progresso salvo das avaliações longas: recalculável, serve só para retomar
 reports/logs/
 reports/**/online_cortes/
