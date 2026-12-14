@@ -265,11 +265,12 @@ python scripts/importar_dataset.py amlworld data/raw/HI-Small_Trans.csv --padroe
 python scripts/importar_dataset.py amlworld data/raw/HI-Small_Trans.csv --padroes data/raw/HI-Small_Patterns.txt --formatos ACH Wire --saida data/external/amlworld_pix
 
 # ACH e Wire em todas as moedas: só aqui as tentativas de lavagem ficam inteiras (358 de 370; em dólar, 14)
-python scripts/01_dados/importar_dataset.py amlworld data/raw/amlworld/HI-Small_Trans.csv --padroes data/raw/amlworld/HI-Small_Patterns.txt --formatos ACH Wire --moeda todas --saida data/external/amlworld_pix_moedas
+# --converter passa os valores para dólar, pelo câmbio do próprio arquivo
+python scripts/01_dados/importar_dataset.py amlworld data/raw/amlworld/HI-Small_Trans.csv --padroes data/raw/amlworld/HI-Small_Patterns.txt --formatos ACH Wire --moeda todas --converter --saida data/external/amlworld_pix_moedas
 python scripts/02_exploracao/testes_por_padrao_externo.py   # H8, ver docs/testes-por-padrao.md
 
 # mesma configuração do sintético, janelas de 3 dias como repetições, recall por tipologia
-python scripts/avaliar_externo.py --dados data/external/amlworld_pix --saida reports/amlworld
+python scripts/04_avaliacao/avaliar_externo.py --dados data/external/amlworld_pix_moedas --modelos isolation_forest dbscan --saida reports/amlworld
 ```
 
 `--padroes` grava `patterns.csv` (conta → tipologia de lavagem), usado para medir quais

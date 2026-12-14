@@ -6,24 +6,75 @@ Repositório da pesquisa de iniciação científica que investiga como a teoria 
 métodos de detecção de anomalias podem identificar e **explicar** fraudes em transações
 PIX. As contas são modeladas como vértices e as transferências como arestas. Métricas
 estruturais (grau, centralidade, intermediação) alimentam detectores não supervisionados
-(Isolation Forest, DBSCAN e LOF), e os resultados são interpretados com grafos de calor e
+(Isolation Forest, DBSCAN e outros), e os resultados são interpretados com grafos de calor e
 heatmaps de risco.
+
+![A rede Pix inteira no explorador da pesquisa](reports/ilustracoes/explorador_streamlit.png)
+
+*Um mês de Pix no [explorador interativo](app/guia-do-explorador.md) (Streamlit): 2.142 contas fictícias
+e 32 mil relações. No centro, as 6 quadrilhas (laranja, roxo e vermelho); em verde, as vítimas e os
+golpes; em cinza, o movimento normal. As quadrilhas ficam no centro só por causa do desenho, que usa o
+gabarito. Os detectores não o veem.*
+
+## O que a pesquisa descobriu até aqui
+
+1. **O formato da rede denuncia a fraude, mas não sozinho em todo cenário.** Sem os atalhos que o
+   gerador de dados embutia, os atributos de grafo vencem os tabulares (valores, quantidade de Pix,
+   idade da conta) em 7 dos 11 cenários, com 100 redes em cada e os dois detectores principais (Isolation
+   Forest e DBSCAN). No `calibrado`, o mais parecido com o
+   Pix real, perdem: os pagamentos de salário confundem o grafo.
+2. **O tempo é o que salva o dinheiro.** No `calibrado`, refazer a lista de suspeitas a cada hora e
+   contar rajadas de pagadores, com o DBSCAN, leva o dinheiro retido de **41% para 84%**.
+3. **Poucas denúncias rendem muito.** Com 25% das fraudes já conhecidas, a nota do detector (AP, de 0 a
+   1) vai de 0,46 para **0,95** no cenário `realista`.
+4. **Dá para controlar os alarmes falsos.** Aceitando até 10% deles, um modelo treinado com fraudes
+   antigas acha 98% das novas no `calibrado`. Sem fraudes antigas para aprender, acha no máximo 19%.
+5. **O principal engano são os comércios**: recebem de muita gente, como a conta que junta o dinheiro
+   da quadrilha.
+6. **Fora do nosso gerador, é bem mais difícil.** No AMLworld, um dataset público de lavagem de dinheiro,
+   o melhor resultado é cerca de 5 vezes o acaso. O grafo vence a tabela com o DBSCAN e empata com o
+   Isolation Forest.
+
+**As hipóteses se confirmam?** Quatro sim, uma quase toda e três só em parte:
+
+| | Hipótese | Veredito |
+|---|---|---|
+| H1 | Os dados sintéticos reproduzem as estatísticas do Pix | em parte: os valores sim, mas há 10 vezes mais golpes |
+| H2 | Contas de fraude são diferentes das legítimas | confirmada |
+| H3 | Os modelos detectam melhor que o acaso | confirmada (16 ou 17 de 19 modelos, conforme o cenário) |
+| H4 | Os modelos não são todos equivalentes | confirmada |
+| H5 | O grafo detecta melhor que a tabela | **em parte**: 7 dos 11 cenários, e não no `calibrado` |
+| H6 | Poucos rótulos melhoram a detecção | confirmada em 3 de 4 casos |
+| H7 | Os alarmes falsos se concentram nos comércios | confirmada |
+| H8 | Cada padrão de fraude deixa a sua marca | em parte: é marca do grupo, não da conta |
+
+Os números e as ressalvas de cada uma estão em [docs/hipoteses.md](docs/hipoteses.md), e todos os
+experimentos, em [docs/resultados.md](docs/resultados.md).
+
+![Average precision por cenário](reports/04_avaliacao/figures/cenarios_average_precision.png)
+
+*Nota (AP) de cada conjunto de atributos, do cenário mais fácil ao mais parecido com o Pix real.*
+
+**O principal cuidado:** tudo aqui é medido em dados sintéticos. Transações reais do Pix são protegidas
+por sigilo, então os números mostram que o método funciona quando a marca da fraude existe, e não o
+desempenho que ele teria num banco.
+
+## Onde está cada coisa
+
+- **Texto completo da proposta:** [docs/proposta.md](docs/proposta.md) ([PDF original](docs/proposta-original.pdf)).
+- **Mapa de toda a documentação:** [docs/mapa-da-pesquisa.md](docs/mapa-da-pesquisa.md). Cada pasta tem o seu
+  README (por exemplo, [scripts/](scripts/mapa-dos-scripts.md) e [reports/](reports/mapa-dos-resultados.md)).
+- **Para estudar:** a pasta [estudos/](estudos/) tem notebooks sobre teoria dos grafos aplicada a fraudes
+  no Pix, com exercícios e gabarito, além das ferramentas para criar, recortar, desenhar e exportar grafos.
+- **O que vem agora:** [docs/proximos-passos.md](docs/proximos-passos.md).
+
+## Como o dinheiro se move
 
 ![Uma quadrilha dentro do movimento normal](reports/ilustracoes/rede_exemplo.png)
 
 *O problema em uma imagem: as contas da quadrilha (laranja, roxo e vermelho) e as vítimas
 (verde) estão misturadas ao movimento normal (cinza e azul). O que as denuncia não é o que
 cada conta faz sozinha, e sim o formato que elas desenham na rede.*
-
-Texto completo da proposta: [docs/proposta.md](docs/proposta.md) ([PDF original](docs/proposta-original.pdf)).
-**Mapa de toda a documentação**: [docs/mapa-da-pesquisa.md](docs/mapa-da-pesquisa.md). Cada pasta tem o seu
-README (por exemplo, [scripts/](scripts/mapa-dos-scripts.md) e [reports/](reports/mapa-dos-resultados.md)).
-
-**Para estudar:** a pasta [estudos/](estudos/) tem notebooks sobre teoria dos grafos aplicada
-a fraudes no Pix, com exercícios e gabarito, além das ferramentas para criar, recortar,
-desenhar e exportar grafos.
-
-## Como o dinheiro se move
 
 A vítima paga uma conta **laranja**, que repassa em minutos para **intermediários** até
 chegar à conta **coletora**. Cada quadro é uma hora:
@@ -50,16 +101,6 @@ flowchart LR
 Cada modelo está explicado em [docs/modelos.md](docs/modelos.md); os resultados, em
 [docs/resultados.md](docs/resultados.md).
 
-## O que a pesquisa mostrou até aqui
-
-![Average precision por cenário](reports/04_avaliacao/figures/cenarios_average_precision.png)
-
-No cenário fácil (`base`), os atributos tabulares parecem bastar. Quando o gerador deixa de
-entregar os sinais "de graça" (golpes só de madrugada, contas recém-abertas), a ordem se
-inverte: **os atributos de grafo vencem em todas as sementes**, e a combinação de todos é a
-mais robusta. Detalhes, ressalvas e as outras análises (detecção a tempo, culpa por
-associação, validação no AMLworld) estão em [docs/resultados.md](docs/resultados.md).
-
 ## Estrutura
 
 ```
@@ -75,6 +116,7 @@ associação, validação no AMLworld) estão em [docs/resultados.md](docs/resul
 │   ├── proposta.md            proposta da pesquisa (e proposta-original.pdf)
 │   ├── cronograma.md          etapas e acompanhamento
 │   ├── resultados.md          resultados e interpretação dos experimentos
+│   ├── hipoteses.md           H1 a H8: o que se confirma e com que evidência
 │   ├── revisao-bibliografica.md  índice das leituras e sugestões
 │   ├── referencias.bib        referências em BibTeX
 │   ├── obsidian.md            como usar o repositório como cofre do Obsidian
@@ -191,12 +233,12 @@ python scripts/04_avaliacao/avaliar_cenarios.py --sementes 10
 # a rede inteira numa página HTML, com busca, filtros e linha do tempo
 python scripts/02_exploracao/visualizar_rede.py
 
-# explorador interativo: rede, ficha da conta, padrões, fluxo e resultados
-streamlit run app/explorador.py
+# explorador interativo (a imagem do topo): rede, ficha da conta, padrões, fluxo e resultados
+streamlit run app/explorador.py --server.address localhost
 
 # validação externa no AMLworld, só com transferências parecidas com o Pix (ver data/README.md)
-python scripts/01_dados/importar_dataset.py amlworld data/raw/HI-Small_Trans.csv --padroes data/raw/HI-Small_Patterns.txt --formatos ACH Wire --saida data/external/amlworld_pix
-python scripts/04_avaliacao/avaliar_externo.py --dados data/external/amlworld_pix --saida reports/amlworld
+python scripts/01_dados/importar_dataset.py amlworld data/raw/amlworld/HI-Small_Trans.csv --padroes data/raw/amlworld/HI-Small_Patterns.txt --formatos ACH Wire --moeda todas --converter --saida data/external/amlworld_pix_moedas
+python scripts/04_avaliacao/avaliar_externo.py --dados data/external/amlworld_pix_moedas --modelos isolation_forest dbscan --saida reports/amlworld
 
 # detecção ao longo do tempo: quanto do dinheiro roubado seria bloqueado a tempo?
 python scripts/04_avaliacao/avaliar_deteccao_online.py --sementes 3

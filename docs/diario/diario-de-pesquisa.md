@@ -30,6 +30,7 @@ O diário diz **por quê**. **O que** foi criado e alterado em cada dia está no
 | [2026-10-08](2026-10-08.md) | kNN, k-means e PCA; modelos em pastas por tipo e família; todos os modelos nos cenários realistas; otimização de hiperparâmetros (validação × teste); explorador com escolha de semente; testes de hipótese |
 | [2026-12-12](2026-12-12.md) | seções 1 e 2 com 100 sementes, GNN com 10, cenários de realismo: no `calibrado`, o grafo sozinho perde para o tabular |
 | [2026-12-13](2026-12-13.md) | por que o grafo perde no `calibrado`: salários e fornecedores o confundem, valores do BCB ajudam o tabular; skill `/documentar`, teste do grafo do código e histórico de mudanças gerado dos commits; que atributos o salário confunde, fraude com empresas de fachada, H8 no AMLworld, detecção conformal e janelas de 1 hora |
+| [2026-12-14](2026-12-14.md) | AMLworld em todas as moedas: o grafo vence com o DBSCAN e empata com o Isolation Forest; quadro das hipóteses H1 a H8; README com as descobertas |
 
 Cada nota diária deve apontar para o que ela menciona: a seção de
 [resultados](../resultados.md), o script que rodou em [`scripts/`](../../scripts/mapa-dos-scripts.md)

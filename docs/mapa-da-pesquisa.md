@@ -14,6 +14,7 @@ do projeto e o passo a passo para rodar estão no [README principal](../README.m
 | [Proposta](proposta.md) ([PDF original](proposta-original.pdf)) | objetivos, justificativa e metodologia planejada |
 | [Fluxo da pesquisa](fluxo-da-pesquisa.md) | mapa mental: dataset → inferência → modelos → avaliação, com as pastas e os scripts de cada etapa |
 | [Plano de testes estatísticos](plano-de-testes-estatisticos.md) | que teste de hipótese usar em cada etapa (Kruskal-Wallis, Friedman...) e o andamento da implementação |
+| [Hipóteses](hipoteses.md) | H1 a H8: quais se confirmam, com que evidência e o que elas não provam |
 | [Testes por padrão de fraude](testes-por-padrao.md) | a hipótese de cada padrão (golpe, repasse, ciclo, espalha-junta, bipartido, saída), o que deu no sintético e que padrões os modelos acham |
 | [Cronograma](cronograma.md) | etapas de 12 meses e o que cada uma entrega no repositório |
 | [Próximos passos](proximos-passos.md) | o que ficou em aberto, para retomar na próxima sessão |

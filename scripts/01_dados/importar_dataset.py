@@ -11,7 +11,10 @@ também o arquivo de padrões; --formatos ACH Wire mantém só as transferência
 parecidas com o Pix:
 
     python scripts/01_dados/importar_dataset.py amlworld data/raw/HI-Small_Trans.csv \\
-        --padroes data/raw/HI-Small_Patterns.txt --formatos ACH Wire --saida data/external/amlworld_pix
+        --padroes data/raw/HI-Small_Patterns.txt --formatos ACH Wire --moeda todas --converter \\
+        --saida data/external/amlworld_pix_moedas
+
+--converter passa os valores para dólar. Só com dólar (sem --moeda todas), as tentativas de lavagem ficam partidas.
 
 Os arquivos originais vêm do Kaggle (ver data/README.md).
 """
@@ -32,6 +35,8 @@ def main() -> None:
     parser.add_argument("--linhas", type=int, help="lê só as primeiras N linhas do arquivo")
     parser.add_argument("--dias", type=int, help="AMLworld: mantém só os primeiros N dias")
     parser.add_argument("--moeda", default="US Dollar", help="AMLworld: moeda mantida ('todas' para não filtrar)")
+    parser.add_argument("--converter", action="store_true",
+                        help="AMLworld: passa os valores para dólar, pelo câmbio do arquivo (com --moeda todas)")
     parser.add_argument("--formatos", nargs="+",
                         help="AMLworld: formas de pagamento mantidas (ex.: ACH Wire); padrão: todas")
     parser.add_argument("--padroes", help="AMLworld: arquivo *_Patterns.txt, salvo como patterns.csv")
@@ -40,7 +45,8 @@ def main() -> None:
     if args.fonte == "amlworld":
         currency = None if args.moeda == "todas" else args.moeda
         accounts, transactions = load_amlworld(args.arquivo, currency=currency, days=args.dias,
-                                               nrows=args.linhas, formats=args.formatos)
+                                               nrows=args.linhas, formats=args.formatos,
+                                               convert=args.converter)
     else:
         accounts, transactions = load_paysim(args.arquivo, nrows=args.linhas)
     out = Path(args.saida or f"data/external/{args.fonte}")

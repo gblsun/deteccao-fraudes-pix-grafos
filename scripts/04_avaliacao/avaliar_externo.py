@@ -14,7 +14,10 @@ Saídas em <saida>/results/, com o nome da pasta de dados como prefixo:
 e a figura <saida>/figures/<nome>_tipologias.png.
 
 Uso:
-    python scripts/04_avaliacao/avaliar_externo.py --dados data/external/amlworld_pix --saida reports/amlworld
+    python scripts/04_avaliacao/avaliar_externo.py --dados data/external/amlworld_pix_moedas --saida reports/amlworld \\
+        --modelos isolation_forest dbscan
+    python scripts/04_avaliacao/avaliar_externo.py --dados data/external/amlworld_pix_moedas --saida reports/amlworld \\
+        --modelos isolation_forest dbscan --dias-janela 1 --nome amlworld_pix_moedas_1dia
     python scripts/04_avaliacao/avaliar_externo.py --dados data/external/amlworld --max-janelas 1   # teste rápido
 
 Cada janela é salva em <saida>/results/<nome>_janelas/ assim que termina. Se a
@@ -63,6 +66,7 @@ def main() -> None:
     parser.add_argument("--max-janelas", type=int, help="para depois de N janelas avaliadas (teste rápido)")
     parser.add_argument("--modelos", nargs="+", choices=sorted(DETECTORS), help="detectores (padrão: todos)")
     parser.add_argument("--saida", default="reports/externo")
+    parser.add_argument("--nome", help="prefixo dos arquivos de saída (padrão: o nome da pasta de dados)")
     parser.add_argument("--refazer", action="store_true", help="recalcula as janelas já salvas")
     args = parser.parse_args()
     began = time.time()
@@ -70,7 +74,7 @@ def main() -> None:
     config = load_experiment_config(args.config)
     models = args.modelos or list(DETECTORS)
     data = Path(args.dados)
-    name = data.name
+    name = args.nome or data.name
     _, transactions = load_dataset(data)
     members = pd.read_csv(data / "patterns.csv") if (data / "patterns.csv").exists() else None
     # Cada janela é salva assim que termina; ao rodar de novo, as prontas são reaproveitadas.

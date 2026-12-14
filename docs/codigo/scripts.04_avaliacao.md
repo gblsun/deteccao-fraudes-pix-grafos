@@ -235,7 +235,10 @@ Saídas em <saida>/results/, com o nome da pasta de dados como prefixo:
 e a figura <saida>/figures/<nome>_tipologias.png.
 
 Uso:
-    python scripts/04_avaliacao/avaliar_externo.py --dados data/external/amlworld_pix --saida reports/amlworld
+    python scripts/04_avaliacao/avaliar_externo.py --dados data/external/amlworld_pix_moedas --saida reports/amlworld \
+        --modelos isolation_forest dbscan
+    python scripts/04_avaliacao/avaliar_externo.py --dados data/external/amlworld_pix_moedas --saida reports/amlworld \
+        --modelos isolation_forest dbscan --dias-janela 1 --nome amlworld_pix_moedas_1dia
     python scripts/04_avaliacao/avaliar_externo.py --dados data/external/amlworld --max-janelas 1   # teste rápido
 
 Cada janela é salva em <saida>/results/<nome>_janelas/ assim que termina. Se a
@@ -254,6 +257,7 @@ execução for interrompida, rodar de novo reaproveita as janelas prontas
 | `--max-janelas` | — | para depois de N janelas avaliadas (teste rápido) |
 | `--modelos` | — | detectores (padrão: todos) |
 | `--saida` | `'reports/externo'` |  |
+| `--nome` | — | prefixo dos arquivos de saída (padrão: o nome da pasta de dados) |
 | `--refazer` | desligada | recalcula as janelas já salvas |
 
 **Funções**

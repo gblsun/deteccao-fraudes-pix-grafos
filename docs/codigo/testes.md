@@ -168,6 +168,7 @@ Testes de `pixfraud.explorer`: layout por comunidades e página da rede inteira.
 Testes de `pixfraud.external`: AMLworld e PaySim com arquivos de exemplo embutidos.
 
 - `test_load_amlworld`
+- `test_load_amlworld_converted_to_dollars`
 - `test_load_paysim`
 - `test_amlworld_payment_formats`
 - `test_load_amlworld_patterns`

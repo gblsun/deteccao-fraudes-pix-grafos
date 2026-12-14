@@ -7,6 +7,8 @@ tags: [metodo]
 Que teste de hipótese usar em cada etapa do [fluxo da pesquisa](fluxo-da-pesquisa.md), o que já
 existe no projeto e o que falta implementar. As caixas da última seção acompanham o andamento.
 
+O que cada hipótese deu está em [hipóteses](hipoteses.md).
+
 ## Kruskal-Wallis ou Friedman?
 
 A escolha depende de os grupos serem **independentes** ou **pareados**:

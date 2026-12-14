@@ -4,6 +4,8 @@ import pandas as pd
 
 from pixfraud.external import (
     PIX_LIKE_FORMATS,
+    amlworld_rates,
+    laundering_keys,
     load_amlworld,
     load_amlworld_patterns,
     load_paysim,
@@ -57,6 +59,18 @@ def test_load_amlworld(tmp_path):
     assert build_graph(tx, accounts["account_id"]).number_of_nodes() == len(accounts)
     assert len(load_amlworld(path, currency=None)[1]) == 4
     assert len(load_amlworld(path, days=1)[1]) == 1
+
+
+def test_load_amlworld_converted_to_dollars(tmp_path):
+    path = tmp_path / "HI-Small_Trans.csv"
+    # 100 dólares viram 80 euros: 1 euro = 1,25 dólar
+    path.write_text(AMLWORLD + "2022/09/03 13:00,1,A,2,B,80.00,Euro,100.00,US Dollar,ACH,0\n", encoding="utf-8")
+    assert amlworld_rates(path).to_dict() == {"Euro": 1.25, "US Dollar": 1.0}
+    _, tx = load_amlworld(path, currency=None, convert=True)
+    euro = tx[tx["sender"] == "1124_800825340"].iloc[0]
+    assert euro["amount"] == 1250.0 and euro["original_amount"] == 1000.0
+    # o arquivo de padrões traz o valor na moeda original
+    assert set(laundering_keys(tx)["amount"]) == {389769.39, 1000.0}
 
 
 def test_load_paysim(tmp_path):

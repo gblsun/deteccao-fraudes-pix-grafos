@@ -588,6 +588,13 @@
    ]
   },
   {
+   "caminho": "docs/diario/2026-12-14.md",
+   "titulo": "Diário 2026-12-14",
+   "tags": [
+    "diario"
+   ]
+  },
+  {
    "caminho": "docs/diario/diario-de-pesquisa.md",
    "titulo": "Diário de pesquisa",
    "tags": [
@@ -977,6 +984,13 @@
    "titulo": "Validação cruzada estratificada",
    "tags": [
     "glossario"
+   ]
+  },
+  {
+   "caminho": "docs/hipoteses.md",
+   "titulo": "As hipóteses se confirmam?",
+   "tags": [
+    "resultado"
    ]
   },
   {
@@ -4731,6 +4745,21 @@
    "tipo": "arquivo"
   },
   {
+   "de": "docs/diario/2026-12-14.md",
+   "para": "app/guia-do-explorador.md",
+   "tipo": "nota"
+  },
+  {
+   "de": "docs/diario/2026-12-14.md",
+   "para": "docs/hipoteses.md",
+   "tipo": "nota"
+  },
+  {
+   "de": "docs/diario/2026-12-14.md",
+   "para": "docs/resultados.md",
+   "tipo": "nota"
+  },
+  {
    "de": "docs/diario/diario-de-pesquisa.md",
    "para": "docs/diario/2026-09-21.md",
    "tipo": "nota"
@@ -4768,6 +4797,11 @@
   {
    "de": "docs/diario/diario-de-pesquisa.md",
    "para": "docs/diario/2026-12-13.md",
+   "tipo": "nota"
+  },
+  {
+   "de": "docs/diario/diario-de-pesquisa.md",
+   "para": "docs/diario/2026-12-14.md",
    "tipo": "nota"
   },
   {
@@ -6456,6 +6490,71 @@
    "tipo": "arquivo"
   },
   {
+   "de": "docs/hipoteses.md",
+   "para": "docs/glossario/average-precision.md",
+   "tipo": "nota"
+  },
+  {
+   "de": "docs/hipoteses.md",
+   "para": "docs/mapa-da-pesquisa.md",
+   "tipo": "nota"
+  },
+  {
+   "de": "docs/hipoteses.md",
+   "para": "docs/plano-de-testes-estatisticos.md",
+   "tipo": "nota"
+  },
+  {
+   "de": "docs/hipoteses.md",
+   "para": "docs/resultados.md",
+   "tipo": "nota"
+  },
+  {
+   "de": "docs/hipoteses.md",
+   "para": "docs/testes-por-padrao.md",
+   "tipo": "nota"
+  },
+  {
+   "de": "docs/hipoteses.md",
+   "para": "reports/01_dados/results/realismo_comparacao.csv",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "docs/hipoteses.md",
+   "para": "reports/02_exploracao/results/inferencia_fraude.csv",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "docs/hipoteses.md",
+   "para": "reports/02_exploracao/results/inferencia_papeis.csv",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "docs/hipoteses.md",
+   "para": "reports/03_modelos/results/modelos_acaso.csv",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "docs/hipoteses.md",
+   "para": "reports/03_modelos/results/modelos_friedman.csv",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "docs/hipoteses.md",
+   "para": "reports/04_avaliacao/results/cenarios_comparacoes.csv",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "docs/hipoteses.md",
+   "para": "reports/04_avaliacao/results/propagacao_comparacoes.csv",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "docs/hipoteses.md",
+   "para": "reports/05_interpretacao/results/falsos_positivos_testes.csv",
+   "tipo": "arquivo"
+  },
+  {
    "de": "docs/historico-de-mudancas.md",
    "para": "docs/diario/2026-09-21.md",
    "tipo": "nota"
@@ -7512,6 +7611,11 @@
   },
   {
    "de": "docs/mapa-da-pesquisa.md",
+   "para": "docs/hipoteses.md",
+   "tipo": "nota"
+  },
+  {
+   "de": "docs/mapa-da-pesquisa.md",
    "para": "docs/historico-de-mudancas.md",
    "tipo": "nota"
   },
@@ -7847,6 +7951,11 @@
   },
   {
    "de": "docs/plano-de-testes-estatisticos.md",
+   "para": "docs/hipoteses.md",
+   "tipo": "nota"
+  },
+  {
+   "de": "docs/plano-de-testes-estatisticos.md",
    "para": "docs/resultados.md",
    "tipo": "nota"
   },
@@ -7958,6 +8067,11 @@
   {
    "de": "docs/proximos-passos.md",
    "para": "docs/futuro/ideias-futuras.md",
+   "tipo": "nota"
+  },
+  {
+   "de": "docs/proximos-passos.md",
+   "para": "docs/hipoteses.md",
    "tipo": "nota"
   },
   {
@@ -8232,11 +8346,6 @@
   },
   {
    "de": "docs/resultados.md",
-   "para": "docs/proximos-passos.md",
-   "tipo": "nota"
-  },
-  {
-   "de": "docs/resultados.md",
    "para": "docs/reunioes/2026-09-24.md",
    "tipo": "nota"
   },
@@ -8417,7 +8526,17 @@
   },
   {
    "de": "docs/resultados.md",
-   "para": "reports/amlworld/results/h8_dolar_recorte.csv",
+   "para": "reports/amlworld/results/amlworld_pix_moedas_comparacoes.csv",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "docs/resultados.md",
+   "para": "reports/amlworld/results/amlworld_pix_moedas_resumo.csv",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "docs/resultados.md",
+   "para": "reports/amlworld/results/amlworld_pix_moedas_tipologias.csv",
    "tipo": "arquivo"
   },
   {
@@ -8932,6 +9051,11 @@
   },
   {
    "de": "docs/testes-por-padrao.md",
+   "para": "docs/hipoteses.md",
+   "tipo": "nota"
+  },
+  {
+   "de": "docs/testes-por-padrao.md",
    "para": "docs/plano-de-testes-estatisticos.md",
    "tipo": "nota"
   },
@@ -9172,6 +9296,11 @@
   },
   {
    "de": "reports/mapa-dos-resultados.md",
+   "para": "app/guia-do-explorador.md",
+   "tipo": "nota"
+  },
+  {
+   "de": "reports/mapa-dos-resultados.md",
    "para": "data/README.md",
    "tipo": "arquivo"
   },
@@ -9322,7 +9451,7 @@
   },
   {
    "de": "reports/mapa-dos-resultados.md",
-   "para": "reports/amlworld/figures/amlworld_pix_tipologias.png",
+   "para": "reports/amlworld/figures/amlworld_pix_moedas_tipologias.png",
    "tipo": "arquivo"
   },
   {

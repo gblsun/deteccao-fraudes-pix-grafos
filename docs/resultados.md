@@ -542,8 +542,8 @@ demais? Avaliação **só nas contas ainda desconhecidas**, 10 sementes
 | `realista` | 10% | 0,55 | 0,48 | **0,70** |
 | `realista` | 25% | 0,70 | 0,46 | **0,95** |
 
-A combinação (média dos percentis dos dois escores) vence o detector sozinho em todos os
-casos, e com folga quando um quarto das fraudes já é conhecido: +0,26 no `sem_atalhos`
+A combinação (média dos percentis dos dois escores) vence o detector sozinho em três dos quatro
+casos (no `sem_atalhos` com 10%, +0,02 é empate, p de Holm 0,39), e com folga quando um quarto das fraudes já é conhecido: +0,26 no `sem_atalhos`
 (9 de 10 sementes) e +0,49 no `realista` (10 de 10, p de Holm 0,006). Normalizar a
 propagação pelo PageRank comum (`propagacao_relativa`) não ajudou.
 
@@ -623,38 +623,48 @@ nenhuma conta marcada, os alarmes falsos contam como 0%.*
 
 ## 8. Validação externa: AMLworld
 
-Mesma configuração, sem reajuste, sobre o AMLworld (HI-Small, só pagamentos em dólar e
-transferências ACH/Wire, as mais parecidas com Pix), em 4 janelas de 3 dias
-([`avaliar_externo.py`](../scripts/04_avaliacao/avaliar_externo.py)). A taxa de contas envolvidas em
-lavagem é de 1,6% por janela.
+**Num dataset que não fomos nós que geramos, o grafo ajuda com o DBSCAN, mas não com o Isolation
+Forest, e tudo fica muito mais difícil que no sintético.** O melhor resultado tem AP 0,072, cerca de 5
+vezes o acaso.
 
-| Conjunto e modelo | AP média | vezes o acaso |
-|---|:---:|:---:|
-| grafo_avancado, DBSCAN | 0,042 | 2,7 |
-| completo, DBSCAN | 0,041 | 2,5 |
-| grafo, Isolation Forest | 0,039 | 2,5 |
-| tabular, DBSCAN | 0,026 | 1,6 |
-| temporal, DBSCAN | 0,024 | 1,5 |
+É a mesma configuração, sem reajuste, sobre o AMLworld (HI-Small): transferências ACH e Wire, as mais
+parecidas com o Pix, em **todas as moedas**, com os valores convertidos para dólar pelo câmbio do
+próprio arquivo. São 4 janelas de 3 dias, de 49 mil a 206 mil contas cada
+([`avaliar_externo.py`](../scripts/04_avaliacao/avaliar_externo.py)). Em média, 1,4% das contas de
+uma janela estão envolvidas em lavagem
+([`amlworld_pix_moedas_resumo.csv`](../reports/amlworld/results/amlworld_pix_moedas_resumo.csv)).
 
-* o desempenho absoluto é **baixo**: o melhor fica em 2,7 vezes o acaso, longe dos 0,5 a
-  0,8 de AP do dataset sintético;
-* mesmo assim, o grafo supera o tabular nas **4 janelas**, com os dois detectores
-  (+0,010 e +0,012 de AP); com só 4 repetições, o teste pareado não alcança significância
-  (o menor p possível é 0,125);
-* por tipologia, as encontradas são as de formato: espalha e junta (`scatter_gather` 20%,
-  `gather_scatter` 14%) e leque (`fan_out` 16%, `fan_in` 11%), quase sempre com atributos
-  de grafo. Cadeias, grupos bipartidos e padrões aleatórios passam quase despercebidos.
+| Conjunto e modelo | AP média | vezes o acaso | AP antes, só com dólar |
+|---|:---:|:---:|:---:|
+| grafo_avancado, DBSCAN | **0,072** | 5,1 | 0,042 |
+| grafo, DBSCAN | 0,071 | 5,0 | 0,038 |
+| completo, DBSCAN | 0,065 | 4,6 | 0,041 |
+| tabular, Isolation Forest | 0,056 | 3,9 | 0,029 |
+| grafo, Isolation Forest | 0,052 | 3,7 | 0,039 |
+| tabular, DBSCAN | 0,038 | 2,7 | 0,026 |
+| temporal, Isolation Forest | 0,032 | 2,2 | 0,027 |
+| temporal, DBSCAN | 0,030 | 2,1 | 0,024 |
 
-A diferença para o sintético é grande e tem explicações plausíveis: o AMLworld trata de
-lavagem (não de golpes contra vítimas), as contas de lavagem têm bastante movimento
-comum, e o rótulo marca como suspeita toda conta que tocou uma transação de lavagem.
+* **Com o DBSCAN, o grafo supera o tabular nas 4 janelas** (+0,032 de AP, quase o dobro).
+* **Com o Isolation Forest, empata**: −0,003 de AP, e o grafo vence em 2 das 4 janelas.
+* **Com 4 janelas, o teste pareado não pode dar significativo**: o menor p possível é 0,125
+  ([`amlworld_pix_moedas_comparacoes.csv`](../reports/amlworld/results/amlworld_pix_moedas_comparacoes.csv)).
+* **O conjunto temporal, o melhor no nosso `calibrado`, é o pior aqui.** Combina com o que os testes por
+  padrão mostram abaixo: nesta lavagem, o dinheiro não sai depressa.
+* **Por tipologia**, o `grafo` com DBSCAN acha 40% das contas de padrão aleatório, 35% dos ciclos e dos
+  leques de saída e 33% do espalha-e-junta. Bipartido (13%) e pilha (11%) quase escapam
+  ([`amlworld_pix_moedas_tipologias.csv`](../reports/amlworld/results/amlworld_pix_moedas_tipologias.csv)).
 
-**O recorte em dólar parte as quadrilhas, e isso pesa nos números acima.** Descoberto em
-13/12/2026: as tentativas de lavagem do AMLworld usam várias moedas. Só com dólar, 14 das 370
-tentativas ficam inteiras, e 63% dos Pix de lavagem delas somem. Com ACH/Wire em **todas as
-moedas**, 358 ficam inteiras ([`h8_recorte.csv`](../reports/amlworld/results/h8_recorte.csv) e
-[`h8_dolar_recorte.csv`](../reports/amlworld/results/h8_dolar_recorte.csv)). A tabela desta seção
-ainda é a do recorte em dólar; refazê-la está nos [próximos passos](proximos-passos.md).
+**O que mudou em 14/12/2026.** A tabela anterior usava só pagamentos em dólar. As tentativas de lavagem
+usam várias moedas, e com uma só 14 das 370 ficavam inteiras; com todas, são 358
+([`h8_recorte.csv`](../reports/amlworld/results/h8_recorte.csv)). Com as quadrilhas inteiras, a AP
+sobe em todos os conjuntos da tabela. **Uma conclusão mudou:** antes o grafo vencia o tabular com os dois
+detectores; agora só com o DBSCAN. No Isolation Forest, quem mais ganhou foi o tabular (de 0,029 para
+0,056).
+
+A distância para o sintético (AP de 0,5 a 0,8) tem explicações plausíveis, não testadas: o AMLworld
+trata de lavagem, e não de golpes contra vítimas; as contas de lavagem têm bastante movimento comum; e
+o rótulo marca como suspeita toda conta que tocou uma transação de lavagem.
 
 **Os testes por padrão de fraude (H8) repetidos no AMLworld** usam o recorte em todas as moedas,
 uma rede só de 253 mil contas
@@ -685,7 +695,8 @@ A vantagem do grafo fica mais fraca e menos consistente aqui: com o Isolation Fo
 `grafo` supera `tabular` nas 4 janelas (+0,006 de AP); com o DBSCAN, empata (2 de 4,
 diferença de −0,001). Cheque, dinheiro em espécie e cartão parecem diluir o sinal
 estrutural que as transferências eletrônicas preservam — mais um motivo para preferir
-ACH/Wire como a comparação principal com o Pix.
+ACH/Wire como a comparação principal com o Pix. Este teste ainda é só com dólar, então sofre do
+mesmo corte das quadrilhas.
 
 ## 9. FRAUDAR: blocos densos acham quadrilhas, mas não sozinhos
 
@@ -979,8 +990,8 @@ No gerador padrão a coletora só recebe. Com o parâmetro, ela repassa ~90% do 
    19%. Fraudes antigas não descobertas são o ponto fraco (seção 7.1).
 5. **Poucos rótulos rendem muito**: com 25% das fraudes conhecidas, combinar a propagação
    de risco com o detector leva a AP de 0,46 para 0,95 no cenário mais difícil.
-6. Fora do gerador, no AMLworld, a tarefa é bem mais difícil, mas a ordem entre as
-   abordagens se mantém. Das marcas de fraude, atravessar dinheiro e ter caminhos paralelos se
+6. Fora do gerador, no AMLworld, a tarefa é bem mais difícil (AP 0,07, 5 vezes o acaso), e a
+   vantagem do grafo só se mantém com o DBSCAN; com o Isolation Forest, empata com o tabular. Das marcas de fraude, atravessar dinheiro e ter caminhos paralelos se
    sustentam lá; repassar rápido, não (seção 8).
 7. **Estrutura densa e atributos se complementam**: o FRAUDAR sozinho perde, mas combinado
    com o detector soma até +0,19 de AP, enquanto a rede legítima não se partir em círculos
@@ -1025,5 +1036,5 @@ No gerador padrão a coletora só recebe. Com o parâmetro, ela repassa ~90% do 
     feito em 13/12/2026 (seções 2.9 e 2.10). Falta confirmar em sementes novas a padronização dos
     atributos por tipo com DBSCAN e dar variedade aos comércios do gerador, que hoje são
     parecidos demais entre si.
-11. AMLworld: refazer a tabela da seção 8 com todas as moedas, que deixam as tentativas de lavagem
-    inteiras.
+11. AMLworld: ~~refazer a tabela da seção 8 com todas as moedas~~, feito em 14/12/2026. Falta repetir em
+    janelas de 1 dia, para o teste pareado poder dar significativo.

@@ -119,7 +119,10 @@ também o arquivo de padrões; --formatos ACH Wire mantém só as transferência
 parecidas com o Pix:
 
     python scripts/01_dados/importar_dataset.py amlworld data/raw/HI-Small_Trans.csv \
-        --padroes data/raw/HI-Small_Patterns.txt --formatos ACH Wire --saida data/external/amlworld_pix
+        --padroes data/raw/HI-Small_Patterns.txt --formatos ACH Wire --moeda todas --converter \
+        --saida data/external/amlworld_pix_moedas
+
+--converter passa os valores para dólar. Só com dólar (sem --moeda todas), as tentativas de lavagem ficam partidas.
 
 Os arquivos originais vêm do Kaggle (ver data/README.md).
 
@@ -133,6 +136,7 @@ Os arquivos originais vêm do Kaggle (ver data/README.md).
 | `--linhas` | — | lê só as primeiras N linhas do arquivo |
 | `--dias` | — | AMLworld: mantém só os primeiros N dias |
 | `--moeda` | `'US Dollar'` | AMLworld: moeda mantida ('todas' para não filtrar) |
+| `--converter` | desligada | AMLworld: passa os valores para dólar, pelo câmbio do arquivo (com --moeda todas) |
 | `--formatos` | — | AMLworld: formas de pagamento mantidas (ex.: ACH Wire); padrão: todas |
 | `--padroes` | — | AMLworld: arquivo *_Patterns.txt, salvo como patterns.csv |
 

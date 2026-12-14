@@ -45,12 +45,16 @@ def load_amlworld(
     days: int | None = None,
     nrows: int | None = None,
     formats: Iterable[str] | None = None,
+    convert: bool = False,
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Lê um arquivo ``*_Trans.csv`` do AMLworld.
 
     * a conta é identificada por banco + número (``"{banco}_{conta}"``);
     * ``currency``: mantém só os pagamentos feitos e recebidos nessa moeda,
       para os valores serem comparáveis (``None`` mantém todos);
+    * ``convert``: passa os valores para dólar (``amlworld_rates``) e guarda o
+      valor do arquivo em ``original_amount``. Use com ``currency=None``: sem
+      isso, o atributo de valor soma ienes com dólares;
     * ``formats``: mantém só essas formas de pagamento, por exemplo
       ``PIX_LIKE_FORMATS`` (``None`` mantém todas);
     * ``days``: mantém só os primeiros ``days`` dias;
@@ -61,8 +65,9 @@ def load_amlworld(
     """
     # Lido em blocos, filtrando cada um: o HI-Small tem ~5 milhões de linhas e,
     # inteiro como texto, ocuparia alguns GB de memória.
+    rates = amlworld_rates(path, nrows) if convert else None
     parts = [
-        _amlworld_chunk(raw, currency, formats)
+        _amlworld_chunk(raw, currency, formats, rates)
         for raw in pd.read_csv(path, dtype=str, nrows=nrows, chunksize=500_000)
     ]
     tx = pd.concat(parts, ignore_index=True)
@@ -71,6 +76,22 @@ def load_amlworld(
         tx = tx[tx["timestamp"] < tx["timestamp"].min().normalize() + pd.Timedelta(days=days)]
     tx = tx.assign(scenario=tx["scenario"].where(~tx["is_fraud"], "lavagem"))
     return _project_format(tx, fraud_accounts=_parties(tx[tx["is_fraud"]]), victims=set())
+
+
+def amlworld_rates(path: str | Path, nrows: int | None = None) -> pd.Series:
+    """Quantos dólares vale uma unidade de cada moeda do AMLworld, tirado do próprio arquivo.
+
+    Quem paga em dólar para quem recebe em outra moeda mostra o câmbio: valor pago ÷ valor recebido. No
+    HI-Small ele é fixo no período inteiro, então basta a mediana.
+    """
+    parts = []
+    for raw in pd.read_csv(path, dtype=str, nrows=nrows, chunksize=500_000):
+        raw = raw[(raw["Payment Currency"] == "US Dollar") & (raw["Receiving Currency"] != "US Dollar")]
+        parts.append(pd.DataFrame({"moeda": raw["Receiving Currency"],
+                                   "taxa": raw["Amount Paid"].astype(float) / raw["Amount Received"].astype(float)}))
+    rates = pd.concat(parts).groupby("moeda")["taxa"].median()
+    rates["US Dollar"] = 1.0
+    return rates
 
 
 def load_paysim(
@@ -145,12 +166,20 @@ def pattern_positions(patterns: pd.DataFrame, transactions: pd.DataFrame | None 
     """
     keys = ["timestamp", "sender", "receiver", "amount"]
     if transactions is not None:
-        patterns = patterns.merge(transactions.loc[transactions["is_fraud"], keys].drop_duplicates(), on=keys)
+        patterns = patterns.merge(laundering_keys(transactions), on=keys)
     sides = pd.concat([patterns[["attempt", "typology", side]].rename(columns={side: "account_id"}).assign(lado=side)
                        for side in ("sender", "receiver")])
     groups = sides.groupby(["attempt", "typology", "account_id"])["lado"]
     both, only = groups.nunique().eq(2), groups.first().map({"sender": "origem", "receiver": "destino"})
     return only.mask(both, "meio").rename("posicao").reset_index()
+
+
+def laundering_keys(transactions: pd.DataFrame) -> pd.DataFrame:
+    """O que identifica cada Pix de lavagem no arquivo de padrões: instante, as duas contas e o valor original."""
+    tx = transactions[transactions["is_fraud"]]
+    if "original_amount" in tx:  # valores convertidos para dólar: o arquivo de padrões traz os originais
+        tx = tx.assign(amount=tx["original_amount"])
+    return tx[["timestamp", "sender", "receiver", "amount"]].drop_duplicates()
 
 
 def time_windows(transactions: pd.DataFrame, days: int) -> Iterator[tuple[pd.Timestamp, pd.DataFrame, pd.DataFrame]]:
@@ -172,8 +201,9 @@ def time_windows(transactions: pd.DataFrame, days: int) -> Iterator[tuple[pd.Tim
         start += step
 
 
-def _amlworld_chunk(raw: pd.DataFrame, currency: str | None, formats: Iterable[str] | None) -> pd.DataFrame:
-    """Converte um bloco do ``*_Trans.csv``, já filtrado por moeda e forma de pagamento."""
+def _amlworld_chunk(raw: pd.DataFrame, currency: str | None, formats: Iterable[str] | None,
+                    rates: pd.Series | None = None) -> pd.DataFrame:
+    """Converte um bloco do ``*_Trans.csv``, já filtrado por moeda e forma de pagamento (e em dólar, com ``rates``)."""
     keep = pd.Series(True, index=raw.index)
     if currency is not None:
         keep &= (raw["Payment Currency"] == currency) & (raw["Receiving Currency"] == currency)
@@ -181,7 +211,7 @@ def _amlworld_chunk(raw: pd.DataFrame, currency: str | None, formats: Iterable[s
         keep &= raw["Payment Format"].isin(list(formats))
     raw = raw[keep]
     # O arquivo tem duas colunas chamadas "Account" (origem e destino): usamos a posição.
-    return pd.DataFrame({
+    chunk = pd.DataFrame({
         "timestamp": pd.to_datetime(raw["Timestamp"], format="%Y/%m/%d %H:%M"),
         "sender": _account(raw["From Bank"], raw.iloc[:, 2]),
         "receiver": _account(raw["To Bank"], raw.iloc[:, 4]),
@@ -189,6 +219,13 @@ def _amlworld_chunk(raw: pd.DataFrame, currency: str | None, formats: Iterable[s
         "is_fraud": raw["Is Laundering"].astype(int).astype(bool),
         "scenario": raw["Payment Format"],
     })
+    if rates is not None:
+        rate = raw["Payment Currency"].map(rates)
+        if rate.isna().any():
+            raise ValueError(f"sem câmbio para: {sorted(raw.loc[rate.isna(), 'Payment Currency'].unique())}")
+        chunk["original_amount"] = chunk["amount"]
+        chunk["amount"] = chunk["amount"] * rate
+    return chunk
 
 
 def _account(bank: pd.Series, number: pd.Series) -> pd.Series:
@@ -211,7 +248,8 @@ def _project_format(tx: pd.DataFrame, fraud_accounts: set, victims: set) -> tupl
     """Ordena as transações, numera os ``tx_id`` e monta as duas tabelas no formato do projeto."""
     tx = tx.sort_values("timestamp", kind="stable").reset_index(drop=True)
     tx.insert(0, "tx_id", [f"T{i:08d}" for i in range(len(tx))])
-    return _accounts_table(tx, fraud_accounts, victims), tx[TRANSACTION_COLUMNS]
+    columns = TRANSACTION_COLUMNS + [c for c in ("original_amount",) if c in tx]
+    return _accounts_table(tx, fraud_accounts, victims), tx[columns]
 
 
 def _accounts_table(tx: pd.DataFrame, fraud_accounts: set, victims: set) -> pd.DataFrame:

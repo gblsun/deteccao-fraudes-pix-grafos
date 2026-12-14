@@ -143,6 +143,7 @@ Cada etapa da pesquisa (ver [fluxo da pesquisa](../docs/fluxo-da-pesquisa.md)) t
 
 | Figura | Script | Mostra |
 |---------|--------|--------|
+| `explorador_streamlit.png` | foto da aba "Rede inteira" de [`app/explorador.py`](../app/guia-do-explorador.md), feita à mão em 14/12/2026 | a imagem do topo do README: cenário `base`, semente 42, "movimento normal" mais claro (0,04) |
 | `padroes_de_fraude.png`, `quadrilha.gif`, `rede_exemplo.png` | `gerar_ilustracoes.py` | ilustrações do README: os padrões injetados, o dinheiro percorrendo a quadrilha e a fraude dentro do movimento normal |
 | `grafo_de_notas.png`, `grafo_do_codigo.png` | `ilustrar_grafos_de_conhecimento.py` | ilustrações do README: o grafo de notas do Obsidian e o mapa do código pelo Graphify (não são resultados da pesquisa) |
 
@@ -173,7 +174,8 @@ Cada etapa da pesquisa (ver [fluxo da pesquisa](../docs/fluxo-da-pesquisa.md)) t
 Saída de `avaliar_externo.py` sobre o AMLworld (ver [`data/README.md`](../data/README.md)):
 `results/<dataset>_execucoes.csv`, `_resumo.csv`, `_comparacoes.csv` e `_tipologias.csv`
 (recall@k por tipologia de lavagem), além de `<dataset>_janelas/` (cada janela salva, **não versionada**) e
-`figures/<dataset>_tipologias.png`. O `<dataset>` é `amlworld_pix` (só ACH e Wire) ou
+`figures/<dataset>_tipologias.png`. O `<dataset>` é `amlworld_pix_moedas` (ACH e Wire em todas as moedas, o
+da seção 8 dos resultados), `amlworld_pix` (só em dólar, a versão anterior) ou
 `amlworld` (todas as formas de pagamento).
 
 Saída de `testes_por_padrao_externo.py` (H8 no AMLworld): `h8_*` é o recorte em todas as moedas, o que
@@ -265,7 +267,7 @@ suspeita (DBSCAN, conjunto completo). As demais combinações ficam em
 **Figura 12** — Recall@k por tipologia de lavagem de dinheiro, na validação externa com o
 AMLworld (versão só com ACH e Wire, mais próxima do Pix).
 *Fonte: `avaliar_externo.py`.*
-![Validação externa: tipologias do AMLworld](amlworld/figures/amlworld_pix_tipologias.png)
+![Validação externa: tipologias do AMLworld](amlworld/figures/amlworld_pix_moedas_tipologias.png)
 
 **Figura 13** — Average precision do FRAUDAR (blocos densos, só estrutura), do melhor
 detector de atributos e da combinação dos dois, do cenário mais fácil ao mais realista.

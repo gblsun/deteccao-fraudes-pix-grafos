@@ -4,7 +4,7 @@ tags: [metodo]
 
 # Testes de hipótese por padrão de fraude (H8)
 
-O [plano de testes](plano-de-testes-estatisticos.md) compara fraude com legítima de uma vez só (H2).
+O [plano de testes](plano-de-testes-estatisticos.md) compara fraude com legítima de uma vez só (H2; ver o [quadro das hipóteses](hipoteses.md)).
 Esta nota separa as contas da quadrilha pelo **padrão** de que participaram e pergunta duas coisas.
 A marca que a teoria dos grafos prevê para cada formato aparece na rede? E os modelos acham as
 contas de cada formato?
@@ -113,7 +113,7 @@ confirmadas contra as sorteadas (+0,54 a +0,99). Fonte:
   | bipartido | 13% | **14%** | 8% | 8% |
 
   Fonte: [`h8_modelos.csv`](../reports/amlworld/results/h8_modelos.csv). O DBSCAN ficou de fora
-  porque a vizinhança de 253 mil contas não cabe na memória.
+  por engano: achávamos que não caberia na memória. Entra na próxima rodada.
 
 **Ressalvas**: é uma rede só, sem repetição. As contas de uma mesma tentativa não são
 independentes, então os p-valores saem menores do que deveriam; o tamanho do efeito é mais confiável.
@@ -127,5 +127,7 @@ moedas diferentes entram somados nos atributos dos modelos; as marcas testadas n
   tentar a partir das contas já contestadas.
 - ~~Janelas de 1 hora e pagadores que nunca pagaram a conta antes~~: testados, ajudam com DBSCAN.
 - ~~Repetir H8 no AMLworld~~: feito em 13/12/2026 (seção acima).
-- No AMLworld, testar ciclos de mais de 5 contas e refazer a avaliação da seção 8 dos
-  [resultados](resultados.md) com todas as moedas.
+- No AMLworld, testar ciclos de mais de 5 contas. ~~Refazer a avaliação da seção 8 dos
+  [resultados](resultados.md) com todas as moedas~~: feito em 14/12/2026.
+- Refazer a tabela dos modelos acima com os valores convertidos para dólar e com o DBSCAN, que cabe na
+  memória (o escore dele é só a distância ao 10º vizinho).

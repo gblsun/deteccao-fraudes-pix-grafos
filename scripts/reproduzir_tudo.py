@@ -37,7 +37,7 @@ RESULTADOS = ("dataset", "realismo", "inferencia", "padroes", "otimizacao", "mod
               "falsos_positivos", "calibrado", "salario", "fraude_pj", "gnn", "gnn_rotulos", "externo", "externo_h8")
 EXTRAS = ("rede", "ilustracoes", "testes", "historico", "codigo", "notas", "graphify",
           "relatorio")
-AMLWORLD = ("amlworld_pix", "amlworld")
+AMLWORLD = ("amlworld_pix_moedas", "amlworld_pix", "amlworld")
 HISTORICO = ROOT / "data" / "tempos_reproduzir.csv"
 # *_meta.json de cada etapa, relativo à pasta de saída (uma subpasta por etapa da pesquisa):
 # dá o tempo quando ainda não há histórico
@@ -179,7 +179,8 @@ def plano(rapido: bool, refazer: bool, saida: str, dados: str) -> list[tuple[str
             if (ROOT / "data" / "external" / nome).exists():
                 etapas.append(("externo", f"AMLworld ({nome})",
                                [py, "scripts/04_avaliacao/avaliar_externo.py", "--dados", f"data/external/{nome}",
-                                "--saida", f"{saida}/amlworld", *opcao_refazer]))
+                                "--modelos", "isolation_forest", "dbscan", "--saida", f"{saida}/amlworld",
+                                *opcao_refazer]))
         if (ROOT / "data" / "external" / "amlworld_pix_moedas").exists():
             etapas.append(("externo_h8", "H8 no AMLworld (todas as moedas)",
                            [py, "scripts/02_exploracao/testes_por_padrao_externo.py",

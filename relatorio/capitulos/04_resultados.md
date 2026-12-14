@@ -69,7 +69,9 @@ que mostra o quanto se perde por não ter rótulos.
 ## Validação externa
 
 Sobre o AMLworld [@altman2023realistic], com a mesma configuração e sem reajuste, o
-desempenho absoluto é baixo (a melhor AP é 2,7 vezes o acaso), mas a ordem entre as
-abordagens se mantém: os atributos de grafo superam os tabulares nas quatro janelas
-avaliadas. As tipologias encontradas são as que deixam marcas de vizinhança (espalha e
-junta, leque); cadeias e padrões aleatórios passam quase despercebidos.
+desempenho absoluto é baixo (a melhor AP é 0,072, cerca de 5 vezes o acaso), e a vantagem
+dos atributos de grafo depende do detector: com o DBSCAN, eles superam os tabulares nas
+quatro janelas avaliadas (+0,032 de AP); com o Isolation Forest, empatam. Com quatro
+janelas, o teste pareado não pode alcançar significância. O DBSCAN com atributos de grafo
+encontra 40% das contas de padrões aleatórios e 35% das de ciclos; estruturas bipartidas
+(13%) e em pilha (11%) passam quase despercebidas.

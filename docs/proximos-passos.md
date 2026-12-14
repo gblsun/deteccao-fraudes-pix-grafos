@@ -12,7 +12,7 @@ Os próximos passos de pesquisa com mais contexto estão em
 
 Volta para o [índice da documentação](mapa-da-pesquisa.md).
 
-Última atualização: 2026-12-13 (salário e fraude com empresas no `calibrado`, H8 no AMLworld, detecção conformal, janelas de 1 hora).
+Última atualização: 2026-12-14 (seção 8 com todas as moedas e quadro das [hipóteses](hipoteses.md)).
 
 ## As 10 próximas atividades, em ordem
 
@@ -38,9 +38,9 @@ Volta para o [índice da documentação](mapa-da-pesquisa.md).
    empresas. **Novo passo:** confirmar em sementes novas a padronização dos atributos por tipo, e
    variar mais os comércios do gerador.
 5. **Validação externa**: ~~importar o AMLworld e repetir H8 lá~~, **feito em 13/12/2026**
-   ([testes por padrão](testes-por-padrao.md)). **Novo passo:** o recorte só em dólar, usado na
-   seção 8 dos [resultados](resultados.md), parte 356 das 370 tentativas de lavagem; rodar
-   `avaliar_externo.py --dados data/external/amlworld_pix_moedas` e refazer a tabela.
+   ([testes por padrão](testes-por-padrao.md)). ~~Refazer a seção 8 dos [resultados](resultados.md) com todas
+   as moedas~~, **feito em 14/12/2026**: o grafo vence com o DBSCAN e empata com o Isolation Forest.
+   **Novo passo:** janelas de 1 dia (mais repetições) e H8 com os valores em dólar.
 6. ~~**Detecção conformal com FDR**~~: **feito em 13/12/2026**
    ([resultados, seção 7.1](resultados.md)). **Novo passo:** limpar a calibração das fraudes não
    descobertas, que é o que derruba a detecção ([ideia](futuro/deteccao-conformal-com-fdr.md)).
@@ -61,6 +61,9 @@ Volta para o [índice da documentação](mapa-da-pesquisa.md).
     `alteracoes_nao_commitadas: false`) e começar a escrita do relatório científico.
 
 ## Para a próxima reunião
+
+- [ ] **Corrigir H5 nos slides**: "10 de 10 redes" valia antes do `calibrado`. Hoje o grafo vence em 7 dos
+  11 cenários, perde no `calibrado`, e no AMLworld só vence com o DBSCAN ([hipóteses](hipoteses.md)).
 
 - [ ] **O achado do `calibrado`** ([resultados, seção 2.7](resultados.md)): no cenário mais
   próximo do Pix real, o grafo sozinho perde para o tabular e o melhor é o `temporal`

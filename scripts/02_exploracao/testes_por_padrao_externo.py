@@ -48,7 +48,7 @@ from scipy import stats as sps  # noqa: E402
 from scipy.spatial import cKDTree  # noqa: E402
 
 from pixfraud.experiment import load_experiment_config, prepare, save_metadata  # noqa: E402
-from pixfraud.external import load_amlworld_patterns, pattern_positions  # noqa: E402
+from pixfraud.external import laundering_keys, load_amlworld_patterns, pattern_positions  # noqa: E402
 from pixfraud.features import FEATURE_SETS, tabular_features  # noqa: E402
 from pixfraud.graph import build_graph  # noqa: E402
 from pixfraud.models import DETECTORS  # noqa: E402
@@ -75,8 +75,7 @@ HYPOTHESES = {
     ("random", "meio"): PASSES,
 }
 DEGREE = {"in_degree", "out_degree", "max_daily_in_degree"}
-# sem o DBSCAN: com 253 mil contas, a vizinhança dele não cabe na memória (a seção 8 o mede por janelas)
-MODELS = ["isolation_forest", "pca", "ecod", "knn"]
+MODELS = ["isolation_forest", "pca", "ecod", "knn", "dbscan"]
 
 
 def main() -> None:
@@ -133,7 +132,7 @@ def main() -> None:
 def _kept(patterns: pd.DataFrame, tx: pd.DataFrame) -> pd.DataFrame:
     """Quanto de cada tipologia sobrou no recorte: transações e tentativas inteiras."""
     keys = ["timestamp", "sender", "receiver", "amount"]
-    inside = patterns.merge(tx.loc[tx["is_fraud"], keys].drop_duplicates(), on=keys, how="left", indicator=True)
+    inside = patterns.merge(laundering_keys(tx), on=keys, how="left", indicator=True)
     attempts = (inside.assign(ficou=inside["_merge"].eq("both")).groupby(["typology", "attempt"])["ficou"]
                 .agg(transacoes="size", no_recorte="sum").reset_index())
     attempts["inteira"] = attempts["transacoes"] == attempts["no_recorte"]

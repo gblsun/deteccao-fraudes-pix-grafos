@@ -38,7 +38,7 @@ Nos dois casos não existe idade da conta, então `account_age_days` fica 0
 ### `load_amlworld` (função)
 
 ```python
-def load_amlworld(path: str | Path, currency: str | None='US Dollar', days: int | None=None, nrows: int | None=None, formats: Iterable[str] | None=None) -> tuple[pd.DataFrame, pd.DataFrame]
+def load_amlworld(path: str | Path, currency: str | None='US Dollar', days: int | None=None, nrows: int | None=None, formats: Iterable[str] | None=None, convert: bool=False) -> tuple[pd.DataFrame, pd.DataFrame]
 ```
 
 Lê um arquivo `*_Trans.csv` do AMLworld.
@@ -46,6 +46,9 @@ Lê um arquivo `*_Trans.csv` do AMLworld.
 * a conta é identificada por banco + número (`"{banco}_{conta}"`);
 * `currency`: mantém só os pagamentos feitos e recebidos nessa moeda,
   para os valores serem comparáveis (`None` mantém todos);
+* `convert`: passa os valores para dólar (`amlworld_rates`) e guarda o
+  valor do arquivo em `original_amount`. Use com `currency=None`: sem
+  isso, o atributo de valor soma ienes com dólares;
 * `formats`: mantém só essas formas de pagamento, por exemplo
   `PIX_LIKE_FORMATS` (`None` mantém todas);
 * `days`: mantém só os primeiros `days` dias;
@@ -53,6 +56,17 @@ Lê um arquivo `*_Trans.csv` do AMLworld.
 
 Uma conta é marcada como fraudulenta se enviou ou recebeu alguma
 transação de lavagem.
+
+### `amlworld_rates` (função)
+
+```python
+def amlworld_rates(path: str | Path, nrows: int | None=None) -> pd.Series
+```
+
+Quantos dólares vale uma unidade de cada moeda do AMLworld, tirado do próprio arquivo.
+
+Quem paga em dólar para quem recebe em outra moeda mostra o câmbio: valor pago ÷ valor recebido. No
+HI-Small ele é fixo no período inteiro, então basta a mediana.
 
 ### `load_paysim` (função)
 
@@ -101,6 +115,14 @@ Com `transactions`, valem só os Pix da tentativa que estão nesse recorte (por 
 pagamento). Colunas: `attempt`, `typology`, `account_id` e `posicao`. No leque de entrada
 (`fan_in`), por exemplo, o centro é o `destino`; no junta-e-espalha (`gather_scatter`), o `meio`.
 
+### `laundering_keys` (função)
+
+```python
+def laundering_keys(transactions: pd.DataFrame) -> pd.DataFrame
+```
+
+O que identifica cada Pix de lavagem no arquivo de padrões: instante, as duas contas e o valor original.
+
 ### `time_windows` (função)
 
 ```python
@@ -119,7 +141,7 @@ sementes do gerador.
 
 Usadas só dentro do módulo (o nome começa com `_`).
 
-- `def _amlworld_chunk(raw: pd.DataFrame, currency: str | None, formats: Iterable[str] | None) -> pd.DataFrame`: Converte um bloco do `*_Trans.csv`, já filtrado por moeda e forma de pagamento.
+- `def _amlworld_chunk(raw: pd.DataFrame, currency: str | None, formats: Iterable[str] | None, rates: pd.Series | None=None) -> pd.DataFrame`: Converte um bloco do `*_Trans.csv`, já filtrado por moeda e forma de pagamento (e em dólar, com `rates`).
 - `def _account(bank: pd.Series, number: pd.Series) -> pd.Series`: `"{banco}_{conta}"`, com o código do banco sem zeros à esquerda (igual nos dois arquivos).
 - `def _account_id(bank: str, number: str) -> str`: Identificador único de conta externa: banco (sem zeros à esquerda) e número.
 - `def _parties(tx: pd.DataFrame) -> set`: Todas as contas que pagam ou recebem em `tx`.

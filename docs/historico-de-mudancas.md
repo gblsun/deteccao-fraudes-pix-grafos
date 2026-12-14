@@ -17,6 +17,8 @@ Volta para o [índice da documentação](mapa-da-pesquisa.md).
 
 Por quê: [diário do dia](diario/2026-12-13.md).
 
+- **Evita que os testes travem no GitHub** ([71e6953](https://github.com/gblsun/deteccao-fraudes-pix-grafos/commit/71e695345e47))
+  - Alterados: 5 arquivos de código, 1 outro arquivo
 - **Corrige os dados do teste das figuras didáticas** ([5644500](https://github.com/gblsun/deteccao-fraudes-pix-grafos/commit/564450006ca0))
   - Alterados: 1 arquivo de teste
 - **Mostra que cortes e rajadas de 1 hora dobram o dinheiro retido** ([9eca6ab](https://github.com/gblsun/deteccao-fraudes-pix-grafos/commit/9eca6abf4f9f))
