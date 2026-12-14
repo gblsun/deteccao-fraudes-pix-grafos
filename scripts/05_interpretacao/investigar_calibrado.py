@@ -12,6 +12,9 @@ próximo do Pix real, perde e mal passa do acaso. O script responde três pergun
    * ``original``: como nos outros estudos;
    * ``fila_por_tipo``: o mesmo escore, trocado pelo percentil entre as contas do mesmo tipo;
    * ``atributos_por_tipo``: cada atributo padronizado dentro do tipo, antes do detector;
+   * ``atributos_em_percentil``: cada atributo trocado pelo percentil entre as contas do mesmo
+     tipo, antes do detector. O percentil corta as caudas, e um comércio com milhares de
+     pagadores deixa de puxar a escala dos atributos para longe das outras contas;
    * ``so_pf``: detector treinado e avaliado só nas PF. **Otimista**: no gerador nenhuma fraude
      é PJ, então tirar as PJ não custa nada; na vida real custaria;
    * ``sem_comercios`` e ``sem_comercios_e_parecidas``: diagnósticos, não usáveis na prática. O
@@ -177,16 +180,18 @@ def _one_network(name, simulation, config, seed, rate):
     for set_name in SETS:
         table = features[FEATURE_SETS[set_name]]
         by_type = standardize_within_type(table, company)
+        in_percentile = table.groupby(company).rank(pct=True)
         for model in MODELS:
             def detect(x, model=model):
                 """Escore do detector ``model`` na tabela ``x``."""
                 return DETECTORS[model](x, **models.get(model, {})).scores
 
-            original, typed = detect(table), detect(by_type)
+            original, typed, ranked = detect(table), detect(by_type), detect(in_percentile)
             scores = {
                 "original": original,
                 "fila_por_tipo": rank_within_type(original, company),
                 "atributos_por_tipo": typed,
+                "atributos_em_percentil": ranked,
                 "so_pf": detect(table[~company]),
                 "sem_comercios": original[not_merchant],
                 "sem_comercios_e_parecidas": original[not_alike],
