@@ -416,7 +416,7 @@ def test_investigar_calibrado(tmp_path):
          str(tmp_path / "cenarios.yaml"), "--sementes", "2", "--taxa", "0.05", "--saida", str(tmp_path))
     results = tmp_path / "results"
     runs = pd.read_csv(results / "calibrado_execucoes.csv")
-    assert runs.groupby(["cenario", "semente", "atributos", "modelo"])["variante"].nunique().eq(6).all()
+    assert runs.groupby(["cenario", "semente", "atributos", "modelo"])["variante"].nunique().eq(7).all()
     assert runs[["average_precision", "ap_mesma_taxa"]].stack().between(0, 1).all()
     # tirar contas da avaliação só pode tirar legítimas
     assert runs.groupby(["cenario", "semente"])["fraudes"].nunique().eq(1).all()
