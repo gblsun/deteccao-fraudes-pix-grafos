@@ -74,7 +74,7 @@ DIRECTORIES = {
     "reports/05_interpretacao": "resultados da etapa 5: falsos positivos",
     "reports/amlworld": "validação externa no dataset AMLworld",
     "reports/coletor_ativo": "rodada à parte do cenário com a coletora que esvazia o dinheiro",
-    "reports/nuvem": "resultados da grade rodada na nuvem (Anthropic), atualizados a cada ~5 min pela branch resultados-nuvem",
+    "reports/nuvem": "resultados da grade rodada na nuvem (Anthropic), atualizados a cada ~5 min",
     "reports/nuvem/mlflow": "export das runs da nuvem no formato do MLflow, para o PC importar",
     "reports/nuvem/mlflow/runs": "um JSON por run da nuvem (params, métricas e tags)",
     "reports/estudos": "grafos gerados nos estudos e a rede inteira em HTML",

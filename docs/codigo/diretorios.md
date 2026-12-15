@@ -49,7 +49,7 @@ Cada diretório do repositório e o que ele guarda. As pastas `results/` e `figu
 | &nbsp;&nbsp;`coletor_ativo/` | rodada à parte do cenário com a coletora que esvazia o dinheiro |  |
 | &nbsp;&nbsp;`estudos/` | grafos gerados nos estudos e a rede inteira em HTML |  |
 | &nbsp;&nbsp;`ilustracoes/` | figuras explicativas do README (não são resultados) | [README.md](../../reports/ilustracoes/README.md) |
-| &nbsp;&nbsp;`nuvem/` | resultados da grade rodada na nuvem (Anthropic), atualizados a cada ~5 min pela branch resultados-nuvem | [README.md](../../reports/nuvem/README.md) |
+| &nbsp;&nbsp;`nuvem/` | resultados da grade rodada na nuvem (Anthropic), atualizados a cada ~5 min | [README.md](../../reports/nuvem/README.md) |
 | &nbsp;&nbsp;&nbsp;&nbsp;`mlflow/` | export das runs da nuvem no formato do MLflow, para o PC importar |  |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`runs/` | um JSON por run da nuvem (params, métricas e tags) |  |
 | &nbsp;&nbsp;`otimizado/` | a vitrine dos modelos com os hiperparâmetros otimizados |  |
