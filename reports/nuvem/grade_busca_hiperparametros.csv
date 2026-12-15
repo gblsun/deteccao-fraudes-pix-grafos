@@ -119,6 +119,14 @@ nuvem,calibrado,dominant,tabular,percentil_global,"{""alpha"": 0.6, ""latent"": 
 nuvem,calibrado,dominant,tabular,percentil_global,"{""alpha"": 0.6, ""latent"": 32}",0.0014179978373243503,False
 nuvem,calibrado,dominant,tabular,percentil_global,"{""alpha"": 0.8, ""latent"": 16}",0.001937674434987902,False
 nuvem,calibrado,dominant,tabular,percentil_global,"{""alpha"": 0.8, ""latent"": 32}",0.001453971855321592,False
+nuvem,calibrado,dominant,tabular,percentil_por_tipo,"{""alpha"": 0.2, ""latent"": 16}",0.003307473935098187,True
+nuvem,calibrado,dominant,tabular,percentil_por_tipo,"{""alpha"": 0.2, ""latent"": 32}",0.001554195642297703,False
+nuvem,calibrado,dominant,tabular,percentil_por_tipo,"{""alpha"": 0.4, ""latent"": 16}",0.0032933252468508277,False
+nuvem,calibrado,dominant,tabular,percentil_por_tipo,"{""alpha"": 0.4, ""latent"": 32}",0.0014192340802417526,False
+nuvem,calibrado,dominant,tabular,percentil_por_tipo,"{""alpha"": 0.6, ""latent"": 16}",0.0032231971958842955,False
+nuvem,calibrado,dominant,tabular,percentil_por_tipo,"{""alpha"": 0.6, ""latent"": 32}",0.0015007114915763769,False
+nuvem,calibrado,dominant,tabular,percentil_por_tipo,"{""alpha"": 0.8, ""latent"": 16}",0.002052529297415621,False
+nuvem,calibrado,dominant,tabular,percentil_por_tipo,"{""alpha"": 0.8, ""latent"": 32}",0.0014936315588406392,False
 nuvem,calibrado,graphsage,completo,original,"{""hidden"": 32, ""dropout"": 0.1, ""learning_rate"": 0.003}",0.9814655172328154,False
 nuvem,calibrado,graphsage,completo,original,"{""hidden"": 32, ""dropout"": 0.1, ""learning_rate"": 0.01}",0.9817111959370474,False
 nuvem,calibrado,graphsage,completo,original,"{""hidden"": 32, ""dropout"": 0.3, ""learning_rate"": 0.003}",0.98080870276317,False

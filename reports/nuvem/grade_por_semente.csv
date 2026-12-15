@@ -149,6 +149,16 @@ nuvem,sem rótulos,7,0.0026176822287314336,0.7043887539296941,0.0,16,10513,calib
 nuvem,sem rótulos,8,0.003907853114325519,0.8087373785482949,0.0,16,10514,calibrado,dominant,tabular,percentil_global,
 nuvem,sem rótulos,9,0.0016361428735823967,0.5487970462124822,0.0,16,10511,calibrado,dominant,tabular,percentil_global,
 nuvem,sem rótulos,10,0.0020006036925607155,0.6218744046485045,0.0,16,10514,calibrado,dominant,tabular,percentil_global,
+nuvem,sem rótulos,1,0.0015187144121074196,0.40080848733092017,0.0,16,10514,calibrado,dominant,tabular,percentil_por_tipo,
+nuvem,sem rótulos,2,0.003480807759963591,0.7856258334920937,0.0,16,10514,calibrado,dominant,tabular,percentil_por_tipo,
+nuvem,sem rótulos,3,0.0023519267663539246,0.6800640598209182,0.0,16,10514,calibrado,dominant,tabular,percentil_por_tipo,
+nuvem,sem rótulos,4,0.0048130849433752395,0.8448844687946642,0.0,16,10511,calibrado,dominant,tabular,percentil_por_tipo,
+nuvem,sem rótulos,5,0.0016356353472113732,0.48487211849876166,0.0,16,10514,calibrado,dominant,tabular,percentil_por_tipo,
+nuvem,sem rótulos,6,0.001052420362293904,0.4118811155495291,0.0,13,10508,calibrado,dominant,tabular,percentil_por_tipo,
+nuvem,sem rótulos,7,0.0017421473565389781,0.5526936267505002,0.0,16,10513,calibrado,dominant,tabular,percentil_por_tipo,
+nuvem,sem rótulos,8,0.0031888704414427,0.7646992284244618,0.0,16,10514,calibrado,dominant,tabular,percentil_por_tipo,
+nuvem,sem rótulos,9,0.001193965356145132,0.37926393520724155,0.0,16,10511,calibrado,dominant,tabular,percentil_por_tipo,
+nuvem,sem rótulos,10,0.0017978010512013588,0.5740498190131453,0.0,16,10514,calibrado,dominant,tabular,percentil_por_tipo,
 nuvem,redes separadas,1,0.9302422157925321,0.9375178605448657,0.875,16,10514,calibrado,graphsage,completo,original,2001.0
 nuvem,mesma rede (5 dobras),1,0.8597698858504592,0.9388127500476281,0.875,16,10514,calibrado,graphsage,completo,original,
 nuvem,redes separadas,2,1.0,1.0,1.0,16,10514,calibrado,graphsage,completo,original,2002.0
