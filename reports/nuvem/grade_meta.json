@@ -1,0 +1,201 @@
+{
+  "ambiente": "nuvem (Anthropic)",
+  "gerado_em": "2026-12-15T00:23:11Z",
+  "python": "3.13.18",
+  "plataforma": "Linux-6.18.44-fc-v1782-x86_64-with-glibc2.39",
+  "processadores": 4,
+  "pacotes": {
+    "pixfraud": "0.1.0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.10.0",
+    "scipy": "1.18.1",
+    "networkx": "3.7",
+    "torch": "2.15.0"
+  },
+  "commit": "cb67e470effc7e904909095dee0d4a8f51ab8248",
+  "branch_base": "main",
+  "configuracao_simulacao": "configs/experimento.yaml + configs/cenarios.yaml (cenários calibrado e realista)",
+  "sementes_teste": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "sementes_validacao": [
+    1001,
+    1002,
+    1003
+  ],
+  "sementes_treino_supervisionado": [
+    2001,
+    2002,
+    2003,
+    2004,
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010
+  ],
+  "orcamento_busca": "até 8 candidatos por modelo (grade fixa), escolhidos pela AP média na validação",
+  "espacos_de_busca": {
+    "isolation_forest": {
+      "max_samples": [
+        0.1,
+        0.25,
+        0.5,
+        1.0
+      ],
+      "max_features": [
+        0.5,
+        1.0
+      ]
+    },
+    "dbscan": {
+      "min_samples": [
+        3,
+        5,
+        10,
+        20,
+        40,
+        80,
+        160,
+        320
+      ]
+    },
+    "local_outlier_factor": {
+      "n_neighbors": [
+        5,
+        10,
+        20,
+        35,
+        50,
+        100,
+        200,
+        400
+      ]
+    },
+    "knn": {
+      "n_neighbors": [
+        5,
+        10,
+        20,
+        40
+      ],
+      "method": [
+        "mean",
+        "largest"
+      ]
+    },
+    "pca": {
+      "components": [
+        "all",
+        "major",
+        "minor"
+      ],
+      "weighted": [
+        true,
+        false
+      ]
+    },
+    "dominant": {
+      "alpha": [
+        0.2,
+        0.4,
+        0.6,
+        0.8
+      ],
+      "latent": [
+        16,
+        32
+      ]
+    },
+    "random_forest": {
+      "max_depth": [
+        null,
+        8
+      ],
+      "min_samples_leaf": [
+        1,
+        5
+      ],
+      "max_features": [
+        "sqrt",
+        0.5
+      ]
+    },
+    "graphsage": {
+      "hidden": [
+        32,
+        64
+      ],
+      "dropout": [
+        0.1,
+        0.3
+      ],
+      "learning_rate": [
+        0.003,
+        0.01
+      ]
+    }
+  },
+  "parametros_fixos": {
+    "isolation_forest": {
+      "n_estimators": 300
+    },
+    "dbscan": {
+      "eps": "auto",
+      "max_exact": 0
+    },
+    "local_outlier_factor": {},
+    "knn": {},
+    "pca": {},
+    "dominant": {
+      "hidden": 64,
+      "epochs": 100,
+      "learning_rate": 0.005
+    },
+    "random_forest": {
+      "n_estimators": 300
+    },
+    "graphsage": {
+      "epochs": 200
+    }
+  },
+  "conjuntos": [
+    "tabular",
+    "grafo",
+    "temporal",
+    "completo"
+  ],
+  "variantes": [
+    "original",
+    "percentil_global",
+    "percentil_por_tipo"
+  ],
+  "cenarios": [
+    "calibrado",
+    "realista"
+  ],
+  "trabalhos_concluidos": 162,
+  "trabalhos_previstos": 192,
+  "divisao": {
+    "sem rótulos": "modelo não supervisionado ajustado e pontuado na rede de teste, sem rótulo nenhum",
+    "redes separadas": "supervisionado treinado na rede 2000+i (todos os rótulos dela) e testado na rede i",
+    "mesma rede (5 dobras)": "supervisionado em validação cruzada estratificada dentro da rede de teste (comparação)"
+  },
+  "observacoes": [
+    "Nada reaproveitado de CSVs antigos: todas as redes foram geradas de novo e todos os modelos rodados agora.",
+    "DBSCAN: o escore usado para a AP é a k-distance (distância ao min_samples-ésimo vizinho), como no repositório.",
+    "DOMINANT: 100 épocas fixas para caber no tempo (matriz densa de adjacência).",
+    "Percentis calculados dentro de cada rede, sem rótulos; padronização da GraphSAGE entre redes ajustada só na rede de treino."
+  ]
+}

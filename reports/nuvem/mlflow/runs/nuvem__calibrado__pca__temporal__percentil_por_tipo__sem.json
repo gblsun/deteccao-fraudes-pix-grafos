@@ -1,0 +1,98 @@
+{
+ "run_name": "nuvem__calibrado__pca__temporal__percentil_por_tipo__sem",
+ "experiment": "ic-grade",
+ "status": "FINISHED",
+ "start_time": 1797291133000,
+ "end_time": 1797291134000,
+ "params": {
+  "cenario": "calibrado",
+  "modelo": "pca",
+  "atributos": "temporal",
+  "variante": "percentil_por_tipo",
+  "divisao": "sem rótulos",
+  "hp.components": "all",
+  "hp.weighted": "False",
+  "candidatos_testados": "6",
+  "config": "{\"cenario\": \"calibrado\", \"cenario_parametros\": {\"fraud_hours\": \"comercial\", \"p_new_fraud_account\": 0.0, \"quiet_fraction\": 0.3, \"n_people\": 10000, \"n_merchants\": 500, \"n_rings\": 2, \"p_merchant\": 0.49, \"amount_mu\": 4.94, \"merchant_amount_mu\": 4.13, \"fraud_amount_shift\": 2.57, \"calendar\": \"semanal\", \"employees_per_merchant\": 4, \"supplier_tx_per_week\": 1, \"p_organizer\": 0.02, \"p_fast_forwarder\": 0.05, \"p_recruited_mule\": 0.5, \"collector_cashout\": true, \"laundering_typologies\": [\"cadeia\", \"espalha_junta\", \"ciclo\", \"bipartido\"], \"p_contested\": 0.6}, \"simulacao_base\": \"configs/experimento.yaml\", \"modelo\": \"pca\", \"atributos\": \"temporal\", \"variante\": \"percentil_por_tipo\", \"parametros_fixos\": {}, \"candidatos_testados\": [{\"components\": \"all\", \"weighted\": true}, {\"components\": \"all\", \"weighted\": false}, {\"components\": \"major\", \"weighted\": true}, {\"components\": \"major\", \"weighted\": false}, {\"components\": \"minor\", \"weighted\": true}, {\"components\": \"minor\", \"weighted\": false}], \"escolhidos\": {\"components\": \"all\", \"weighted\": false}}"
+ },
+ "metrics": {
+  "ap_media": 0.22873082633426794,
+  "ap_desvio": 0.05237723395286263,
+  "p_at_k_media": 0.29951923076923076,
+  "roc_auc_media": 0.9866413175008899,
+  "n_sementes": 10.0,
+  "ap_validacao": 0.20102165952585008,
+  "segundos": 1.1
+ },
+ "metrics_por_semente": {
+  "ap": [
+   {
+    "semente": 1,
+    "valor": 0.2783826625719286
+   },
+   {
+    "semente": 2,
+    "valor": 0.17035076652941042
+   },
+   {
+    "semente": 3,
+    "valor": 0.25229098068687267
+   },
+   {
+    "semente": 4,
+    "valor": 0.17582257181226135
+   },
+   {
+    "semente": 5,
+    "valor": 0.24718189150139508
+   },
+   {
+    "semente": 6,
+    "valor": 0.2061240815679538
+   },
+   {
+    "semente": 7,
+    "valor": 0.21919273483722068
+   },
+   {
+    "semente": 8,
+    "valor": 0.28129130174833933
+   },
+   {
+    "semente": 9,
+    "valor": 0.30500725205661733
+   },
+   {
+    "semente": 10,
+    "valor": 0.1516640200306798
+   }
+  ]
+ },
+ "tags": {
+  "mlflow.runName": "nuvem__calibrado__pca__temporal__percentil_por_tipo__sem",
+  "ambiente": "nuvem",
+  "rodada": "calibrado__pca__temporal__percentil_por_tipo",
+  "tentativa": "1",
+  "status": "concluída",
+  "commit": "cb67e470effc7e904909095dee0d4a8f51ab8248",
+  "sementes": "teste 1-10; validação 1001,1002,1003; treino supervisionado 2001-2010",
+  "divisao": "sem rótulos",
+  "maquina.provedor": "Anthropic (Claude, sessão na nuvem)",
+  "maquina.sistema": "Ubuntu 24.04.5 LTS",
+  "maquina.kernel": "6.18.44-fc-v1782",
+  "maquina.cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+  "maquina.nucleos": "4",
+  "maquina.memoria_gb": "15.7",
+  "maquina.gpu": "nenhuma",
+  "maquina.python": "3.13.18",
+  "maquina.scikit_learn": "1.10.0",
+  "maquina.torch": "2.15.0",
+  "maquina.torch_geometric": "não instalado",
+  "maquina.numpy": "2.5.5",
+  "maquina.pandas": "3.1.2",
+  "maquina.networkx": "3.7",
+  "maquina.commit": "cb67e470effc7e904909095dee0d4a8f51ab8248",
+  "maquina.mudancas_nao_commitadas": "não",
+  "maquina.scripts_fora_do_repo_sha256": "{\"grade.py\": \"cdf383f890fe\", \"cache.py\": \"473e8edb7bba\", \"juntar.py\": \"a730a68e27b5\"}"
+ }
+}

@@ -1,0 +1,98 @@
+{
+ "run_name": "nuvem__realista__pca__tabular__original__sem",
+ "experiment": "ic-grade",
+ "status": "FINISHED",
+ "start_time": 1797291098000,
+ "end_time": 1797291098000,
+ "params": {
+  "cenario": "realista",
+  "modelo": "pca",
+  "atributos": "tabular",
+  "variante": "original",
+  "divisao": "sem rótulos",
+  "hp.components": "minor",
+  "hp.weighted": "True",
+  "candidatos_testados": "6",
+  "config": "{\"cenario\": \"realista\", \"cenario_parametros\": {\"fraud_hours\": \"comercial\", \"p_new_fraud_account\": 0.0, \"quiet_fraction\": 0.3, \"n_rings\": 2}, \"simulacao_base\": \"configs/experimento.yaml\", \"modelo\": \"pca\", \"atributos\": \"tabular\", \"variante\": \"original\", \"parametros_fixos\": {}, \"candidatos_testados\": [{\"components\": \"all\", \"weighted\": true}, {\"components\": \"all\", \"weighted\": false}, {\"components\": \"major\", \"weighted\": true}, {\"components\": \"major\", \"weighted\": false}, {\"components\": \"minor\", \"weighted\": true}, {\"components\": \"minor\", \"weighted\": false}], \"escolhidos\": {\"components\": \"minor\", \"weighted\": true}}"
+ },
+ "metrics": {
+  "ap_media": 0.11126404787533997,
+  "ap_desvio": 0.03308924292918923,
+  "p_at_k_media": 0.10307692307692307,
+  "roc_auc_media": 0.9405677655677657,
+  "n_sementes": 10.0,
+  "ap_validacao": 0.10248557773802625,
+  "segundos": 0.5
+ },
+ "metrics_por_semente": {
+  "ap": [
+   {
+    "semente": 1,
+    "valor": 0.07099390188525315
+   },
+   {
+    "semente": 2,
+    "valor": 0.11226825599555575
+   },
+   {
+    "semente": 3,
+    "valor": 0.0918840892170418
+   },
+   {
+    "semente": 4,
+    "valor": 0.17525042736147411
+   },
+   {
+    "semente": 5,
+    "valor": 0.08466453032798789
+   },
+   {
+    "semente": 6,
+    "valor": 0.16306744351099756
+   },
+   {
+    "semente": 7,
+    "valor": 0.09861352006447505
+   },
+   {
+    "semente": 8,
+    "valor": 0.09984520972111656
+   },
+   {
+    "semente": 9,
+    "valor": 0.11345953739605905
+   },
+   {
+    "semente": 10,
+    "valor": 0.10259356327343876
+   }
+  ]
+ },
+ "tags": {
+  "mlflow.runName": "nuvem__realista__pca__tabular__original__sem",
+  "ambiente": "nuvem",
+  "rodada": "realista__pca__tabular__original",
+  "tentativa": "1",
+  "status": "concluída",
+  "commit": "cb67e470effc7e904909095dee0d4a8f51ab8248",
+  "sementes": "teste 1-10; validação 1001,1002,1003; treino supervisionado 2001-2010",
+  "divisao": "sem rótulos",
+  "maquina.provedor": "Anthropic (Claude, sessão na nuvem)",
+  "maquina.sistema": "Ubuntu 24.04.5 LTS",
+  "maquina.kernel": "6.18.44-fc-v1782",
+  "maquina.cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+  "maquina.nucleos": "4",
+  "maquina.memoria_gb": "15.7",
+  "maquina.gpu": "nenhuma",
+  "maquina.python": "3.13.18",
+  "maquina.scikit_learn": "1.10.0",
+  "maquina.torch": "2.15.0",
+  "maquina.torch_geometric": "não instalado",
+  "maquina.numpy": "2.5.5",
+  "maquina.pandas": "3.1.2",
+  "maquina.networkx": "3.7",
+  "maquina.commit": "cb67e470effc7e904909095dee0d4a8f51ab8248",
+  "maquina.mudancas_nao_commitadas": "não",
+  "maquina.scripts_fora_do_repo_sha256": "{\"grade.py\": \"cdf383f890fe\", \"cache.py\": \"473e8edb7bba\", \"juntar.py\": \"a730a68e27b5\"}"
+ }
+}

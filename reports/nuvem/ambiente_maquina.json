@@ -1,0 +1,20 @@
+{
+  "ambiente": "nuvem",
+  "provedor": "Anthropic (Claude, sessão na nuvem)",
+  "sistema": "Ubuntu 24.04.5 LTS",
+  "kernel": "6.18.44-fc-v1782",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+  "nucleos": 4,
+  "memoria_gb": 15.7,
+  "gpu": "nenhuma",
+  "python": "3.13.18",
+  "scikit_learn": "1.10.0",
+  "torch": "2.15.0",
+  "torch_geometric": "não instalado",
+  "numpy": "2.5.5",
+  "pandas": "3.1.2",
+  "networkx": "3.7",
+  "commit": "cb67e470effc7e904909095dee0d4a8f51ab8248",
+  "mudancas_nao_commitadas": "não",
+  "scripts_fora_do_repo_sha256": "{\"grade.py\": \"b592ee6cae33\", \"cache.py\": \"473e8edb7bba\", \"juntar.py\": \"a730a68e27b5\"}"
+}
