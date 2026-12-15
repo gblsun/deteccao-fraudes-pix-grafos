@@ -119,6 +119,14 @@ nuvem,calibrado,dominant,grafo,original,"{""alpha"": 0.6, ""latent"": 16}",0.004
 nuvem,calibrado,dominant,grafo,original,"{""alpha"": 0.6, ""latent"": 32}",0.005786257649392714,False
 nuvem,calibrado,dominant,grafo,original,"{""alpha"": 0.8, ""latent"": 16}",0.00525274563244204,False
 nuvem,calibrado,dominant,grafo,original,"{""alpha"": 0.8, ""latent"": 32}",0.005996423701100466,True
+nuvem,calibrado,dominant,grafo,percentil_global,"{""alpha"": 0.2, ""latent"": 16}",0.0045108147637333345,True
+nuvem,calibrado,dominant,grafo,percentil_global,"{""alpha"": 0.2, ""latent"": 32}",0.0034512072414726314,False
+nuvem,calibrado,dominant,grafo,percentil_global,"{""alpha"": 0.4, ""latent"": 16}",0.003935692653837341,False
+nuvem,calibrado,dominant,grafo,percentil_global,"{""alpha"": 0.4, ""latent"": 32}",0.0032979555529830235,False
+nuvem,calibrado,dominant,grafo,percentil_global,"{""alpha"": 0.6, ""latent"": 16}",0.003636040650521604,False
+nuvem,calibrado,dominant,grafo,percentil_global,"{""alpha"": 0.6, ""latent"": 32}",0.004033204221349324,False
+nuvem,calibrado,dominant,grafo,percentil_global,"{""alpha"": 0.8, ""latent"": 16}",0.0031274336529502015,False
+nuvem,calibrado,dominant,grafo,percentil_global,"{""alpha"": 0.8, ""latent"": 32}",0.0023543969275823607,False
 nuvem,calibrado,dominant,tabular,original,"{""alpha"": 0.2, ""latent"": 16}",0.014562315870229263,True
 nuvem,calibrado,dominant,tabular,original,"{""alpha"": 0.2, ""latent"": 32}",0.01156300357318387,False
 nuvem,calibrado,dominant,tabular,original,"{""alpha"": 0.4, ""latent"": 16}",0.013907888820429292,False
