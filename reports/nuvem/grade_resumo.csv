@@ -15,6 +15,7 @@ nuvem,calibrado,dominant,completo,percentil_global,sem rótulos,0.02893189320990
 nuvem,calibrado,dominant,completo,percentil_por_tipo,sem rótulos,0.043649848923875356,0.025390688763588784,0.0,0.9619642814359317,10,15.7,10512.7,"{""alpha"": 0.4, ""latent"": 32}",0.03087466839683636
 nuvem,calibrado,dominant,grafo,original,sem rótulos,0.006500863122997154,0.002825113644969914,0.0,0.8480566175171054,10,15.7,10512.7,"{""alpha"": 0.8, ""latent"": 32}",0.005996423701100466
 nuvem,calibrado,dominant,grafo,percentil_global,sem rótulos,0.004390484574184996,0.0022530654124029163,0.0,0.7628670701218149,10,15.7,10512.7,"{""alpha"": 0.2, ""latent"": 16}",0.0045108147637333345
+nuvem,calibrado,dominant,grafo,percentil_por_tipo,sem rótulos,0.005414240288946435,0.002599275643651455,0.0,0.8219753618523529,10,15.7,10512.7,"{""alpha"": 0.2, ""latent"": 32}",0.004792949619435755
 nuvem,calibrado,dominant,tabular,original,sem rótulos,0.01883281245747569,0.020651720172136692,0.00625,0.8991891703572421,10,15.7,10512.7,"{""alpha"": 0.2, ""latent"": 16}",0.014562315870229263
 nuvem,calibrado,dominant,tabular,percentil_global,sem rótulos,0.0026855515532357398,0.0010518618574946032,0.0,0.6632144112825371,10,15.7,10512.7,"{""alpha"": 0.2, ""latent"": 16}",0.003248110023140878
 nuvem,calibrado,dominant,tabular,percentil_por_tipo,sem rótulos,0.002277537379663362,0.0011968756901830678,0.0,0.5878842692882236,10,15.7,10512.7,"{""alpha"": 0.2, ""latent"": 16}",0.003307473935098187
