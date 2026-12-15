@@ -719,6 +719,26 @@ nuvem,sem rótulos,7,0.21919273483722068,0.9920096217967038,0.3125,16,10513,cali
 nuvem,sem rótulos,8,0.28129130174833933,0.9520146694608497,0.375,16,10514,calibrado,pca,temporal,percentil_por_tipo,
 nuvem,sem rótulos,9,0.30500725205661733,0.9876846117198665,0.3125,16,10511,calibrado,pca,temporal,percentil_por_tipo,
 nuvem,sem rótulos,10,0.1516640200306798,0.9895932558582587,0.25,16,10514,calibrado,pca,temporal,percentil_por_tipo,
+nuvem,redes separadas,1,0.9158559808454152,0.9683659982853876,0.875,16,10514,calibrado,random_forest,completo,percentil_global,2001.0
+nuvem,mesma rede (5 dobras),1,0.8942277643414223,0.9680445084778053,0.875,16,10514,calibrado,random_forest,completo,percentil_global,
+nuvem,redes separadas,2,1.0,1.0,1.0,16,10514,calibrado,random_forest,completo,percentil_global,2002.0
+nuvem,mesma rede (5 dobras),2,0.9930555555555556,0.9999880929700895,0.9375,16,10514,calibrado,random_forest,completo,percentil_global,
+nuvem,redes separadas,3,1.0,1.0,1.0,16,10514,calibrado,random_forest,completo,percentil_global,2003.0
+nuvem,mesma rede (5 dobras),3,1.0,1.0,1.0,16,10514,calibrado,random_forest,completo,percentil_global,
+nuvem,redes separadas,4,0.9538934426229508,0.9998005002382087,0.9375,16,10511,calibrado,random_forest,completo,percentil_global,2004.0
+nuvem,mesma rede (5 dobras),4,0.9219701384264104,0.9680859933301572,0.875,16,10511,calibrado,random_forest,completo,percentil_global,
+nuvem,redes separadas,5,1.0,1.0,1.0,16,10514,calibrado,random_forest,completo,percentil_global,2005.0
+nuvem,mesma rede (5 dobras),5,1.0,1.0,1.0,16,10514,calibrado,random_forest,completo,percentil_global,
+nuvem,redes separadas,6,0.9077874732804312,0.9611243449261553,0.8461538461538461,13,10508,calibrado,random_forest,completo,percentil_global,2006.0
+nuvem,mesma rede (5 dobras),6,0.9645011850894201,0.9999486935170594,0.8461538461538461,13,10508,calibrado,random_forest,completo,percentil_global,
+nuvem,redes separadas,7,1.0,1.0,1.0,16,10513,calibrado,random_forest,completo,percentil_global,2007.0
+nuvem,mesma rede (5 dobras),7,1.0,1.0,1.0,16,10513,calibrado,random_forest,completo,percentil_global,
+nuvem,redes separadas,8,0.974537037037037,0.9999434416079253,0.9375,16,10514,calibrado,random_forest,completo,percentil_global,2008.0
+nuvem,mesma rede (5 dobras),8,0.958912037037037,0.9999047437607164,0.875,16,10514,calibrado,random_forest,completo,percentil_global,
+nuvem,redes separadas,9,1.0,1.0,1.0,16,10511,calibrado,random_forest,completo,percentil_global,2009.0
+nuvem,mesma rede (5 dobras),9,0.9901315789473684,0.9999821343496903,0.9375,16,10511,calibrado,random_forest,completo,percentil_global,
+nuvem,redes separadas,10,0.9375951112801979,0.9684285101924176,0.9375,16,10514,calibrado,random_forest,completo,percentil_global,2010.0
+nuvem,mesma rede (5 dobras),10,0.9375951112801979,0.9681695322918652,0.9375,16,10514,calibrado,random_forest,completo,percentil_global,
 nuvem,sem rótulos,1,0.5019220347274645,0.9972527472527473,0.5384615384615384,13,2113,realista,dbscan,completo,original,
 nuvem,sem rótulos,2,0.6263091333331272,0.9981249999999999,0.75,16,2116,realista,dbscan,completo,original,
 nuvem,sem rótulos,3,0.41595483463904515,0.9966666666666667,0.4,10,2110,realista,dbscan,completo,original,
