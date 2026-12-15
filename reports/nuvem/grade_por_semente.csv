@@ -239,6 +239,26 @@ nuvem,redes separadas,9,0.8922244999557734,0.999243687470224,0.8125,16,10511,cal
 nuvem,mesma rede (5 dobras),9,0.8361494267977767,0.9959206765126251,0.8125,16,10511,calibrado,graphsage,tabular,percentil_por_tipo,
 nuvem,redes separadas,10,0.8692720781546086,0.9972435225757287,0.8125,16,10514,calibrado,graphsage,tabular,percentil_por_tipo,2010.0
 nuvem,mesma rede (5 dobras),10,0.9097309007595134,0.9966957991998475,0.875,16,10514,calibrado,graphsage,tabular,percentil_por_tipo,
+nuvem,redes separadas,1,0.8850697802481591,0.9378512573823585,0.875,16,10514,calibrado,graphsage,temporal,percentil_global,2001.0
+nuvem,mesma rede (5 dobras),1,0.842897289157601,0.9403695942084207,0.8125,16,10514,calibrado,graphsage,temporal,percentil_global,
+nuvem,redes separadas,2,0.9791666679084301,0.9999523718803581,0.9375,16,10514,calibrado,graphsage,temporal,percentil_global,2002.0
+nuvem,mesma rede (5 dobras),2,0.9089274171206946,0.9810797294722805,0.8125,16,10514,calibrado,graphsage,temporal,percentil_global,
+nuvem,redes separadas,3,0.8565580915746978,0.922330443894075,0.8125,16,10514,calibrado,graphsage,temporal,percentil_global,2003.0
+nuvem,mesma rede (5 dobras),3,0.8531465470803706,0.9986961802248048,0.8125,16,10514,calibrado,graphsage,temporal,percentil_global,
+nuvem,redes separadas,4,0.8885247958824039,0.9994461648404002,0.75,16,10511,calibrado,graphsage,temporal,percentil_global,2004.0
+nuvem,mesma rede (5 dobras),4,0.7538558277960725,0.9889888041924726,0.6875,16,10511,calibrado,graphsage,temporal,percentil_global,
+nuvem,redes separadas,5,0.9463131166994572,0.9998749761859402,0.875,16,10514,calibrado,graphsage,temporal,percentil_global,2005.0
+nuvem,mesma rede (5 dobras),5,0.901690338331689,0.9997797199466565,0.8125,16,10514,calibrado,graphsage,temporal,percentil_global,
+nuvem,redes separadas,6,0.8259583947178997,0.9989298933558104,0.7692307692307693,13,10508,calibrado,graphsage,temporal,percentil_global,2006.0
+nuvem,mesma rede (5 dobras),6,0.7119613560803345,0.9964965001649136,0.6153846153846154,13,10508,calibrado,graphsage,temporal,percentil_global,
+nuvem,redes separadas,7,0.9665296077728271,0.9999404591788129,0.875,16,10513,calibrado,graphsage,temporal,percentil_global,2007.0
+nuvem,mesma rede (5 dobras),7,0.9145083317417877,0.9997975612079641,0.8125,16,10513,calibrado,graphsage,temporal,percentil_global,
+nuvem,redes separadas,8,0.8700688261305913,0.9759775671556487,0.875,16,10514,calibrado,graphsage,temporal,percentil_global,2008.0
+nuvem,mesma rede (5 dobras),8,0.8078662583919503,0.9549318917889122,0.75,16,10514,calibrado,graphsage,temporal,percentil_global,
+nuvem,redes separadas,9,0.919571946200449,0.9802882324916626,0.875,16,10511,calibrado,graphsage,temporal,percentil_global,2009.0
+nuvem,mesma rede (5 dobras),9,0.8880479939757802,0.9840340638399239,0.875,16,10511,calibrado,graphsage,temporal,percentil_global,
+nuvem,redes separadas,10,0.9389814814785495,0.9960766336445037,0.9375,16,10514,calibrado,graphsage,temporal,percentil_global,2010.0
+nuvem,mesma rede (5 dobras),10,0.8581073574710902,0.9982972947228044,0.8125,16,10514,calibrado,graphsage,temporal,percentil_global,
 nuvem,sem rótulos,1,0.26856829217752204,0.9924688035816346,0.25,16,10514,calibrado,isolation_forest,completo,original,
 nuvem,sem rótulos,2,0.16442712240931304,0.9952371880358164,0.125,16,10514,calibrado,isolation_forest,completo,original,
 nuvem,sem rótulos,3,0.2155428565225499,0.9966660316250714,0.25,16,10514,calibrado,isolation_forest,completo,original,
