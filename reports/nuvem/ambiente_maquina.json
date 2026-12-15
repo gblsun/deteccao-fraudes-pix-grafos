@@ -16,5 +16,5 @@
   "networkx": "3.7",
   "commit": "cb67e470effc7e904909095dee0d4a8f51ab8248",
   "mudancas_nao_commitadas": "não",
-  "scripts_fora_do_repo_sha256": "{\"grade.py\": \"b592ee6cae33\", \"cache.py\": \"473e8edb7bba\", \"juntar.py\": \"a730a68e27b5\"}"
+  "scripts_fora_do_repo_sha256": "{\"grade.py\": \"b592ee6cae33\", \"cache.py\": \"473e8edb7bba\", \"juntar.py\": \"b3a2740f3b76\"}"
 }
