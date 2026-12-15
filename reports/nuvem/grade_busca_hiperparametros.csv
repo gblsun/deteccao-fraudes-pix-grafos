@@ -639,6 +639,14 @@ nuvem,calibrado,random_forest,temporal,percentil_global,"{""max_depth"": 8, ""mi
 nuvem,calibrado,random_forest,temporal,percentil_global,"{""max_depth"": 8, ""min_samples_leaf"": 1, ""max_features"": 0.5}",0.8706106988391159,False
 nuvem,calibrado,random_forest,temporal,percentil_global,"{""max_depth"": 8, ""min_samples_leaf"": 5, ""max_features"": ""sqrt""}",0.8485240835790965,False
 nuvem,calibrado,random_forest,temporal,percentil_global,"{""max_depth"": 8, ""min_samples_leaf"": 5, ""max_features"": 0.5}",0.8485240835790965,False
+nuvem,calibrado,random_forest,temporal,percentil_por_tipo,"{""max_depth"": null, ""min_samples_leaf"": 1, ""max_features"": ""sqrt""}",0.8647442967227138,True
+nuvem,calibrado,random_forest,temporal,percentil_por_tipo,"{""max_depth"": null, ""min_samples_leaf"": 1, ""max_features"": 0.5}",0.8647442967227138,False
+nuvem,calibrado,random_forest,temporal,percentil_por_tipo,"{""max_depth"": null, ""min_samples_leaf"": 5, ""max_features"": ""sqrt""}",0.8532519964468447,False
+nuvem,calibrado,random_forest,temporal,percentil_por_tipo,"{""max_depth"": null, ""min_samples_leaf"": 5, ""max_features"": 0.5}",0.8532519964468447,False
+nuvem,calibrado,random_forest,temporal,percentil_por_tipo,"{""max_depth"": 8, ""min_samples_leaf"": 1, ""max_features"": ""sqrt""}",0.8630660559819731,False
+nuvem,calibrado,random_forest,temporal,percentil_por_tipo,"{""max_depth"": 8, ""min_samples_leaf"": 1, ""max_features"": 0.5}",0.8630660559819731,False
+nuvem,calibrado,random_forest,temporal,percentil_por_tipo,"{""max_depth"": 8, ""min_samples_leaf"": 5, ""max_features"": ""sqrt""}",0.8532519964468447,False
+nuvem,calibrado,random_forest,temporal,percentil_por_tipo,"{""max_depth"": 8, ""min_samples_leaf"": 5, ""max_features"": 0.5}",0.8532519964468447,False
 nuvem,realista,dbscan,completo,original,"{""min_samples"": 3}",0.24227418408939547,False
 nuvem,realista,dbscan,completo,original,"{""min_samples"": 5}",0.31133661989548644,False
 nuvem,realista,dbscan,completo,original,"{""min_samples"": 10}",0.5110595616266479,True

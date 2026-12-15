@@ -1349,6 +1349,13 @@
    ]
   },
   {
+   "caminho": "reports/nuvem/mlflow/LEIA-ME.md",
+   "titulo": "Runs da nuvem para importar no MLflow",
+   "tags": [
+    "resultado"
+   ]
+  },
+  {
    "caminho": "scripts/mapa-dos-scripts.md",
    "titulo": "Scripts",
    "tags": [
@@ -1558,6 +1565,11 @@
    "de": "docs/codigo/diretorios.md",
    "para": "reports/mapa-dos-resultados.md",
    "tipo": "nota"
+  },
+  {
+   "de": "docs/codigo/diretorios.md",
+   "para": "reports/nuvem/README.md",
+   "tipo": "arquivo"
   },
   {
    "de": "docs/codigo/diretorios.md",

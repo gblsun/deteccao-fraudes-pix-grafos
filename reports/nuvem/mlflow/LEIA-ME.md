@@ -1,3 +1,7 @@
+---
+tags: [resultado]
+---
+
 # Runs da nuvem para importar no MLflow
 
 Uma run por rodada (cenário × modelo × atributos × variante) e divisão. `runs/<run_name>.json` traz
