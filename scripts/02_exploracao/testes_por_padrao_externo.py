@@ -18,12 +18,17 @@ centro é quem recebe; as pontas são contas comuns que fizeram um Pix.
 3. **Os modelos acham?** Recall no top-k (k = nº de contas com lavagem) por tipologia e teste
    hipergeométrico contra um sorteio, com os atributos ``completo``.
 
+4. **E no tempo?** As marcas de ciclo e de caminhos paralelos contam o período inteiro. ``TIME_HYPOTHESES``
+   repete as duas exigindo que os Pix estejam em ordem e caibam em 24 horas, a janela de
+   ``padroes_no_tempo.py``, e em 72 horas, porque aqui uma lavagem dura dias. Sai em ``h8_tempo.csv``;
+   ``--so-tempo`` roda só esta parte.
+
 **O recorte importa.** As tentativas de lavagem usam várias moedas. Só com dólar (``amlworld_pix``), a
 maioria fica partida e a forma some; por isso o padrão aqui é ACH e Wire em todas as moedas. As marcas
 usadas são contagens, tempos e razões dentro da conta, que não dependem da moeda. O quanto de cada
 tentativa sobrou sai em ``h8_recorte.csv``.
 
-Saídas em reports/amlworld/results/ (com ``--nome`` no lugar de h8): h8_marcas.csv, h8_nulo.csv,
+Saídas em reports/amlworld/results/ (com ``--nome`` no lugar de h8): h8_marcas.csv, h8_tempo.csv, h8_nulo.csv,
 h8_modelos.csv, h8_contas.csv (nº de contas por tipologia e posição), h8_recorte.csv e h8_meta.json;
 figura reports/amlworld/figures/h8_marcas.png.
 
@@ -55,7 +60,7 @@ from pixfraud.models import DETECTORS  # noqa: E402
 from pixfraud.patterns import cycles_through, parallel_paths  # noqa: E402
 from pixfraud.simulation import load_dataset  # noqa: E402
 from pixfraud.stats import null_model_tests, pattern_tests  # noqa: E402
-from pixfraud.temporal import temporal_features  # noqa: E402
+from pixfraud.temporal import money_returns, temporal_features, windowed_parallel_paths  # noqa: E402
 from pixfraud.visualization import INK, INK_SECONDARY, SURFACE  # noqa: E402
 
 CYCLE_MAX_LEN = 5  # o mesmo de testes_por_padrao.py
@@ -74,6 +79,13 @@ HYPOTHESES = {
     ("stack", "meio"): PASSES,
     ("random", "meio"): PASSES,
 }
+TIME_WINDOWS = ["24h", "72h"]
+# (tipologia, posição) -> marca no período inteiro e a mesma marca no tempo
+TIME_HYPOTHESES = {
+    ("cycle", "meio"): ("ciclos_curtos", "voltas"),
+    ("scatter_gather", "origem"): ("caminhos_paralelos", "paralelos"),
+    ("stack", "origem"): ("caminhos_paralelos", "paralelos"),
+}
 DEGREE = {"in_degree", "out_degree", "max_daily_in_degree"}
 MODELS = ["isolation_forest", "pca", "ecod", "knn", "dbscan"]
 
@@ -88,6 +100,7 @@ def main() -> None:
     parser.add_argument("--vizinhas", type=int, default=5, help="legítimas de mesmo grau por conta do padrão")
     parser.add_argument("--amostras-nulas", type=int, default=50)
     parser.add_argument("--modelos", nargs="*", default=MODELS, choices=sorted(DETECTORS), help="vazio = pular")
+    parser.add_argument("--so-tempo", action="store_true", help="só as marcas em 24 e 72 horas (parte 4)")
     parser.add_argument("--semente", type=int, default=42)
     parser.add_argument("--nome", default="h8", help="prefixo dos arquivos de saída")
     parser.add_argument("--saida", default="reports/amlworld")
@@ -105,6 +118,12 @@ def main() -> None:
     results, figures = Path(args.saida) / "results", Path(args.saida) / "figures"
     results.mkdir(parents=True, exist_ok=True)
     figures.mkdir(parents=True, exist_ok=True)
+    timed = _time_marks(accounts, tx, graph, labels, members, args)
+    timed.to_csv(results / f"{args.nome}_tempo.csv", index=False)
+    print(timed[["referencia", "padrao", "atributo", "n padrão", "mediana padrão", "mediana referência",
+                 "delta de Cliff", "p ajustado (Holm)"]].round(4).to_string(index=False), flush=True)
+    if args.so_tempo:
+        return
     (members.groupby(["typology", "padrao"])["account_id"].nunique().rename("contas").reset_index()
      .to_csv(results / f"{args.nome}_contas.csv", index=False))
 
@@ -147,17 +166,7 @@ def _marks(accounts, tx, graph, labels, members, args) -> pd.DataFrame:
     features["in_degree"] = pd.Series(dict(graph.in_degree()))
     features["out_degree"] = pd.Series(dict(graph.out_degree()))
     features = features.fillna(0.0)
-    rng = np.random.default_rng(args.semente)
-    legit = labels.index[~labels]
-    sample = pd.Index(rng.choice(legit, size=min(args.amostra_legitimas, len(legit)), replace=False))
-    degrees = np.log1p(features[["in_degree", "out_degree"]].to_numpy(float))
-    where = features.index.get_indexer(legit)
-    # o ruído mínimo sorteia entre as legítimas de grau idêntico, em vez de repetir sempre as primeiras
-    tree = cKDTree(degrees[where] + rng.normal(0, 1e-6, (len(where), 2)))
-    twins = {}
-    for pattern, ids in members.groupby("padrao")["account_id"]:
-        _, nearest = tree.query(degrees[features.index.get_indexer(ids)], k=args.vizinhas)
-        twins[pattern] = pd.Index(legit[np.unique(nearest)])
+    sample, twins = _references(features, labels, members, args)
     nodes = sample.union(pd.Index(members["account_id"].unique()))
     for ids in twins.values():
         nodes = nodes.union(ids)
@@ -175,6 +184,46 @@ def _marks(accounts, tx, graph, labels, members, args) -> pd.DataFrame:
             tests.append(pattern_tests(table, members, pd.Series(True, index=twins[pattern]),
                                        {pattern: beyond_degree}).assign(referencia="mesmo_grau"))
     return pd.concat(tests, ignore_index=True)
+
+
+def _time_marks(accounts, tx, graph, labels, members, args) -> pd.DataFrame:
+    """Ciclo e caminhos paralelos no período inteiro e nas janelas de ``TIME_WINDOWS``, contra as duas referências."""
+    features = pd.DataFrame({"in_degree": dict(graph.in_degree()), "out_degree": dict(graph.out_degree())})
+    features = features.reindex(accounts["account_id"]).fillna(0.0)
+    sample, twins = _references(features, labels, members, args)
+    tests = []
+    for (typology, position), (whole, timed) in TIME_HYPOTHESES.items():
+        pattern = f"{typology}/{position}"
+        if pattern not in twins:
+            continue
+        nodes = sample.union(twins[pattern]).union(pd.Index(members.loc[members["padrao"] == pattern, "account_id"]))
+        cycle = whole == "ciclos_curtos"
+        table = pd.DataFrame(index=nodes)
+        table[whole] = cycles_through(graph, nodes, CYCLE_MAX_LEN) if cycle else parallel_paths(graph, nodes)
+        for window in TIME_WINDOWS:
+            table[f"{timed}_{window}"] = (money_returns(tx, nodes, window, CYCLE_MAX_LEN) if cycle
+                                          else windowed_parallel_paths(tx, nodes, window))
+        hypotheses = {pattern: [(column, "maior") for column in table]}
+        for reference, ids in (("legitimas", sample), ("mesmo_grau", twins[pattern])):
+            tests.append(pattern_tests(table, members, pd.Series(True, index=ids), hypotheses)
+                         .assign(referencia=reference))
+    return pd.concat(tests, ignore_index=True)
+
+
+def _references(features, labels, members, args) -> tuple[pd.Index, dict[str, pd.Index]]:
+    """Uma amostra das legítimas e, para cada padrão, as legítimas de grau de entrada e de saída mais parecido."""
+    rng = np.random.default_rng(args.semente)
+    legit = labels.index[~labels]
+    sample = pd.Index(rng.choice(legit, size=min(args.amostra_legitimas, len(legit)), replace=False))
+    degrees = np.log1p(features[["in_degree", "out_degree"]].to_numpy(float))
+    where = features.index.get_indexer(legit)
+    # o ruído mínimo sorteia entre as legítimas de grau idêntico, em vez de repetir sempre as primeiras
+    tree = cKDTree(degrees[where] + rng.normal(0, 1e-6, (len(where), 2)))
+    twins = {}
+    for pattern, ids in members.groupby("padrao")["account_id"]:
+        _, nearest = tree.query(degrees[features.index.get_indexer(ids)], k=args.vizinhas)
+        twins[pattern] = pd.Index(legit[np.unique(nearest)])
+    return sample, twins
 
 
 def _null(graph, members, args) -> pd.DataFrame:

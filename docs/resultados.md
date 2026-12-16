@@ -647,7 +647,8 @@ uma janela estão envolvidas em lavagem
 
 * **Com o DBSCAN, o grafo supera o tabular nas 4 janelas** (+0,032 de AP, quase o dobro).
 * **Com o Isolation Forest, empata**: −0,003 de AP, e o grafo vence em 2 das 4 janelas.
-* **Com 4 janelas, o teste pareado não pode dar significativo**: o menor p possível é 0,125
+* **Com 4 janelas, o teste pareado não pode dar significativo**: o menor p possível é 0,125. As janelas
+  de 1 dia, abaixo, resolvem isso
   ([`amlworld_pix_moedas_comparacoes.csv`](../reports/amlworld/results/amlworld_pix_moedas_comparacoes.csv)).
 * **O conjunto temporal, o melhor no nosso `calibrado`, é o pior aqui.** Combina com o que os testes por
   padrão mostram abaixo: nesta lavagem, o dinheiro não sai depressa.
@@ -662,6 +663,22 @@ sobe em todos os conjuntos da tabela. **Uma conclusão mudou:** antes o grafo ve
 detectores; agora só com o DBSCAN. No Isolation Forest, quem mais ganhou foi o tabular (de 0,029 para
 0,056).
 
+**Com janelas de 1 dia, o grafo vence o tabular nas 10 janelas, com os dois detectores.** São 10
+repetições em vez de 4, e a diferença passa a ser significativa (Wilcoxon pareado, p de Holm 0,02 em
+todas as linhas). O preço é a AP, que cai; uma explicação provável é que num dia só se vê um pedaço de cada lavagem, que
+lá costuma durar cerca de 3 dias. A melhor
+combinação (`grafo_avancado`, DBSCAN) fica em 0,030, 3,6 vezes o acaso, com 0,8% das contas envolvidas em
+lavagem.
+
+| Recorte de 1 dia | Isolation Forest: tabular → grafo | DBSCAN: tabular → grafo |
+|---|:---:|:---:|
+| todas as moedas ([`amlworld_pix_moedas_1dia_comparacoes.csv`](../reports/amlworld/results/amlworld_pix_moedas_1dia_comparacoes.csv)) | 0,020 → 0,029 (10 de 10) | 0,019 → 0,026 (10 de 10) |
+| só dólar ([`amlworld_pix_1dia_comparacoes.csv`](../reports/amlworld/results/amlworld_pix_1dia_comparacoes.csv)) | 0,013 → 0,024 (10 de 10) | 0,014 → 0,017 (10 de 10) |
+
+As 10 janelas são dias seguidos da mesma rede, com contas em comum, então não são tão independentes
+quanto 10 redes sorteadas. O empate do Isolation Forest em 3 dias continua valendo para aquele tamanho de
+janela, e não testamos por quê.
+
 A distância para o sintético (AP de 0,5 a 0,8) tem explicações plausíveis, não testadas: o AMLworld
 trata de lavagem, e não de golpes contra vítimas; as contas de lavagem têm bastante movimento comum; e
 o rótulo marca como suspeita toda conta que tocou uma transação de lavagem.
@@ -673,7 +690,7 @@ se sustenta fora do nosso gerador:
 
 * **Atravessar dinheiro é marca de lavagem; repassar rápido, não.** Contra contas legítimas com o
   mesmo nº de parceiros, quem está no meio da lavagem repassa uma fração maior do que recebe
-  (delta de Cliff de +0,32 a +0,35 em 4 das 5 tipologias). Já o tempo de permanência do dinheiro
+  (delta de Cliff de +0,55 a +0,59 em 4 das 5 tipologias). Já o tempo de permanência do dinheiro
   não separa (de −0,33 a +0,01): no espalha-e-junta, o dinheiro fica ~2 dias, mais que nas
   legítimas. No sintético, esse tempo é o sinal mais forte, **porque nós o pusemos lá**.
 * **Caminhos paralelos denunciam a origem do espalha-e-junta** quase sem erro (delta +0,99 contra
@@ -681,9 +698,9 @@ se sustenta fora do nosso gerador:
 * **Forma é marca do grupo, não da conta**, como no sintético: os ciclos curtos são muito mais
   comuns que no acaso, mas uma conta de um ciclo não tem mais ciclos que uma legítima de mesmo
   grau (−0,01).
-* **Os modelos acham de 7% a 55% de cada tipologia**, contra 2,2% num sorteio. O kNN e o PCA
-  acham metade dos ciclos (55% e 51%) e 45% do espalha-e-junta. Bipartido (no máximo 14%) e pilha
-  (19%) são os que mais escapam. Com o recorte em dólar, o PCA achava 16% dos ciclos, e não 51%.
+* **Os modelos acham de 7% a 57% de cada tipologia**, contra 2,2% num sorteio. PCA, kNN e DBSCAN
+  acham mais da metade dos ciclos (54% a 57%) e 43% a 46% do espalha-e-junta. Bipartido (no máximo
+  14%) e pilha (19%) são os que mais escapam.
 
 Detalhes, tabela e ressalvas em [testes por padrão](testes-por-padrao.md).
 
@@ -1036,5 +1053,5 @@ No gerador padrão a coletora só recebe. Com o parâmetro, ela repassa ~90% do 
     feito em 13/12/2026 (seções 2.9 e 2.10). Falta confirmar em sementes novas a padronização dos
     atributos por tipo com DBSCAN e dar variedade aos comércios do gerador, que hoje são
     parecidos demais entre si.
-11. AMLworld: ~~refazer a tabela da seção 8 com todas as moedas~~, feito em 14/12/2026. Falta repetir em
-    janelas de 1 dia, para o teste pareado poder dar significativo.
+11. AMLworld: ~~refazer a tabela da seção 8 com todas as moedas e repetir em janelas de 1 dia~~, feito
+    em 14/12/2026.

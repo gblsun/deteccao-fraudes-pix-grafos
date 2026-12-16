@@ -12,6 +12,7 @@ from pixfraud.graph import graph_from_edges  # noqa: E402
 from pixfraud.patterns import (  # noqa: E402
     PATTERN_SCENARIOS,
     PATTERNS,
+    _walk_cycles,
     chain,
     cycle,
     cycles_through,
@@ -103,3 +104,11 @@ def test_pattern_members_reads_the_scenarios():
     roles = members.groupby("padrao")["role"].agg(set)
     assert roles["golpe"] == {"laranja"} and roles["saida"] == {"coletor"}
     assert isinstance(members, pd.DataFrame) and not members.duplicated().any()
+
+
+@pytest.mark.parametrize("seed", range(6))
+def test_fast_cycle_count_matches_the_walk(seed):
+    graph = nx.gnp_random_graph(13, 0.15 + 0.06 * seed, seed=seed, directed=True)
+    graph.add_edge(0, 0)  # laço não conta
+    for max_len in (3, 4, 5):
+        assert cycles_through(graph, graph, max_len).tolist() == _walk_cycles(graph, graph, max_len).tolist()

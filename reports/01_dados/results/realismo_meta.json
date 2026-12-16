@@ -1,13 +1,13 @@
 {
-  "gerado_em": "2026-10-12T01:35:13",
-  "commit": "9fa5497d056d1b32b4cc0f11b2c8eaae81152ce7",
+  "gerado_em": "2026-12-14T16:12:58",
+  "commit": "10d63b0373bdf6949301a417611461d966319d7c",
   "alteracoes_nao_commitadas": true,
-  "python": "3.14.6",
+  "python": "3.14.7",
   "pacotes": {
-    "numpy": "2.5.3",
-    "pandas": "3.0.6",
-    "networkx": "3.6.1",
-    "scikit-learn": "1.8.0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "networkx": "3.7",
+    "scikit-learn": "1.9.1",
     "scipy": "1.18.1"
   },
   "configuracao": {
@@ -44,6 +44,8 @@
       "p_organizer": 0.0,
       "p_fast_forwarder": 0.0,
       "p_recruited_mule": 0.0,
+      "p_company_fraud_account": 0.0,
+      "front_company_sales": 0,
       "collector_cashout": false,
       "cashout_delay_min": 180,
       "collector_payouts": 0,
@@ -165,6 +167,64 @@
         "bipartido"
       ],
       "p_contested": 0.6
+    },
+    "empresas_reais": {
+      "fraud_hours": "comercial",
+      "p_new_fraud_account": 0.0,
+      "quiet_fraction": 0.3,
+      "n_people": 10000,
+      "n_merchants": 500,
+      "n_rings": 2,
+      "p_merchant": 0.4945,
+      "amount_mu": 4.9335,
+      "merchant_amount_mu": 4.1277,
+      "fraud_amount_shift": 2.57,
+      "calendar": "semanal",
+      "employees_per_merchant": 4,
+      "supplier_tx_per_week": 2.85,
+      "p_organizer": 0.02,
+      "p_fast_forwarder": 0.05,
+      "p_recruited_mule": 0.5,
+      "collector_cashout": true,
+      "laundering_typologies": [
+        "cadeia",
+        "espalha_junta",
+        "ciclo",
+        "bipartido"
+      ],
+      "p_contested": 0.6,
+      "supplier_amount_mean": 5585,
+      "company_payouts_per_week": 6.42,
+      "company_payout_mean": 247
+    },
+    "pix_real": {
+      "fraud_hours": "comercial",
+      "p_new_fraud_account": 0.0,
+      "quiet_fraction": 0.3,
+      "n_people": 90000,
+      "n_merchants": 4500,
+      "n_rings": 2,
+      "p_merchant": 0.4945,
+      "amount_mu": 4.9335,
+      "merchant_amount_mu": 4.1277,
+      "fraud_amount_shift": 2.57,
+      "calendar": "semanal",
+      "employees_per_merchant": 4,
+      "supplier_tx_per_week": 2.85,
+      "p_organizer": 0.02,
+      "p_fast_forwarder": 0.05,
+      "p_recruited_mule": 0.5,
+      "collector_cashout": true,
+      "laundering_typologies": [
+        "cadeia",
+        "espalha_junta",
+        "ciclo",
+        "bipartido"
+      ],
+      "p_contested": 0.6,
+      "supplier_amount_mean": 5585,
+      "company_payouts_per_week": 6.42,
+      "company_payout_mean": 247
     }
   },
   "sementes": [
@@ -177,15 +237,40 @@
     7,
     8,
     9,
-    10
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30
   ],
   "tolerancia": 0.2,
+  "margem": 0.1,
   "bcb": {
     "fracao_p2b": 0.4868105087485471,
     "ticket_p2p": 257.18881779974294,
     "ticket_p2b": 114.24407265824696,
-    "golpes_100mil": 4.77809090909091,
-    "valor_golpe": 2276.938630363793
+    "fracao_pj_pagadora": 0.12807899332010322,
+    "fracao_pj_para_pf": 0.7244344895335535,
+    "ticket_pj_para_pf": 562.6695561716203,
+    "ticket_pj_para_pj": 5585.24953476562,
+    "golpes_100mil": 4.8323,
+    "valor_golpe": 2292.0628368376065
   },
-  "duracao_s": 783
+  "duracao_s": 1440
 }

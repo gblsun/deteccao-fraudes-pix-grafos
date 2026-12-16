@@ -68,6 +68,7 @@ Uma nota por módulo do pacote `pixfraud`, por pasta de scripts e por diretório
 | [`pixfraud.network`](pixfraud.network.md) | Que tipo de rede é a do Pix? Lei de potência, componente gigante e passeios aleatórios. |
 | [`pixfraud.online`](pixfraud.online.md) | Detecção ao longo do tempo: a conta foi sinalizada a tempo de bloquear o dinheiro? |
 | [`pixfraud.patterns`](pixfraud.patterns.md) | Padrões de fraude como pequenos grafos, para estudo e para injetar em redes maiores. |
+| [`pixfraud.run_export`](pixfraud.run_export.md) | Exporta as execuções de um estudo para um arquivo, que depois é importado no MLflow. |
 | [`pixfraud.simulation`](pixfraud.simulation.md) | Gerador de um dataset sintético de transações PIX com cenários de fraude. |
 | [`pixfraud.stats`](pixfraud.stats.md) | Inferência estatística para a pesquisa. |
 | [`pixfraud.temporal`](pixfraud.temporal.md) | Grafos temporais: caminhos que respeitam a ordem cronológica dos Pix. |

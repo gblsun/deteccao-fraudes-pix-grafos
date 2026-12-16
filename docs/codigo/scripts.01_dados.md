@@ -157,7 +157,9 @@ docs/plano-de-testes-estatisticos.md):
   média do gerador em `--sementes` redes de cada cenário, com IC 95% t, e
   compara com o valor do BCB: o BCB cai no IC? o erro relativo fica dentro de
   `--tolerancia`? Como o BCB só publica agregados, não há distribuição para
-  um teste de aderência (KS); o IC entre sementes é o teste possível.
+  um teste de aderência (KS); o IC entre sementes é o teste possível. O teste
+  de equivalência (`stats.equivalence_test`) diz se a diferença cabe em
+  `--margem`: com redes bastantes, o IC exclui até uma diferença de 1%.
 * **A estrutura é diferente do acaso?** Reciprocidade e transitividade da rede
   contra grafos aleatórios com os mesmos graus (`stats.null_model_test`):
   se a rede sintética tem mais ciclos e triângulos que o acaso, os atributos de
@@ -176,7 +178,9 @@ Saídas em reports/01_dados/results/:
 
 Uso:
     python scripts/01_dados/validar_realismo.py
-    python scripts/01_dados/validar_realismo.py --cenarios calibrado aleatorio --sementes 20
+    python scripts/01_dados/validar_realismo.py --arquivo-cenarios configs/cenarios_pix_real.yaml \
+        --cenarios calibrado aleatorio empresas_reais pix_real \
+        --cenarios-nulos calibrado aleatorio empresas_reais --sementes 30
 
 **Opções de linha de comando**
 
@@ -187,6 +191,8 @@ Uso:
 | `--cenarios` | `['calibrado', 'aleatorio']` |  |
 | `--sementes` | `10` |  |
 | `--tolerancia` | `0.2` | erro relativo aceito (0,2 = 20%) |
+| `--margem` | `0.1` | margem do teste de equivalência (0,1 = 10%) |
+| `--cenarios-nulos` | — | cenários com modelo nulo (padrão: todos) |
 | `--amostras-nulas` | `50` | grafos aleatórios do modelo nulo |
 | `--bcb` | `'data/bcb'` |  |
 | `--saida` | `'reports/01_dados'` |  |
@@ -196,4 +202,4 @@ Uso:
 - `def main() -> None`: Ponto de entrada: lê os argumentos da linha de comando e roda o script (ver a docstring do módulo).
 - `def bcb_reference(folder: Path) -> dict[str, float]`: As mesmas estatísticas, nos dados abertos do Pix (só agregados, sem dado pessoal).
 - `def synthetic_statistics(accounts: pd.DataFrame, tx: pd.DataFrame) -> dict[str, float]`: As estatísticas do BCB calculadas numa rede sintética.
-- `def compare_with_reference(runs: pd.DataFrame, reference: dict[str, float], tolerance: float) -> pd.DataFrame`: Para cada (cenário, estatística): média do gerador, IC 95% t, valor do BCB e erro relativo.
+- `def compare_with_reference(runs: pd.DataFrame, reference: dict[str, float], tolerance: float, margin: float=0.1) -> pd.DataFrame`: Por (cenário, estatística): média do gerador, IC 95% t, valor do BCB, erro relativo e equivalência (TOST).

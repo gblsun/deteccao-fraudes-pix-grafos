@@ -71,20 +71,20 @@ porque uma conta legítima típica tem um parceiro só. Delta de Cliff, positivo
 | Tipologia e posição | Marca prevista | × legítimas | × mesmo grau |
 |---|---|:---:|:---:|
 | espalha-e-junta, origem | caminhos paralelos | +1,00 | **+0,99** |
-| espalha-e-junta, meio | atravessa | +0,88 | **+0,32** |
+| espalha-e-junta, meio | atravessa | +0,93 | **+0,59** |
 | espalha-e-junta, meio | fica pouco tempo | +0,75 | −0,33 |
-| ciclo | atravessa | +0,89 | **+0,35** |
+| ciclo | atravessa | +0,93 | **+0,55** |
 | ciclo | fica pouco tempo | +0,75 | −0,03 |
 | ciclo | ciclos curtos | +0,31 | −0,01 |
 | pilha, origem | caminhos paralelos | +0,77 | **+0,22** |
-| pilha, meio | atravessa | +0,87 | **+0,33** |
+| pilha, meio | atravessa | +0,92 | **+0,58** |
 | pilha, meio | fica pouco tempo | +0,83 | −0,21 |
-| aleatório, meio | atravessa | +0,88 | **+0,32** |
+| aleatório, meio | atravessa | +0,93 | **+0,56** |
 | aleatório, meio | fica pouco tempo | +0,86 | −0,05 |
-| junta-e-espalha, centro | atravessa | +0,85 | +0,07 |
+| junta-e-espalha, centro | atravessa | +0,87 | +0,18 |
 | junta-e-espalha, centro | fica pouco tempo | +0,84 | +0,01 |
 
-*Em negrito, p de Holm < 0,001 contra as de mesmo grau; as outras dessa coluna têm p ≥ 0,47. Contra
+*Em negrito, p de Holm < 0,001 contra as de mesmo grau; as outras dessa coluna têm p ≥ 0,06. Contra
 as legítimas sorteadas, todas têm p < 0,001. Leques e bipartidos só têm hipóteses de grau, todas
 confirmadas contra as sorteadas (+0,54 a +0,99). Fonte:
 [`h8_marcas.csv`](../reports/amlworld/results/h8_marcas.csv).*
@@ -101,24 +101,26 @@ confirmadas contra as sorteadas (+0,54 a +0,99). Fonte:
   grau ([`h8_nulo.csv`](../reports/amlworld/results/h8_nulo.csv)).
 - **Os modelos** (atributos `completo`, k = 5618 contas; um sorteio acharia 2,2% de cada tipologia):
 
-  | Tipologia | kNN | PCA | ECOD | Isolation Forest |
-  |---|:---:|:---:|:---:|:---:|
-  | ciclo | **55%** | 51% | 28% | 18% |
-  | espalha-e-junta | 44% | **45%** | 25% | 19% |
-  | aleatório | 33% | **35%** | 24% | 15% |
-  | leque de saída | 30% | **32%** | 16% | 13% |
-  | junta-e-espalha | **28%** | 25% | 13% | 10% |
-  | leque de entrada | 25% | **25%** | 17% | 14% |
-  | pilha | **19%** | 18% | 13% | 7% |
-  | bipartido | 13% | **14%** | 8% | 8% |
+  | Tipologia | PCA | kNN | DBSCAN | ECOD | Isolation Forest |
+  |---|:---:|:---:|:---:|:---:|:---:|
+  | ciclo | **57%** | 55% | 54% | 27% | 19% |
+  | espalha-e-junta | **46%** | 43% | 44% | 25% | 20% |
+  | aleatório | **40%** | 35% | 32% | 25% | 19% |
+  | leque de saída | **31%** | 31% | 29% | 18% | 13% |
+  | junta-e-espalha | 25% | **28%** | 28% | 15% | 11% |
+  | leque de entrada | 25% | **26%** | 24% | 18% | 16% |
+  | pilha | 19% | **19%** | 18% | 14% | 8% |
+  | bipartido | **14%** | **14%** | 13% | 9% | 7% |
 
-  Fonte: [`h8_modelos.csv`](../reports/amlworld/results/h8_modelos.csv). O DBSCAN ficou de fora
-  por engano: achávamos que não caberia na memória. Entra na próxima rodada.
+  Fonte: [`h8_modelos.csv`](../reports/amlworld/results/h8_modelos.csv).
+- **O que mudou em 14/12/2026:** os valores passaram a entrar convertidos para dólar, e não mais somados
+  entre moedas. A marca "atravessa" ficou bem mais forte (de +0,32 a +0,35 para +0,55 a +0,59), porque
+  antes um repasse em outra moeda parecia perda ou sobra de dinheiro. O DBSCAN, que faltava, acompanha o
+  kNN e o PCA. Nenhuma conclusão mudou.
 
 **Ressalvas**: é uma rede só, sem repetição. As contas de uma mesma tentativa não são
 independentes, então os p-valores saem menores do que deveriam; o tamanho do efeito é mais confiável.
-O teste conta ciclos de até 5 contas, e 21 das 54 tentativas de ciclo são maiores. Os valores de
-moedas diferentes entram somados nos atributos dos modelos; as marcas testadas não dependem da moeda.
+O teste conta ciclos de até 5 contas, e 21 das 54 tentativas de ciclo são maiores.
 
 ## Próximos passos
 
@@ -129,5 +131,4 @@ moedas diferentes entram somados nos atributos dos modelos; as marcas testadas n
 - ~~Repetir H8 no AMLworld~~: feito em 13/12/2026 (seção acima).
 - No AMLworld, testar ciclos de mais de 5 contas. ~~Refazer a avaliação da seção 8 dos
   [resultados](resultados.md) com todas as moedas~~: feito em 14/12/2026.
-- Refazer a tabela dos modelos acima com os valores convertidos para dólar e com o DBSCAN, que cabe na
-  memória (o escore dele é só a distância ao 10º vizinho).
+- ~~Refazer a tabela dos modelos acima com os valores em dólar e com o DBSCAN~~: feito em 14/12/2026.

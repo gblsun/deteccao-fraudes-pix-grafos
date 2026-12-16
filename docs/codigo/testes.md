@@ -137,6 +137,7 @@ Testes de `pixfraud.experiment`: várias sementes e leitura dos cenários.
 - `test_run_seeds_can_run_only_some_detectors`
 - `test_comparisons_use_known_feature_sets`
 - `test_repository_scenarios_are_valid`
+- `test_pix_real_scenarios_start_from_the_published_ones`
 - `test_load_scenarios_rejects_unknown_parameter`
 - `test_save_metadata`
 - `test_feature_ablation_finds_the_informative_feature`
@@ -276,6 +277,7 @@ Testes de `pixfraud.patterns`: formato dos padrões de fraude e injeção num gr
 - `test_cycles_through_skips_reciprocal_pairs`
 - `test_parallel_paths_finds_scatter_gather`
 - `test_pattern_members_reads_the_scenarios`
+- `test_fast_cycle_count_matches_the_walk`
 
 ## [`test_pipeline.py`](../../tests/test_pipeline.py)
 
@@ -316,6 +318,8 @@ Testes de fumaça dos scripts de avaliação, num dataset minúsculo.
 - `test_avaliar_janelas_de_1h`
 - `test_auditar_papeis`
 - `test_gerar_dataset_com_estrutura_aleatoria`
+- `test_comparar_dataset_realista`
+- `test_padroes_no_tempo`
 
 ## [`test_simulation.py`](../../tests/test_simulation.py)
 
@@ -353,6 +357,7 @@ Testes de `pixfraud.simulation`: reprodutibilidade, rótulos e parâmetros de re
 - `test_random_structure_varies_with_the_seed`
 - `test_company_fraud_accounts_only_change_the_type`
 - `test_front_companies_receive_ordinary_customers`
+- `test_company_payouts_change_nothing_else`
 
 ## [`test_stats.py`](../../tests/test_stats.py)
 
@@ -374,6 +379,7 @@ Dunn, Friedman e testes contra o acaso.
 - `test_permutation_and_hypergeometric_tests_against_chance`
 - `test_null_model_keeps_account_names`
 - `test_pattern_tests_one_sided_with_holm_per_pattern`
+- `test_equivalence_confirms_small_differences_and_not_large_or_noisy_ones`
 
 ## [`test_temporal.py`](../../tests/test_temporal.py)
 
@@ -384,6 +390,9 @@ Testes de `pixfraud.temporal`: caminhos que respeitam a ordem dos Pix.
 - `test_trail_with_max_delay_and_hops`
 - `test_dwell_time_and_windows`
 - `test_temporal_features`
+- `test_money_returns_needs_order_window_and_three_accounts`
+- `test_windowed_parallel_paths_counts_middle_accounts_in_time`
+- `test_strangers_then_out_needs_new_payers_and_a_quick_exit`
 
 ## [`test_tuning.py`](../../tests/test_tuning.py)
 

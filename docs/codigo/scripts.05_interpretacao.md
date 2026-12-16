@@ -98,6 +98,8 @@ Saídas em reports/05_interpretacao/results/:
     calibrado_meta.json         como o resultado foi gerado
 e as figuras calibrado_fila.png e calibrado_mudancas.png em reports/05_interpretacao/figures/.
 
+Cada rede pronta fica em <saida>/logs/ até o fim: rodar de novo depois de uma queda retoma dali.
+
 Uso:
     python scripts/05_interpretacao/investigar_calibrado.py --sementes 30 --processos 8
 

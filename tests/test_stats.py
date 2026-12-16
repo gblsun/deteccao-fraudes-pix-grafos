@@ -15,6 +15,7 @@ from pixfraud.stats import (
     contingency_test,
     dunn_posthoc,
     effect_size_label,
+    equivalence_test,
     friedman_models,
     holm_correction,
     kruskal_groups,
@@ -208,3 +209,12 @@ def test_pattern_tests_one_sided_with_holm_per_pattern():
     assert table.loc[("b", "alto"), "p ajustado (Holm)"] > 0.05
     with pytest.raises(ValueError):
         pattern_tests(features, members, reference, {"a": [("alto", "acima")]})
+
+
+def test_equivalence_confirms_small_differences_and_not_large_or_noisy_ones():
+    close = np.array([100.9, 101.0, 101.1, 101.0, 100.95])
+    assert stats.ttest_1samp(close, 100).pvalue < 0.05  # o teste comum rejeita uma diferença de 1%
+    assert equivalence_test(close, 100)["equivalente"]
+    assert not equivalence_test(close, 100, margin=0.005)["equivalente"]
+    assert not equivalence_test(close * 1.2, 100)["equivalente"]
+    assert not equivalence_test([60, 140, 80, 120], 100)["equivalente"]  # média certa, dados de menos

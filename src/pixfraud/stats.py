@@ -289,6 +289,22 @@ def null_model_tests(
     return results
 
 
+def equivalence_test(values, reference: float, margin: float = 0.1) -> dict[str, float | bool]:
+    """A média de ``values`` é igual a ``reference``, a menos de ``margin`` (fração dela)? Dois testes t (TOST).
+
+    Um teste comum só pode rejeitar a igualdade, e com redes bastantes rejeita qualquer diferença, por menor
+    que seja. Aqui a H0 é o contrário, "a diferença passa da margem", e rejeitá-la **confirma** a
+    equivalência. Vale quando o IC 90% cabe inteiro dentro da margem (Schuirmann, 1987).
+    """
+    values = np.asarray(values, dtype=float)
+    low, high = sorted((reference * (1 - margin), reference * (1 + margin)))
+    p = max(stats.ttest_1samp(values, low, alternative="greater").pvalue,
+            stats.ttest_1samp(values, high, alternative="less").pvalue)
+    half = stats.t.ppf(0.95, len(values) - 1) * values.std(ddof=1) / np.sqrt(len(values))
+    return {"média": float(values.mean()), "ic90_inferior": float(values.mean() - half),
+            "ic90_superior": float(values.mean() + half), "p TOST": float(p), "equivalente": bool(p < 0.05)}
+
+
 def _z_score(observed: float, mean: float, std: float) -> float:
     """Escore z; com o nulo constante, 0 se o observado é igual a ele e ±infinito se não."""
     if std > 0:

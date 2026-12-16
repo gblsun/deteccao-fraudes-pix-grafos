@@ -37,6 +37,8 @@ Saídas em reports/05_interpretacao/results/:
     calibrado_meta.json         como o resultado foi gerado
 e as figuras calibrado_fila.png e calibrado_mudancas.png em reports/05_interpretacao/figures/.
 
+Cada rede pronta fica em <saida>/logs/ até o fim: rodar de novo depois de uma queda retoma dali.
+
 Uso:
     python scripts/05_interpretacao/investigar_calibrado.py --sementes 30 --processos 8
 """
@@ -61,7 +63,7 @@ from pixfraud.experiment import (  # noqa: E402
     load_experiment_config,
     load_scenarios,
     prepare,
-    process_pool,
+    run_resumable,
     save_metadata,
     seeded_models,
 )
@@ -113,11 +115,11 @@ def main() -> None:
     jobs = [(name, with_overrides(base, overrides), config, seed, args.taxa)
             for name, overrides in scenarios.items() for seed in range(1, args.sementes + 1)]
     runs, queues = [], []
-    with process_pool(args.processos) as pool:
-        for job, (run, queue) in zip(jobs, pool.map(_one_network, *zip(*jobs)), strict=True):
-            runs += run
-            queues += queue
-            print(f"{job[0]}: semente {job[3]}/{args.sementes} concluída", flush=True)
+    done = run_resumable(_one_network, jobs, Path(args.saida) / "logs" / "calibrado", args.processos)
+    for job, (run, queue) in zip(jobs, done, strict=True):
+        runs += run
+        queues += queue
+        print(f"{job[0]}: semente {job[3]}/{args.sementes} concluída", flush=True)
     runs, queues = pd.DataFrame(runs), pd.DataFrame(queues)
 
     by = ["cenario", "variante"]

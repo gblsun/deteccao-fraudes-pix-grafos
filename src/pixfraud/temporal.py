@@ -8,7 +8,11 @@ funções trabalham direto sobre a tabela de transações (colunas ``sender``,
 
 from __future__ import annotations
 
+from bisect import bisect_right
+from collections.abc import Iterable
+
 import networkx as nx
+import numpy as np
 import pandas as pd
 
 from pixfraud.graph import build_graph
@@ -142,6 +146,103 @@ def temporal_features(transactions: pd.DataFrame, accounts: pd.DataFrame, freq: 
     df["dwell_time_min"] = dwell_time(transactions).reindex(df.index).fillna(span)
     df["max_daily_in_degree"] = windows.max().reindex(df.index).fillna(0)
     return df
+
+
+def money_returns(transactions: pd.DataFrame, accounts: Iterable, window: str = "24h", max_len: int = 5) -> pd.Series:
+    """Quantos Pix enviados por cada conta voltam a ela por um ciclo de 3 a ``max_len`` contas dentro de ``window``.
+
+    É a versão no tempo de ``patterns.cycles_through``: ali basta os Pix existirem em algum dia do mês; aqui
+    cada um precisa acontecer depois do anterior, e a volta se fecha em ``window``. A devolução direta (A paga
+    B, B paga A) não conta. O caminho mais cedo até cada conta basta: um caminho que passa duas vezes pela
+    mesma conta sempre pode ser encurtado.
+    """
+    sent, span = _sent_by(transactions), pd.Timedelta(window).value
+    returns = {}
+    for account in accounts:
+        times, receivers = sent.get(account, ((), ()))
+        returns[account] = sum(_comes_back(sent, account, first, t, t + span, max_len)
+                               for t, first in zip(times, receivers) if first != account)
+    return pd.Series(returns, name="voltas_24h", dtype=float)
+
+
+def _comes_back(sent, account, first, start, end, max_len) -> bool:
+    """O dinheiro que saiu para ``first`` em ``start`` pode ter voltado a ``account`` até ``end``, sem devolução?"""
+    arrival, frontier = {first: start}, [first]
+    for hop in range(2, max_len + 1):
+        reached = {}
+        for node in frontier:
+            times, receivers = sent.get(node, ((), ()))
+            for i in range(bisect_right(times, arrival[node]), bisect_right(times, end)):
+                target, t = receivers[i], times[i]
+                if target == account:
+                    if hop >= 3 and node != first:
+                        return True
+                elif t < arrival.get(target, end + 1):
+                    if t < reached.get(target, end + 1):
+                        reached[target] = t
+        arrival.update(reached)
+        frontier = list(reached)
+    return False
+
+
+def windowed_parallel_paths(transactions: pd.DataFrame, accounts: Iterable, window: str = "24h") -> pd.Series:
+    """Maior nº de intermediários por onde o dinheiro de cada conta chega a um mesmo destino dentro de ``window``.
+
+    É a versão no tempo de ``patterns.parallel_paths``: ``u -> v`` e depois ``v -> w``, tudo dentro da janela
+    que começa num Pix de ``u``.
+    """
+    sent, span = _sent_by(transactions), pd.Timedelta(window).value
+    widest = {}
+    for account in accounts:
+        times, receivers = sent.get(account, ((), ()))
+        best = 0
+        for i, start in enumerate(times):
+            middle: dict = {}  # destino -> intermediários que já entregaram a ele
+            for j in range(i, bisect_right(times, start + span)):
+                v = receivers[j]
+                out_times, targets = sent.get(v, ((), ()))
+                for k in range(bisect_right(out_times, times[j]), bisect_right(out_times, start + span)):
+                    if targets[k] not in (account, v):
+                        middle.setdefault(targets[k], set()).add(v)
+            best = max(best, max(map(len, middle.values()), default=0))
+        widest[account] = best
+    return pd.Series(widest, name="paralelos_24h", dtype=float)
+
+
+def strangers_then_out(transactions: pd.DataFrame, accounts: Iterable, gather: str = "1h",
+                       out: str = "6h") -> pd.Series:
+    """Maior valor que a conta recebe de pagadores **novos** em ``gather`` e manda embora nas ``out`` seguintes.
+
+    É a marca do golpe, e não só a de receber de muita gente (que todo comércio tem): estranhos pagam e o
+    dinheiro sai logo. Conta o menor entre o que entrou dos novos e o que saiu, em reais.
+    """
+    tx = transactions.sort_values("timestamp", kind="stable")
+    fresh = tx[~tx.duplicated(["sender", "receiver"])]
+    wanted = set(accounts)
+    incoming = fresh[fresh["receiver"].isin(wanted)].groupby("receiver")
+    outgoing = dict(list(tx[tx["sender"].isin(wanted)].groupby("sender")[["timestamp", "amount"]]))
+    gather_ns, out_ns = pd.Timedelta(gather).to_timedelta64(), pd.Timedelta(out).to_timedelta64()
+    result = dict.fromkeys(accounts, 0.0)
+    for account, rows in incoming:
+        if account not in outgoing:
+            continue
+        t, total = rows["timestamp"].to_numpy(), np.concatenate([[0.0], rows["amount"].cumsum().to_numpy()])
+        t_out = outgoing[account]["timestamp"].to_numpy()
+        total_out = np.concatenate([[0.0], outgoing[account]["amount"].cumsum().to_numpy()])
+        received = total[1:] - total[np.searchsorted(t, t - gather_ns, side="left")]
+        first = np.searchsorted(t, t - gather_ns, side="left")  # 1º Pix de cada rajada
+        left = np.searchsorted(t_out, t[first], side="right")
+        gone = total_out[np.searchsorted(t_out, t + out_ns, side="right")] - total_out[left]
+        result[account] = float(np.minimum(received, gone).max())
+    return pd.Series(result, name="estranhos_e_sai", dtype=float)
+
+
+def _sent_by(transactions: pd.DataFrame) -> dict:
+    """Para cada conta, os instantes (ns) dos Pix que enviou, em ordem, e quem recebeu cada um."""
+    tx = transactions.sort_values("timestamp", kind="stable")
+    times = tx["timestamp"].astype("datetime64[ns]").astype("int64").to_numpy()
+    receivers = tx["receiver"].to_numpy()
+    return {a: (times[i].tolist(), receivers[i].tolist()) for a, i in tx.groupby("sender", sort=False).indices.items()}
 
 
 def _best_hops(events, t, forward, delay, is_origin):

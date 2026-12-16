@@ -54,7 +54,7 @@ SCAM_SCENARIOS = ("falso_suporte", "clonagem_whatsapp")
 LAUNDERING_SCENARIOS = ("repasse_laranja", "lavagem_em_cadeia", "ciclo", "espalha_junta", "bipartido")
 EXIT_SCENARIOS = ("saque", "saida_coletor")
 # Pix legítimos; todo o resto (golpes, repasses da quadrilha, saques) é fraude.
-LEGIT_SCENARIOS = ("normal", "salario", "fornecedor", "vaquinha", "repasse_salario")
+LEGIT_SCENARIOS = ("normal", "salario", "fornecedor", "pagamento_pj", "vaquinha", "repasse_salario")
 COLUMNS = ["t", "sender", "receiver", "amount", "scenario"]
 
 # Peso relativo de cada hora do dia (0h a 23h): pouco uso de madrugada, picos
@@ -107,6 +107,10 @@ class SimulationConfig:
     employees_per_merchant: float = 0.0  # funcionários pagos por Pix, em média, por comércio
     salary_business_day: int = 5         # dia útil do mês em que caem os salários
     supplier_tx_per_week: float = 0.0    # pagamentos semanais de cada comércio a fornecedores
+    supplier_amount_mean: float = 1500.0  # valor médio (R$) de um pagamento a fornecedor
+    company_payouts_per_week: float = 0.0  # Pix semanais de cada empresa para pessoas, além do salário
+    company_payout_mean: float = 230.0   # valor médio (R$) desses Pix
+    p_payout_worker: float = 0.2         # fração das pessoas que recebem esses Pix (entregadores, vendedores...)
     p_organizer: float = 0.0             # fração de pessoas que organizam "vaquinhas"
     p_fast_forwarder: float = 0.0        # fração de pessoas que repassam o salário em poucas horas
     # quadrilhas mais realistas
@@ -135,7 +139,8 @@ class SimulationConfig:
         if unknown or not self.laundering_typologies:
             raise ValueError(f"laundering_typologies deve conter apenas {LAUNDERING_TYPOLOGIES}")
         for name in ("p_merchant", "p_contact", "p_chain", "p_new_fraud_account", "quiet_fraction",
-                     "p_organizer", "p_fast_forwarder", "p_recruited_mule", "p_company_fraud_account", "p_contested"):
+                     "p_organizer", "p_fast_forwarder", "p_recruited_mule", "p_company_fraud_account", "p_contested",
+                     "p_payout_worker"):
             if not 0.0 <= getattr(self, name) <= 1.0:
                 raise ValueError(f"{name} deve estar entre 0 e 1")
         if self.collector_cashout and self.collector_payouts > 0:
@@ -281,6 +286,8 @@ def generate_dataset(cfg: SimulationConfig) -> tuple[pd.DataFrame, pd.DataFrame]
         parts.append(sales)
     if _has_look_alikes(cfg):
         parts.append(_look_alike_transactions(rng, cfg, people, merchants, community, day_p))
+    if cfg.company_payouts_per_week > 0:
+        parts.append(_company_payouts(cfg, people, merchants, day_p))
 
     tx = pd.concat(parts, ignore_index=True)
     tx["timestamp"] = (pd.Timestamp(cfg.start_date) + pd.to_timedelta(tx.pop("t"), unit="s")).dt.floor("s")
@@ -302,7 +309,7 @@ def audit_roles(accounts: pd.DataFrame, transactions: pd.DataFrame) -> pd.DataFr
     Devolve uma linha por violação (``account_id``, ``role``, ``regra``); vazia
     quando todo papel confere. As regras dizem o que cada papel **faz**:
 
-    * ``comercio``: é PJ; só paga salário ou fornecedor; não aplica nem repassa golpe;
+    * ``comercio``: é PJ; só paga salário, fornecedor ou prestador; não aplica nem repassa golpe;
     * ``laranja``: recebe golpe de vítimas e repassa para a quadrilha;
     * ``intermediario``: recebe repasse da quadrilha e repassa adiante, sem
       receber golpe direto de vítima;
@@ -322,7 +329,7 @@ def audit_roles(accounts: pd.DataFrame, transactions: pd.DataFrame) -> pd.DataFr
     victim = accounts.set_index("account_id")["is_victim"].astype(bool)
     scam, laundering = tx["scenario"].isin(SCAM_SCENARIOS), tx["scenario"].isin(LAUNDERING_SCENARIOS)
     exits = tx["scenario"].isin(EXIT_SCENARIOS)
-    legit_out = tx["scenario"].isin(("salario", "fornecedor"))
+    legit_out = tx["scenario"].isin(("salario", "fornecedor", "pagamento_pj"))
 
     def accounts_with(mask, column):
         """Contas de ``column`` nas transações selecionadas por ``mask``."""
@@ -705,7 +712,7 @@ def _look_alike_transactions(rng, cfg, people, merchants, community, day_p=None)
         supplier = rng.choice(len(merchants), size=payer.size, p=popularity)
         supplier = np.where(supplier == payer, (supplier + 1) % len(merchants), supplier)
         times = _random_seconds(rng, payer.size, cfg.n_days, day_p)
-        amounts = rng.lognormal(np.log(1500) - 0.5, 1.0, payer.size)  # média ~R$ 1.500
+        amounts = rng.lognormal(np.log(cfg.supplier_amount_mean) - 0.5, 1.0, payer.size)
         rows += list(zip(times, merchants[payer], merchants[supplier], amounts, ["fornecedor"] * payer.size))
 
     if cfg.p_organizer > 0:
@@ -726,6 +733,29 @@ def _look_alike_transactions(rng, cfg, people, merchants, community, day_p=None)
                     rows.append((_after_activity(t, rng.exponential(2 * 3600)), people[org], store,
                                  total * rng.uniform(0.95, 1.0), "vaquinha"))
     return pd.DataFrame(rows, columns=COLUMNS)
+
+
+def _company_payouts(cfg, people, merchants, day_p=None) -> pd.DataFrame:
+    """Pix de empresas para pessoas fora da folha: entregadores, vendedores de marketplace, reembolsos.
+
+    No Pix real, 9% dos Pix vão de empresa para pessoa, e quase todos são pequenos (média de R$ 563); só com a
+    folha mensal, eram 1,5% no gerador. As empresas grandes pagam mais (a mesma Zipf das vendas), sempre para
+    as mesmas pessoas: ``p_payout_worker`` delas, sorteadas por empresa. O Banco Central não publica essa
+    fração, então ela é uma suposição. Usa um gerador próprio (``default_rng([seed, 3])``): ligar o parâmetro
+    não muda nenhum outro Pix da rede.
+    """
+    rng = np.random.default_rng([cfg.seed, 3])
+    workers = people[rng.random(len(people)) < cfg.p_payout_worker]
+    n = rng.poisson(cfg.company_payouts_per_week * cfg.n_days / 7 * len(merchants)) if len(workers) else 0
+    employer = rng.choice(len(merchants), size=len(workers), p=_merchant_popularity(len(merchants)))
+    chosen = rng.integers(0, max(len(workers), 1), n)
+    return pd.DataFrame({
+        "t": _random_seconds(rng, n, cfg.n_days, day_p),
+        "sender": merchants[employer[chosen]],
+        "receiver": workers[chosen],
+        "amount": rng.lognormal(np.log(cfg.company_payout_mean) - 1.1**2 / 2, 1.1, n),
+        "scenario": "pagamento_pj",
+    })
 
 
 def _salary_days(cfg) -> list[int]:

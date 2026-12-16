@@ -72,6 +72,15 @@ def test_repository_scenarios_are_valid():
     assert {"sem_atalhos", "realista"} <= set(scenarios)
 
 
+def test_pix_real_scenarios_start_from_the_published_ones():
+    published, new = (load_scenarios(ROOT / "configs" / f) for f in ("cenarios.yaml", "cenarios_pix_real.yaml"))
+    assert new["calibrado"] == published["calibrado"] and new["aleatorio"] == published["aleatorio"]
+    # do primeiro passo em diante só o tamanho da rede muda
+    size = {"n_people", "n_merchants"}
+    for name in ("taxa_4x", "taxa_2x", "pix_real"):
+        assert {k for k in new[name] if new[name][k] != new["empresas_reais"][k]} == size
+
+
 def test_load_scenarios_rejects_unknown_parameter(tmp_path):
     path = tmp_path / "cenarios.yaml"
     path.write_text("ruim:\n  n_pessoas: 3\n", encoding="utf-8")

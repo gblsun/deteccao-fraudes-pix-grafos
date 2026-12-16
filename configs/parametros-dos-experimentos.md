@@ -20,6 +20,7 @@ passe `--seed N` (o `reproduzir_tudo.py` usa `--seed 42`, o dataset dos resultad
 | [`busca_hiperparametros.yaml`](busca_hiperparametros.yaml) | `otimizar_hiperparametros.py` | os valores testados de cada hiperparâmetro e os limites até onde a grade pode crescer |
 | `experimento_otimizado.yaml` | `avaliar_modelos.py --config` | cópia gerada por `scripts/03_modelos/otimizar_hiperparametros.py`, com os hiperparâmetros que venceram nas redes de validação (ver [mapa dos modelos](../src/pixfraud/models/mapa-dos-modelos.md)) |
 | [`cenarios.yaml`](cenarios.yaml) | `avaliar_cenarios.py`, `avaliar_deteccao_online.py` | cenários de dificuldade: cada um troca alguns parâmetros de `simulacao` |
+| [`cenarios_pix_real.yaml`](cenarios_pix_real.yaml) | `validar_realismo.py`, `comparar_dataset_realista.py`, `padroes_no_tempo.py` | o caminho do `calibrado` até o `pix_real`, que tem a taxa de golpes do Banco Central (90 mil pessoas, por isso fora do `cenarios.yaml`) |
 
 Os comentários dentro de cada arquivo explicam os parâmetros. Um deles decide quanta
 memória o experimento pode usar: `modelos.dbscan.max_exact` é o número de contas até o
@@ -36,7 +37,7 @@ mostra qual parâmetro desliga qual sinal. Eles se dividem em quatro grupos:
 |-------|------------|
 | atalhos originais | `fraud_hours`, `p_new_fraud_account`, `quiet_fraction`, `forward_delay_min` |
 | calibração com o BCB | `p_merchant`, `amount_mu`, `merchant_amount_mu` e `merchant_amount_sigma`, `fraud_amount_shift`, `calendar`, e a escala (`n_people`, `n_merchants`, `n_rings`) |
-| negativos difíceis | `employees_per_merchant`, `salary_business_day`, `supplier_tx_per_week`, `p_organizer`, `p_fast_forwarder` |
+| negativos difíceis | `employees_per_merchant`, `salary_business_day`, `supplier_tx_per_week`, `supplier_amount_mean`, `company_payouts_per_week`, `company_payout_mean` e `p_payout_worker` (Pix de empresas para pessoas), `p_organizer`, `p_fast_forwarder` |
 | quadrilhas | `p_recruited_mule`, `p_company_fraud_account` e `front_company_sales` (empresas de fachada), `collector_cashout` e `cashout_delay_min`, `collector_payouts`, `laundering_typologies`, `p_contested` e `contest_delay_h` |
 
 Todos ficam desligados no `base`, que por isso continua gerando o mesmo dataset de sempre.

@@ -168,6 +168,53 @@ Uso:
 - `def summarize(runs: pd.DataFrame) -> pd.DataFrame`: Por (cenário, atributo): efeito médio, IC 95% t entre as sementes e em quantas o p de Holm < alfa.
 - `def _plot_roles(summary: pd.DataFrame, names: list, n: int, path: Path) -> None`: Matriz atributo × cenário do ε² médio do Kruskal-Wallis entre os papéis.
 
+## [`padroes_no_tempo.py`](../../scripts/02_exploracao/padroes_no_tempo.py)
+
+H8 medido no tempo: a marca de cada padrão aparece quando os Pix precisam caber em 24 horas e em ordem?
+
+Em `testes_por_padrao.py`, as marcas de forma só denunciavam o grupo, e não a conta. Um motivo possível é a
+medida: um ciclo conta mesmo que um Pix seja do dia 3 e o outro do dia 28, e pessoas comuns fecham muitos ciclos
+assim num mês. Este script compara cada marca **antiga** com a mesma marca **no tempo**:
+
+* ciclo: `ciclos_curtos` × `voltas_24h` (o dinheiro sai e volta em 24 horas);
+* espalha-e-junta e bipartido: `caminhos_paralelos` × `paralelos_24h`;
+* golpe: `max_daily_in_degree` × `estranhos_e_sai` (recebe de pagadores novos numa hora e manda embora).
+
+Duas referências: uma amostra das legítimas e um **controle difícil** (comércios para o golpe; legítimas com os
+mesmos graus de entrada e saída para as formas).
+
+**Critério, escrito antes de rodar:** a marca conta como confirmada se, contra as **duas** referências, o delta
+de Cliff médio passar de 0,33 (efeito médio) e o p de Holm ficar abaixo de 0,05 em pelo menos 80% das redes.
+
+As variantes mostram de que parâmetro o resultado depende: a estrutura sorteada de antes (`aleatorio`), a
+mesma com as empresas pagando como no Pix real (`aleatorio_empresas`) e, nesta, repasses mais lentos.
+
+Saídas em reports/02_exploracao/results/: padroes_tempo_execucoes.csv (um teste por linha),
+padroes_tempo_resumo.csv (média das redes e o veredito) e padroes_tempo_meta.json; figura padroes_tempo.png.
+
+Uso:
+    python scripts/02_exploracao/padroes_no_tempo.py --sementes 20 --processos 8
+
+**Opções de linha de comando**
+
+| Opção | Padrão | Para quê |
+|---|---|---|
+| `--config` | `'configs/experimento.yaml'` |  |
+| `--arquivo-cenarios` | `'configs/cenarios_pix_real.yaml'` |  |
+| `--variantes` | `list(VARIANTS)` |  |
+| `--quadrilhas` | `10` | nº médio por rede, como em testes_por_padrao.py |
+| `--sementes` | `20` |  |
+| `--primeira-semente` | `3001` | sementes não usadas em outro estudo |
+| `--processos` | `1` |  |
+| `--saida` | `'reports/02_exploracao'` |  |
+
+**Funções**
+
+- `def main() -> None`: Ponto de entrada: lê os argumentos da linha de comando e roda o script (ver a docstring do módulo).
+- `def one_network(variant: str, simulation) -> list[dict]`: Os testes de uma rede: cada marca, antiga e no tempo, contra as legítimas e contra o controle difícil.
+- `def verdicts(tests: pd.DataFrame) -> pd.DataFrame`: Média das redes por marca e referência, e se a marca passa no critério contra as duas referências.
+- `def _plot(summary: pd.DataFrame, path: Path) -> None`: Delta de Cliff contra o controle difícil, marca antiga e no tempo, um painel por variante.
+
 ## [`testes_por_padrao.py`](../../scripts/02_exploracao/testes_por_padrao.py)
 
 Testes de hipótese por padrão de fraude: cada formato deixa a marca prevista, e os modelos o acham?
@@ -251,12 +298,17 @@ centro é quem recebe; as pontas são contas comuns que fizeram um Pix.
 3. **Os modelos acham?** Recall no top-k (k = nº de contas com lavagem) por tipologia e teste
    hipergeométrico contra um sorteio, com os atributos `completo`.
 
+4. **E no tempo?** As marcas de ciclo e de caminhos paralelos contam o período inteiro. `TIME_HYPOTHESES`
+   repete as duas exigindo que os Pix estejam em ordem e caibam em 24 horas, a janela de
+   `padroes_no_tempo.py`, e em 72 horas, porque aqui uma lavagem dura dias. Sai em `h8_tempo.csv`;
+   `--so-tempo` roda só esta parte.
+
 **O recorte importa.** As tentativas de lavagem usam várias moedas. Só com dólar (`amlworld_pix`), a
 maioria fica partida e a forma some; por isso o padrão aqui é ACH e Wire em todas as moedas. As marcas
 usadas são contagens, tempos e razões dentro da conta, que não dependem da moeda. O quanto de cada
 tentativa sobrou sai em `h8_recorte.csv`.
 
-Saídas em reports/amlworld/results/ (com `--nome` no lugar de h8): h8_marcas.csv, h8_nulo.csv,
+Saídas em reports/amlworld/results/ (com `--nome` no lugar de h8): h8_marcas.csv, h8_tempo.csv, h8_nulo.csv,
 h8_modelos.csv, h8_contas.csv (nº de contas por tipologia e posição), h8_recorte.csv e h8_meta.json;
 figura reports/amlworld/figures/h8_marcas.png.
 
@@ -275,6 +327,7 @@ Uso:
 | `--vizinhas` | `5` | legítimas de mesmo grau por conta do padrão |
 | `--amostras-nulas` | `50` |  |
 | `--modelos` | `MODELS` | vazio = pular |
+| `--so-tempo` | desligada | só as marcas em 24 e 72 horas (parte 4) |
 | `--semente` | `42` |  |
 | `--nome` | `'h8'` | prefixo dos arquivos de saída |
 | `--saida` | `'reports/amlworld'` |  |
@@ -284,6 +337,8 @@ Uso:
 - `def main() -> None`: Ponto de entrada: lê os argumentos da linha de comando e roda o script (ver a docstring do módulo).
 - `def _kept(patterns: pd.DataFrame, tx: pd.DataFrame) -> pd.DataFrame`: Quanto de cada tipologia sobrou no recorte: transações e tentativas inteiras.
 - `def _marks(accounts, tx, graph, labels, members, args) -> pd.DataFrame`: Mann-Whitney de cada hipótese, contra a amostra de legítimas e contra as de mesmo grau.
+- `def _time_marks(accounts, tx, graph, labels, members, args) -> pd.DataFrame`: Ciclo e caminhos paralelos no período inteiro e nas janelas de `TIME_WINDOWS`, contra as duas referências.
+- `def _references(features, labels, members, args) -> tuple[pd.Index, dict[str, pd.Index]]`: Uma amostra das legítimas e, para cada padrão, as legítimas de grau de entrada e de saída mais parecido.
 - `def _null(graph, members, args) -> pd.DataFrame`: As marcas de forma de cada tipologia contra redes sorteadas com os mesmos graus.
 - `def _models(accounts, tx, config, members, models) -> pd.DataFrame`: Recall no top-k de cada tipologia, por modelo, contra um sorteio de k contas.
 - `def _plot(marks: pd.DataFrame, path: Path) -> None`: Delta de Cliff de cada hipótese contra as legítimas e contra as legítimas de mesmo grau.

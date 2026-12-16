@@ -96,6 +96,7 @@ Resumo das propriedades básicas do grafo (útil para conferir exercícios).
 - [`scripts/01_dados/validar_realismo.py`](scripts.01_dados.md)
 - [`scripts/02_exploracao/analisar_tipo_de_rede.py`](scripts.02_exploracao.md)
 - [`scripts/02_exploracao/criar_grafo.py`](scripts.02_exploracao.md)
+- [`scripts/02_exploracao/padroes_no_tempo.py`](scripts.02_exploracao.md)
 - [`scripts/02_exploracao/testes_por_padrao_externo.py`](scripts.02_exploracao.md)
 - [`scripts/04_avaliacao/avaliar_janelas_de_1h.py`](scripts.04_avaliacao.md)
 - [`scripts/05_interpretacao/avaliar_fraude_pj.py`](scripts.05_interpretacao.md)

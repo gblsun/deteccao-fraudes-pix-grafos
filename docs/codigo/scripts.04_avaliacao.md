@@ -598,3 +598,55 @@ Uso:
 - `def _convergence(runs: pd.DataFrame, marks: list[int]) -> pd.DataFrame`: Média, desvio e IC 95% da AP usando só as sementes 1..n, para cada marco n.
 - `def _draws(runs: pd.DataFrame, n_draws: int, size: int=10, seed: int=0) -> tuple[pd.DataFrame, float]`: Quanto a média de `size` sementes sorteadas se afasta da média com todas as sementes.
 - `def _plot(convergence: pd.DataFrame, feature_set: str, path: Path, scenario: str) -> None`: Dois painéis: AP média com IC 95% e meia-largura do IC, ambos contra o nº de sementes.
+
+## [`comparar_dataset_realista.py`](../../scripts/04_avaliacao/comparar_dataset_realista.py)
+
+O que muda na detecção quando o dataset fica com os números do Pix real? (resultados, seção 17)
+
+Vai do `calibrado` ao `pix_real` um passo de cada vez (configs/cenarios_pix_real.yaml): primeiro as
+empresas passam a pagar como no Pix real, depois a taxa de golpes cai de ~10 vezes a real até a real,
+aumentando a rede. Em cada cenário, roda os detectores com cada conjunto de atributos.
+
+A AP (average precision) ao acaso é a taxa de fraude, que cai junto com o passo. Por isso a comparação entre
+cenários usa também `achadas_por_rede` (quantas das contas de fraude estão nas 50 mais suspeitas: a lista que
+um analista revisaria) e `vezes_o_acaso`.
+
+Com `tempo`, acrescenta o conjunto `completo_tempo`: o `completo` mais as três marcas medidas em 24 horas
+(`pixfraud.temporal`: money_returns, windowed_parallel_paths e strangers_then_out).
+
+Saídas em reports/04_avaliacao/results/: pix_real_execucoes.csv, pix_real_resumo.csv, pix_real_comparacoes.csv
+(conjuntos de atributos, pareados por semente) e pix_real_meta.json; figura pix_real.png.
+
+Cada cenário que termina vira um CSV em <saida>/logs/pix_real_prontos/, e rodar de novo depois de uma queda pula
+os que já estão lá. No cenário interrompido, as redes prontas também são aproveitadas. Mudar os parâmetros do
+cenário, as sementes ou o código muda o nome do arquivo, e aí ele é refeito. Tudo é apagado no fim. A rede do
+`pix_real` tem ~95 mil contas e ~1,5 milhão de Pix, e leva dezenas de minutos e alguns GB de memória.
+
+Com `--exportar`, cada execução também vai para um arquivo que o MLflow importa (`pixfraud.run_export`).
+
+Uso:
+    python scripts/04_avaliacao/comparar_dataset_realista.py --sementes 30 --sementes-grandes 10 --processos 8
+
+**Opções de linha de comando**
+
+| Opção | Padrão | Para quê |
+|---|---|---|
+| `--config` | `'configs/experimento.yaml'` |  |
+| `--arquivo-cenarios` | `'configs/cenarios_pix_real.yaml'` |  |
+| `--cenarios` | `STEPS` |  |
+| `--sementes` | `30` |  |
+| `--sementes-grandes` | `10` |  |
+| `--primeira-semente` | `201` | sementes não usadas em outro estudo |
+| `--processos` | `1` |  |
+| `--processos-grandes` | `4` | as redes grandes ocupam alguns GB cada |
+| `--saida` | `'reports/04_avaliacao'` |  |
+| `--exportar` | `''` | arquivo .jsonl com as execuções, para o MLflow |
+
+**Funções**
+
+- `def main() -> None`: Ponto de entrada: lê os argumentos da linha de comando e roda o script (ver a docstring do módulo).
+- `def _export(export: RunExport, rows: list[dict], models: dict) -> None`: Uma execução por linha, com os mesmos nomes de parâmetros e métricas da grade.
+- `def _fingerprint(jobs: list[tuple]) -> str`: Resumo dos parâmetros, das sementes e do código: um resultado salvo só vale se nada disso mudou.
+- `def _save_scenario(rows: list[dict], path: Path) -> None`: Grava o CSV de um cenário de uma vez só: um arquivo pela metade nunca fica com o nome final.
+- `def one_network(name: str, simulation, config: dict) -> list[dict]`: Gera uma rede, mede cada detector com cada conjunto de atributos e devolve uma linha por combinação.
+- `def _plot(summary: pd.DataFrame, runs: pd.DataFrame, path: Path) -> None`: Quantas fraudes caem nas 50 contas revisadas, por cenário e conjunto de atributos.

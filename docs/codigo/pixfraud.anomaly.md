@@ -28,6 +28,7 @@ continuarem funcionando; código novo deve importar de `pixfraud.models`.
 - [`scripts/04_avaliacao/avaliar_propagacao.py`](scripts.04_avaliacao.md)
 - [`scripts/04_avaliacao/avaliar_robustez.py`](scripts.04_avaliacao.md)
 - [`scripts/04_avaliacao/avaliar_sementes.py`](scripts.04_avaliacao.md)
+- [`scripts/04_avaliacao/comparar_dataset_realista.py`](scripts.04_avaliacao.md)
 - [`scripts/05_interpretacao/avaliar_fraude_pj.py`](scripts.05_interpretacao.md)
 - [`scripts/05_interpretacao/investigar_calibrado.py`](scripts.05_interpretacao.md)
 - [`scripts/05_interpretacao/investigar_falsos_positivos.py`](scripts.05_interpretacao.md)

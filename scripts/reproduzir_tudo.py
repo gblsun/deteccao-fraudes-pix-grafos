@@ -32,8 +32,10 @@ from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).parents[1]
-RESULTADOS = ("dataset", "realismo", "inferencia", "padroes", "otimizacao", "modelos", "experimento", "robustez",
-              "cenarios", "online", "atributos", "propagacao", "fraudar", "conformal", "janelas_1h", "auditoria",
+RESULTADOS = ("dataset", "realismo", "inferencia", "padroes", "padroes_tempo", "otimizacao", "modelos",
+              "experimento", "robustez",
+              "cenarios", "pix_real", "online", "atributos", "propagacao", "fraudar", "conformal", "janelas_1h",
+              "auditoria",
               "falsos_positivos", "calibrado", "salario", "fraude_pj", "gnn", "gnn_rotulos", "externo", "externo_h8")
 EXTRAS = ("rede", "ilustracoes", "testes", "historico", "codigo", "notas", "graphify",
           "relatorio")
@@ -45,11 +47,13 @@ META = {
     "realismo": "01_dados/results/realismo_meta.json",
     "inferencia": "02_exploracao/results/inferencia_meta.json",
     "padroes": "02_exploracao/results/testes_padrao_meta.json",
+    "padroes_tempo": "02_exploracao/results/padroes_tempo_meta.json",
     "otimizacao": "03_modelos/results/otimizacao_meta.json",
     "modelos": "03_modelos/results/modelos_meta.json",
     "experimento": "03_modelos/results/metricas_meta.json",
     "robustez": "04_avaliacao/results/robustez_meta.json",
     "cenarios": "04_avaliacao/results/cenarios_meta.json",
+    "pix_real": "04_avaliacao/results/pix_real_meta.json",
     "online": "04_avaliacao/results/online_meta.json",
     "atributos": "04_avaliacao/results/atributos_meta.json",
     "propagacao": "04_avaliacao/results/propagacao_meta.json",
@@ -111,13 +115,17 @@ def plano(rapido: bool, refazer: bool, saida: str, dados: str) -> list[tuple[str
     pouca_busca = ["--cenarios", "realista", "--sementes", "1", "--rodadas", "1",
                    "--modelos", "isolation_forest", "dbscan"] if rapido else []
     vitrine = ["--cenarios", "realista", "--sem-gnn"] if rapido else []
+    realistas = "configs/cenarios_pix_real.yaml"
     etapas = [
         ("dataset", "dataset sintético (semente 42)",
          [py, "scripts/01_dados/gerar_dataset.py", "--seed", "42", "--saida", dados]),
     ]
     if any((ROOT / "data" / "bcb").glob("transacoes_*.csv")):  # baixados por scripts/01_dados/baixar_dados_bcb.py
         etapas.append(("realismo", "o gerador comparado com o BCB",
-                       [py, "scripts/01_dados/validar_realismo.py", "--sementes", sementes, "--saida", dados_]))
+                       [py, "scripts/01_dados/validar_realismo.py", "--arquivo-cenarios", realistas, "--cenarios",
+                        "calibrado", "aleatorio", *(["empresas_reais"] if rapido else ["empresas_reais", "pix_real"]),
+                        "--cenarios-nulos", "calibrado", "aleatorio", "empresas_reais", "--sementes", trinta,
+                        "--saida", dados_]))
     etapas += [
         ("inferencia", "testes de hipótese sobre os atributos (sementes de validação)",
          [py, "scripts/02_exploracao/inferencia_atributos.py", "--sementes", poucas, "--saida", exploracao,
@@ -126,6 +134,9 @@ def plano(rapido: bool, refazer: bool, saida: str, dados: str) -> list[tuple[str
          [py, "scripts/02_exploracao/testes_por_padrao.py", "--sementes-validacao", poucas,
           "--sementes-teste", "1" if rapido else sementes, "--amostras-nulas", "10" if rapido else "50",
           "--saida", exploracao]),
+        ("padroes_tempo", "as marcas dos padrões medidas em 24 horas, e de que parâmetro dependem",
+         [py, "scripts/02_exploracao/padroes_no_tempo.py", "--sementes", "2" if rapido else "20", *processos,
+          *(["--variantes", "aleatorio"] if rapido else []), "--saida", exploracao]),
         ("otimizacao", "otimização dos hiperparâmetros (sementes de validação)",
          [py, "scripts/03_modelos/otimizar_hiperparametros.py", *pouca_busca, "--saida", modelos,
           "--config-saida", otimizada]),
@@ -139,6 +150,10 @@ def plano(rapido: bool, refazer: bool, saida: str, dados: str) -> list[tuple[str
         ("cenarios", f"cenários de dificuldade ({relatorio} sementes)",
          [py, "scripts/04_avaliacao/avaliar_cenarios.py", "--sementes", relatorio, "--cenarios", *cenarios,
           *detectores, "--saida", avaliacao]),
+        ("pix_real", "do calibrado aos números do Pix real: o que muda na detecção",
+         [py, "scripts/04_avaliacao/comparar_dataset_realista.py", "--sementes", trinta, "--sementes-grandes",
+          sementes, *processos, *(["--cenarios", "calibrado", "empresas_reais"] if rapido else []),
+          "--saida", avaliacao]),
         ("online", "detecção a tempo",
          [py, "scripts/04_avaliacao/avaliar_deteccao_online.py", *online, "--saida", avaliacao, *opcao_refazer]),
         ("atributos", "ablação e teto supervisionado",

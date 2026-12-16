@@ -92,10 +92,47 @@ Atributos temporais por conta: `dwell_time_min` e `max_daily_in_degree`.
 Contas que nunca repassam recebem como tempo de permanência a duração
 total do período, o maior valor possível.
 
+### `money_returns` (função)
+
+```python
+def money_returns(transactions: pd.DataFrame, accounts: Iterable, window: str='24h', max_len: int=5) -> pd.Series
+```
+
+Quantos Pix enviados por cada conta voltam a ela por um ciclo de 3 a `max_len` contas dentro de `window`.
+
+É a versão no tempo de `patterns.cycles_through`: ali basta os Pix existirem em algum dia do mês; aqui
+cada um precisa acontecer depois do anterior, e a volta se fecha em `window`. A devolução direta (A paga
+B, B paga A) não conta. O caminho mais cedo até cada conta basta: um caminho que passa duas vezes pela
+mesma conta sempre pode ser encurtado.
+
+### `windowed_parallel_paths` (função)
+
+```python
+def windowed_parallel_paths(transactions: pd.DataFrame, accounts: Iterable, window: str='24h') -> pd.Series
+```
+
+Maior nº de intermediários por onde o dinheiro de cada conta chega a um mesmo destino dentro de `window`.
+
+É a versão no tempo de `patterns.parallel_paths`: `u -> v` e depois `v -> w`, tudo dentro da janela
+que começa num Pix de `u`.
+
+### `strangers_then_out` (função)
+
+```python
+def strangers_then_out(transactions: pd.DataFrame, accounts: Iterable, gather: str='1h', out: str='6h') -> pd.Series
+```
+
+Maior valor que a conta recebe de pagadores **novos** em `gather` e manda embora nas `out` seguintes.
+
+É a marca do golpe, e não só a de receber de muita gente (que todo comércio tem): estranhos pagam e o
+dinheiro sai logo. Conta o menor entre o que entrou dos novos e o que saiu, em reais.
+
 ## Funções internas
 
 Usadas só dentro do módulo (o nome começa com `_`).
 
+- `def _comes_back(sent, account, first, start, end, max_len) -> bool`: O dinheiro que saiu para `first` em `start` pode ter voltado a `account` até `end`, sem devolução?
+- `def _sent_by(transactions: pd.DataFrame) -> dict`: Para cada conta, os instantes (ns) dos Pix que enviou, em ordem, e quem recebeu cada um.
 - `def _best_hops(events, t, forward, delay, is_origin)`: Menor nº de saltos entre os eventos compatíveis com um Pix no instante `t`.
 - `def _check_direction(direction: str) -> None`: Erro se `direction` não for uma das direções aceitas.
 
@@ -104,6 +141,8 @@ Usadas só dentro do módulo (o nome começa com `_`).
 - [`app/explorador.py`](app.md)
 - [`pixfraud.features`](pixfraud.features.md)
 - [`scripts/02_exploracao/criar_grafo.py`](scripts.02_exploracao.md)
+- [`scripts/02_exploracao/padroes_no_tempo.py`](scripts.02_exploracao.md)
 - [`scripts/02_exploracao/testes_por_padrao_externo.py`](scripts.02_exploracao.md)
 - [`scripts/04_avaliacao/avaliar_janelas_de_1h.py`](scripts.04_avaliacao.md)
+- [`scripts/04_avaliacao/comparar_dataset_realista.py`](scripts.04_avaliacao.md)
 - [`tests/test_temporal.py`](testes.md)

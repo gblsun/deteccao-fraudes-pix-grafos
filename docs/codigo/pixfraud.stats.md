@@ -158,6 +158,18 @@ def null_model_tests(graph: nx.DiGraph, statistics: dict[str, Callable[[nx.DiGra
 Sortear o grafo é a parte cara numa rede grande; com várias estatísticas,
 todas são medidas nos mesmos grafos nulos. Devolve `{nome: resultado}`.
 
+### `equivalence_test` (função)
+
+```python
+def equivalence_test(values, reference: float, margin: float=0.1) -> dict[str, float | bool]
+```
+
+A média de `values` é igual a `reference`, a menos de `margin` (fração dela)? Dois testes t (TOST).
+
+Um teste comum só pode rejeitar a igualdade, e com redes bastantes rejeita qualquer diferença, por menor
+que seja. Aqui a H0 é o contrário, "a diferença passa da margem", e rejeitá-la **confirma** a
+equivalência. Vale quando o IC 90% cabe inteiro dentro da margem (Schuirmann, 1987).
+
 ### `contingency_test` (função)
 
 ```python
@@ -276,6 +288,7 @@ Usadas só dentro do módulo (o nome começa com `_`).
 - [`app/explorador.py`](app.md)
 - [`scripts/01_dados/validar_realismo.py`](scripts.01_dados.md)
 - [`scripts/02_exploracao/inferencia_atributos.py`](scripts.02_exploracao.md)
+- [`scripts/02_exploracao/padroes_no_tempo.py`](scripts.02_exploracao.md)
 - [`scripts/02_exploracao/testes_por_padrao.py`](scripts.02_exploracao.md)
 - [`scripts/02_exploracao/testes_por_padrao_externo.py`](scripts.02_exploracao.md)
 - [`scripts/03_modelos/avaliar_modelos.py`](scripts.03_modelos.md)
@@ -291,6 +304,7 @@ Usadas só dentro do módulo (o nome começa com `_`).
 - [`scripts/04_avaliacao/avaliar_propagacao.py`](scripts.04_avaliacao.md)
 - [`scripts/04_avaliacao/avaliar_robustez.py`](scripts.04_avaliacao.md)
 - [`scripts/04_avaliacao/avaliar_sementes.py`](scripts.04_avaliacao.md)
+- [`scripts/04_avaliacao/comparar_dataset_realista.py`](scripts.04_avaliacao.md)
 - [`scripts/05_interpretacao/avaliar_fraude_pj.py`](scripts.05_interpretacao.md)
 - [`scripts/05_interpretacao/investigar_calibrado.py`](scripts.05_interpretacao.md)
 - [`scripts/05_interpretacao/investigar_falsos_positivos.py`](scripts.05_interpretacao.md)

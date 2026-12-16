@@ -21,6 +21,7 @@ from collections.abc import Iterable
 import networkx as nx
 import numpy as np
 import pandas as pd
+from scipy import sparse
 
 from pixfraud.simulation import FRAUD_ROLES
 
@@ -231,10 +232,20 @@ def cycles_through(graph: nx.DiGraph, nodes: Iterable, max_len: int = 4) -> pd.S
 
     É a marca do *round-tripping*: o dinheiro sai e volta à mesma conta em
     poucos saltos. Pares recíprocos (A paga B, B paga A) ficam de fora, porque
-    entre amigos são comuns e diriam pouco. Busca em profundidade limitada a
-    partir de cada conta; um ciclo com ``m`` contas de ``nodes`` conta uma vez
-    para cada uma delas.
+    entre amigos são comuns e diriam pouco. Um ciclo com ``m`` contas de
+    ``nodes`` conta uma vez para cada uma delas.
+
+    Até 5 contas, conta com a matriz de adjacência (``_count_cycles``): percorrer
+    os ciclos um a um explode quando há contas que pagam centenas de outras.
     """
+    nodes = list(nodes)
+    if 3 <= max_len <= 5 and nodes:
+        return pd.Series(_count_cycles(graph, nodes, max_len), index=nodes, name="ciclos_curtos", dtype=float)
+    return _walk_cycles(graph, nodes, max_len)
+
+
+def _walk_cycles(graph: nx.DiGraph, nodes: Iterable, max_len: int) -> pd.Series:
+    """``cycles_through`` por busca em profundidade, para qualquer ``max_len``."""
     counts = {}
     for start in nodes:
         found, stack = 0, [(start, iter(graph.successors(start)), 1)]
@@ -253,6 +264,62 @@ def cycles_through(graph: nx.DiGraph, nodes: Iterable, max_len: int = 4) -> pd.S
                 stack.append((child, iter(graph.successors(child)), depth + 1))
         counts[start] = found
     return pd.Series(counts, name="ciclos_curtos", dtype=float)
+
+
+def _count_cycles(graph: nx.DiGraph, nodes: list, max_len: int) -> list[int]:
+    """Ciclos simples de 3 a ``max_len`` (no máximo 5) contas por cada conta, sem percorrê-los.
+
+    Conta os passeios ``s -> a -> ... -> b -> s`` com produtos da matriz de adjacência e desconta os que
+    repetem conta. Com ``o`` = quem ``s`` paga e ``i`` = quem paga ``s``, um passeio de 5 contas
+    ``s a x y b`` só repete se ``a = y``, ``x = b`` ou ``a = b`` (as duas primeiras podem ocorrer juntas).
+    """
+    order = {v: n for n, v in enumerate(graph)}
+    edges = np.array([(order[u], order[v]) for u, v in graph.edges() if u != v], dtype=int).reshape(-1, 2)
+    size = len(order)
+    out = sparse.csr_matrix((np.ones(len(edges)), (edges[:, 0], edges[:, 1])), shape=(size, size))
+    back = out.T.tocsr()
+    mutual = out.multiply(back).tocsr()
+    pairs = np.asarray(mutual.sum(axis=1)).ravel()
+    triangles: dict[int, float] = {}  # passeios a -> x -> y -> a, calculados só para quem precisa
+
+    def row(matrix, n):
+        """Linha ``n`` da matriz como vetor denso."""
+        dense = np.zeros(size)
+        start, end = matrix.indptr[n], matrix.indptr[n + 1]
+        dense[matrix.indices[start:end]] = matrix.data[start:end]
+        return dense
+
+    counts = []
+    for node in nodes:
+        s = order[node]
+        o, i = row(out, s), row(back, s)
+        two = back @ o  # passeios s -> a -> .
+        into = out @ i  # passeios . -> b -> s
+        total = two @ i
+        if max_len >= 4:
+            pairs_s = pairs - row(mutual, s)
+            x = two.copy()
+            x[s] = 0
+            three = back @ x
+            total += three @ i - (o * i) @ pairs_s
+        if max_len == 5:
+            y = three.copy()
+            y[s] = 0
+            both = np.flatnonzero(o * i)
+            for a in both:
+                if a not in triangles:
+                    triangles[a] = float((back @ (back @ _unit(size, a))) @ row(back, a))
+            closed = sum(triangles[a] for a in both) - two[both].sum() - into[both].sum()
+            total += (back @ y) @ i - (o * pairs_s) @ into - (i * pairs_s) @ two + o @ (mutual @ i) - closed
+        counts.append(round(total))
+    return counts
+
+
+def _unit(size: int, n: int) -> np.ndarray:
+    """Vetor com 1 na posição ``n``."""
+    vector = np.zeros(size)
+    vector[n] = 1.0
+    return vector
 
 
 def parallel_paths(graph: nx.DiGraph, nodes: Iterable) -> pd.Series:

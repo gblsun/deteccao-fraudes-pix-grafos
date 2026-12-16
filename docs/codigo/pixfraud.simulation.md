@@ -122,7 +122,7 @@ Contas cujo comportamento nas transações não bate com o papel gravado em `acc
 Devolve uma linha por violação (`account_id`, `role`, `regra`); vazia
 quando todo papel confere. As regras dizem o que cada papel **faz**:
 
-* `comercio`: é PJ; só paga salário ou fornecedor; não aplica nem repassa golpe;
+* `comercio`: é PJ; só paga salário, fornecedor ou prestador; não aplica nem repassa golpe;
 * `laranja`: recebe golpe de vítimas e repassa para a quadrilha;
 * `intermediario`: recebe repasse da quadrilha e repassa adiante, sem
   receber golpe direto de vítima;
@@ -176,6 +176,7 @@ Usadas só dentro do módulo (o nome começa com `_`).
 - `def _front_companies(cfg, created, people) -> tuple[set[str], pd.DataFrame]`: As contas da quadrilha abertas como PJ e os Pix de clientes que elas recebem para parecer um negócio.
 - `def _has_look_alikes(cfg) -> bool`: O cenário tem contas legítimas parecidas com fraude (salários, vaquinhas, repasses)?
 - `def _look_alike_transactions(rng, cfg, people, merchants, community, day_p=None) -> pd.DataFrame`: Pix legítimos que se parecem com partes de uma quadrilha ("negativos difíceis").
+- `def _company_payouts(cfg, people, merchants, day_p=None) -> pd.DataFrame`: Pix de empresas para pessoas fora da folha: entregadores, vendedores de marketplace, reembolsos.
 - `def _salary_days(cfg) -> list[int]`: Dias do período (a partir de 0) em que cai o `salary_business_day`-ésimo dia útil do mês.
 - `def _contestations(rng, cfg, tx: pd.DataFrame) -> pd.DataFrame`: Coluna `contestado_em`: quando a vítima contestou o golpe (vazia nos demais Pix).
 - `def _accounts_table(rng, people, merchants, roles, victims, p_new_fraud_account, companies=()) -> pd.DataFrame`: Tabela de contas: tipo, idade (contas de fraude tendem a ser novas), papel e se é vítima.
@@ -192,6 +193,7 @@ Usadas só dentro do módulo (o nome começa com `_`).
 - [`scripts/01_dados/validar_realismo.py`](scripts.01_dados.md)
 - [`scripts/02_exploracao/analisar_tipo_de_rede.py`](scripts.02_exploracao.md)
 - [`scripts/02_exploracao/inferencia_atributos.py`](scripts.02_exploracao.md)
+- [`scripts/02_exploracao/padroes_no_tempo.py`](scripts.02_exploracao.md)
 - [`scripts/02_exploracao/testes_por_padrao.py`](scripts.02_exploracao.md)
 - [`scripts/02_exploracao/testes_por_padrao_externo.py`](scripts.02_exploracao.md)
 - [`scripts/02_exploracao/visualizar_rede.py`](scripts.02_exploracao.md)
@@ -210,6 +212,7 @@ Usadas só dentro do módulo (o nome começa com `_`).
 - [`scripts/04_avaliacao/avaliar_propagacao.py`](scripts.04_avaliacao.md)
 - [`scripts/04_avaliacao/avaliar_robustez.py`](scripts.04_avaliacao.md)
 - [`scripts/04_avaliacao/avaliar_sementes.py`](scripts.04_avaliacao.md)
+- [`scripts/04_avaliacao/comparar_dataset_realista.py`](scripts.04_avaliacao.md)
 - [`scripts/05_interpretacao/avaliar_fraude_pj.py`](scripts.05_interpretacao.md)
 - [`scripts/05_interpretacao/investigar_calibrado.py`](scripts.05_interpretacao.md)
 - [`scripts/05_interpretacao/investigar_falsos_positivos.py`](scripts.05_interpretacao.md)

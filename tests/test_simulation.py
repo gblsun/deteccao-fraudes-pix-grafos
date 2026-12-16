@@ -363,3 +363,18 @@ def test_front_companies_receive_ordinary_customers():
     already = before["receiver"].isin(front) & before["scenario"].eq("normal")
     assert len(tx) - len(before) == len(sales) - already.sum()  # só entraram vendas
     assert not sales["is_fraud"].any() and len(sales) / len(front) > 10
+
+
+def test_company_payouts_change_nothing_else():
+    companies = replace(SMALL, company_payouts_per_week=20, p_payout_worker=0.1)
+    (before_accounts, before), (accounts, tx) = generate_dataset(SMALL), generate_dataset(companies)
+    payouts, rest = tx[tx["scenario"] == "pagamento_pj"], tx[tx["scenario"] != "pagamento_pj"]
+    pd.testing.assert_frame_equal(accounts, before_accounts)
+    columns = ["timestamp", "sender", "receiver", "amount", "scenario"]
+    pd.testing.assert_frame_equal(rest[columns].reset_index(drop=True), before[columns])
+    kind = accounts.set_index("account_id")["account_type"]
+    assert len(payouts) and not payouts["is_fraud"].any()
+    assert payouts["sender"].map(kind).eq("PJ").all() and payouts["receiver"].map(kind).eq("PF").all()
+    assert payouts.groupby("receiver")["sender"].nunique().max() == 1  # cada pessoa recebe de uma empresa
+    # nesta rede minúscula uma laranja já não recebia golpe; os Pix novos não podem violar mais nada
+    pd.testing.assert_frame_equal(audit_roles(accounts, tx), audit_roles(before_accounts, before))

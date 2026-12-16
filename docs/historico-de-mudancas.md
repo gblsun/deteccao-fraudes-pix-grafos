@@ -13,6 +13,18 @@ está no [diário de pesquisa](diario/diario-de-pesquisa.md).
 
 Volta para o [índice da documentação](mapa-da-pesquisa.md).
 
+## 14/12/2026
+
+Por quê: [diário do dia](diario/2026-12-14.md).
+
+- **Atualiza o teste do investigar_calibrado para as 7 variantes** ([e2c30ce](https://github.com/gblsun/deteccao-fraudes-pix-grafos/commit/e2c30ce20a10))
+  - Alterados: 1 arquivo de teste
+- **Testa os atributos em percentil no calibrado** ([e148c21](https://github.com/gblsun/deteccao-fraudes-pix-grafos/commit/e148c2138d62))
+  - Alterados: 1 arquivo de código
+- **Refaz o AMLworld com todas as moedas e reúne as hipóteses no README** ([10d63b0](https://github.com/gblsun/deteccao-fraudes-pix-grafos/commit/10d63b0373bd))
+  - Novos: 2 figuras (`amlworld_pix_moedas_tipologias.png`, `explorador_streamlit.png`), 5 arquivos de resultado, 2 documentos (`2026-12-14.md`, `hipoteses.md`)
+  - Alterados: 5 arquivos de código, 1 arquivo de teste, 12 documentos
+
 ## 13/12/2026
 
 Por quê: [diário do dia](diario/2026-12-13.md).

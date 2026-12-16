@@ -420,6 +420,13 @@
    ]
   },
   {
+   "caminho": "docs/codigo/pixfraud.run_export.md",
+   "titulo": "`pixfraud.run_export`",
+   "tags": [
+    "codigo"
+   ]
+  },
+  {
    "caminho": "docs/codigo/pixfraud.simulation.md",
    "titulo": "`pixfraud.simulation`",
    "tags": [
@@ -1426,6 +1433,11 @@
   },
   {
    "de": "configs/parametros-dos-experimentos.md",
+   "para": "configs/cenarios_pix_real.yaml",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "configs/parametros-dos-experimentos.md",
    "para": "configs/experimento.yaml",
    "tipo": "arquivo"
   },
@@ -1892,6 +1904,11 @@
   {
    "de": "docs/codigo/mapa-do-codigo.md",
    "para": "docs/codigo/pixfraud.patterns.md",
+   "tipo": "nota"
+  },
+  {
+   "de": "docs/codigo/mapa-do-codigo.md",
+   "para": "docs/codigo/pixfraud.run_export.md",
    "tipo": "nota"
   },
   {
@@ -3680,6 +3697,26 @@
    "tipo": "arquivo"
   },
   {
+   "de": "docs/codigo/pixfraud.run_export.md",
+   "para": "docs/codigo/mapa-do-codigo.md",
+   "tipo": "nota"
+  },
+  {
+   "de": "docs/codigo/pixfraud.run_export.md",
+   "para": "docs/codigo/scripts.04_avaliacao.md",
+   "tipo": "nota"
+  },
+  {
+   "de": "docs/codigo/pixfraud.run_export.md",
+   "para": "scripts/ferramentas/documentar_codigo.py",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "docs/codigo/pixfraud.run_export.md",
+   "para": "src/pixfraud/run_export.py",
+   "tipo": "arquivo"
+  },
+  {
    "de": "docs/codigo/pixfraud.simulation.md",
    "para": "docs/codigo/app.md",
    "tipo": "nota"
@@ -4036,6 +4073,11 @@
   },
   {
    "de": "docs/codigo/scripts.02_exploracao.md",
+   "para": "scripts/02_exploracao/padroes_no_tempo.py",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "docs/codigo/scripts.02_exploracao.md",
    "para": "scripts/02_exploracao/testes_por_padrao.py",
    "tipo": "arquivo"
   },
@@ -4152,6 +4194,11 @@
   {
    "de": "docs/codigo/scripts.04_avaliacao.md",
    "para": "scripts/04_avaliacao/avaliar_sementes.py",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "docs/codigo/scripts.04_avaliacao.md",
+   "para": "scripts/04_avaliacao/comparar_dataset_realista.py",
    "tipo": "arquivo"
   },
   {
@@ -6596,6 +6643,11 @@
   },
   {
    "de": "docs/historico-de-mudancas.md",
+   "para": "docs/diario/2026-12-14.md",
+   "tipo": "nota"
+  },
+  {
+   "de": "docs/historico-de-mudancas.md",
    "para": "docs/diario/diario-de-pesquisa.md",
    "tipo": "nota"
   },
@@ -8526,6 +8578,16 @@
   },
   {
    "de": "docs/resultados.md",
+   "para": "reports/amlworld/results/amlworld_pix_1dia_comparacoes.csv",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "docs/resultados.md",
+   "para": "reports/amlworld/results/amlworld_pix_moedas_1dia_comparacoes.csv",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "docs/resultados.md",
    "para": "reports/amlworld/results/amlworld_pix_moedas_comparacoes.csv",
    "tipo": "arquivo"
   },
@@ -9571,6 +9633,11 @@
   },
   {
    "de": "scripts/mapa-dos-scripts.md",
+   "para": "scripts/02_exploracao/padroes_no_tempo.py",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "scripts/mapa-dos-scripts.md",
    "para": "scripts/02_exploracao/testes_por_padrao.py",
    "tipo": "arquivo"
   },
@@ -9667,6 +9734,11 @@
   {
    "de": "scripts/mapa-dos-scripts.md",
    "para": "scripts/04_avaliacao/avaliar_sementes.py",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "scripts/mapa-dos-scripts.md",
+   "para": "scripts/04_avaliacao/comparar_dataset_realista.py",
    "tipo": "arquivo"
   },
   {

@@ -157,9 +157,9 @@ def test_validar_realismo(tmp_path):
     bcb = tmp_path / "bcb"
     bcb.mkdir()
     # agregados no formato dos dados abertos do Pix (ver pixfraud.bcb), com números redondos
-    pd.DataFrame({"AnoMes": 202506, "PAG_PFPJ": ["PF", "PF", "PJ"], "REC_PFPJ": ["PF", "PJ", "PF"],
-                  "NATUREZA": ["P2P", "P2B", "B2P"], "VALOR": [2000.0, 500.0, 900.0],
-                  "QUANTIDADE": [10, 5, 3]}).to_csv(bcb / "transacoes_202506.csv", index=False)
+    pd.DataFrame({"AnoMes": 202506, "PAG_PFPJ": ["PF", "PF", "PJ", "PJ"], "REC_PFPJ": ["PF", "PJ", "PF", "PJ"],
+                  "NATUREZA": ["P2P", "P2B", "B2P", "B2B"], "VALOR": [2000.0, 500.0, 900.0, 4000.0],
+                  "QUANTIDADE": [10, 5, 3, 2]}).to_csv(bcb / "transacoes_202506.csv", index=False)
     pd.DataFrame({"AnoMes": [202506], "Qtdecontestacoesaceitasacada100mil": [5.0],
                   "ValorPixcontestadosaceitos": [2000.0], "Qtdecontestacoesaceitas": [1]}).to_csv(
         bcb / "fraudes_202506.csv", index=False)
@@ -171,6 +171,8 @@ def test_validar_realismo(tmp_path):
     comparison = pd.read_csv(tmp_path / "results" / "realismo_comparacao.csv").set_index("estatistica")
     assert comparison.loc["fracao_p2b", "bcb"] == pytest.approx(1 / 3)
     assert comparison.loc["ticket_p2p", "bcb"] == pytest.approx(200.0)
+    assert comparison.loc["fracao_pj_pagadora", "bcb"] == pytest.approx(0.25)
+    assert comparison["p_equivalencia"].dropna().between(0, 1).all()
     structure = pd.read_csv(tmp_path / "results" / "realismo_estrutura.csv")
     assert set(structure["estatistica"]) == {"reciprocidade", "transitividade"}
     _check_metadata(tmp_path / "results" / "realismo_meta.json", cenarios={"base"})
@@ -558,3 +560,30 @@ def test_gerar_dataset_com_estrutura_aleatoria(tmp_path):
     assert meta["estrutura"]["estrutura_aleatoria"] and meta["estrutura"]["quadrilhas"]
     accounts = pd.read_csv(tmp_path / "accounts.csv")
     assert (accounts["role"] == "coletor").sum() == len(meta["estrutura"]["quadrilhas"])
+
+
+def test_comparar_dataset_realista(tmp_path):
+    (tmp_path / "config.yaml").write_text(CONFIG, encoding="utf-8")
+    (tmp_path / "cenarios.yaml").write_text(SCENARIOS, encoding="utf-8")
+    _run("comparar_dataset_realista.py", "--config", str(tmp_path / "config.yaml"), "--arquivo-cenarios",
+         str(tmp_path / "cenarios.yaml"), "--cenarios", "base", "dificil", "--sementes", "2", "--saida", str(tmp_path))
+    runs = pd.read_csv(tmp_path / "results" / "pix_real_execucoes.csv")
+    assert len(runs) == 2 * 2 * 2 * 7  # cenários × sementes × modelos × conjuntos
+    assert (runs["achadas_por_rede"] <= runs["fraudes"]).all()
+    comparisons = pd.read_csv(tmp_path / "results" / "pix_real_comparacoes.csv")
+    assert "completo_tempo - completo" in set(comparisons["comparação"])
+    assert (tmp_path / "figures" / "pix_real.png").stat().st_size > 0
+    _check_metadata(tmp_path / "results" / "pix_real_meta.json", cenarios={"base", "dificil"})
+
+
+def test_padroes_no_tempo(tmp_path):
+    (tmp_path / "config.yaml").write_text(CONFIG, encoding="utf-8")
+    (tmp_path / "cenarios.yaml").write_text(
+        "aleatorio: {laundering_typologies: [cadeia, ciclo, espalha_junta, bipartido]}\n", encoding="utf-8")
+    _run("padroes_no_tempo.py", "--config", str(tmp_path / "config.yaml"), "--arquivo-cenarios",
+         str(tmp_path / "cenarios.yaml"), "--variantes", "aleatorio", "--sementes", "2", "--quadrilhas", "8",
+         "--saida", str(tmp_path))
+    summary = pd.read_csv(tmp_path / "results" / "padroes_tempo_resumo.csv")
+    assert set(summary["medida"]) == {"antiga", "no_tempo"} and set(summary["referencia"]) == {"legitimas", "controle"}
+    assert summary["delta_medio"].between(-1, 1).all()
+    assert (tmp_path / "figures" / "padroes_tempo.png").stat().st_size > 0

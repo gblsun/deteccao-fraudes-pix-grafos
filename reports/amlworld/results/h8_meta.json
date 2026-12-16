@@ -1,6 +1,6 @@
 {
-  "gerado_em": "2026-12-13T16:05:02",
-  "commit": "f2f840ac864baf08c7949353b493c4d511886238",
+  "gerado_em": "2026-12-14T15:53:03",
+  "commit": "10d63b0373bdf6949301a417611461d966319d7c",
   "alteracoes_nao_commitadas": true,
   "python": "3.14.7",
   "pacotes": {
@@ -44,6 +44,8 @@
       "p_organizer": 0.0,
       "p_fast_forwarder": 0.0,
       "p_recruited_mule": 0.0,
+      "p_company_fraud_account": 0.0,
+      "front_company_sales": 0,
       "collector_cashout": false,
       "cashout_delay_min": 180,
       "collector_payouts": 0,
@@ -123,7 +125,8 @@
     "isolation_forest",
     "pca",
     "ecod",
-    "knn"
+    "knn",
+    "dbscan"
   ],
   "hipoteses": {
     "fan_in/destino": [
@@ -238,5 +241,5 @@
   "vizinhas": 5,
   "ciclo_max": 5,
   "semente": 42,
-  "duracao_s": 1279
+  "duracao_s": 793
 }

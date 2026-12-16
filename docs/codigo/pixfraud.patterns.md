@@ -124,9 +124,11 @@ Nº de ciclos dirigidos simples, de 3 a `max_len` contas, que passam por cada co
 
 É a marca do *round-tripping*: o dinheiro sai e volta à mesma conta em
 poucos saltos. Pares recíprocos (A paga B, B paga A) ficam de fora, porque
-entre amigos são comuns e diriam pouco. Busca em profundidade limitada a
-partir de cada conta; um ciclo com `m` contas de `nodes` conta uma vez
-para cada uma delas.
+entre amigos são comuns e diriam pouco. Um ciclo com `m` contas de
+`nodes` conta uma vez para cada uma delas.
+
+Até 5 contas, conta com a matriz de adjacência (`_count_cycles`): percorrer
+os ciclos um a um explode quando há contas que pagam centenas de outras.
 
 ### `parallel_paths` (função)
 
@@ -147,12 +149,16 @@ Usadas só dentro do módulo (o nome começa com `_`).
 
 - `def _add(graph: nx.DiGraph, u: str, v: str, amount: float) -> None`: Acrescenta um Pix ao padrão, com o valor arredondado em centavos.
 - `def _merge_edge(graph: nx.DiGraph, u, v, amount: float, count: int) -> None`: Soma valor e contagem numa ligação que já existe, ou cria a ligação.
+- `def _walk_cycles(graph: nx.DiGraph, nodes: Iterable, max_len: int) -> pd.Series`: `cycles_through` por busca em profundidade, para qualquer `max_len`.
+- `def _count_cycles(graph: nx.DiGraph, nodes: list, max_len: int) -> list[int]`: Ciclos simples de 3 a `max_len` (no máximo 5) contas por cada conta, sem percorrê-los.
+- `def _unit(size: int, n: int) -> np.ndarray`: Vetor com 1 na posição `n`.
 
 ## Quem usa este módulo
 
 - [`app/explorador.py`](app.md)
 - [`pixfraud.bursts`](pixfraud.bursts.md)
 - [`scripts/02_exploracao/criar_grafo.py`](scripts.02_exploracao.md)
+- [`scripts/02_exploracao/padroes_no_tempo.py`](scripts.02_exploracao.md)
 - [`scripts/02_exploracao/testes_por_padrao.py`](scripts.02_exploracao.md)
 - [`scripts/02_exploracao/testes_por_padrao_externo.py`](scripts.02_exploracao.md)
 - [`scripts/ferramentas/gerar_ilustracoes.py`](scripts.ferramentas.md)
