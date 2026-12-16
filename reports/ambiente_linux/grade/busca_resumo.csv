@@ -1,0 +1,769 @@
+ambiente,cenario,modelo,atributos,variante,candidato,parametros,ap_media,ap_desvio,redes,escolhido
+Linux (WSL) local,realista,pca,tabular,original,0,"{'components': 'all', 'weighted': True}",0.07097124515936981,0.027565715957439296,3,False
+Linux (WSL) local,realista,pca,tabular,original,1,"{'components': 'all', 'weighted': False}",0.02583430507949426,0.009093690582873869,3,False
+Linux (WSL) local,realista,pca,tabular,original,2,"{'components': 'major', 'weighted': True}",0.02768776072477863,0.007823057192989624,3,False
+Linux (WSL) local,realista,pca,tabular,original,3,"{'components': 'major', 'weighted': False}",0.025325702593713903,0.008387539173156145,3,False
+Linux (WSL) local,realista,pca,tabular,original,4,"{'components': 'minor', 'weighted': True}",0.10248557773802625,0.04814641634391088,3,True
+Linux (WSL) local,realista,pca,tabular,original,5,"{'components': 'minor', 'weighted': False}",0.011030689919171449,0.0034088616141361512,3,False
+Linux (WSL) local,realista,pca,tabular,percentil,0,"{'components': 'all', 'weighted': True}",0.1374917281324796,0.03547722810543,3,True
+Linux (WSL) local,realista,pca,tabular,percentil,1,"{'components': 'all', 'weighted': False}",0.019745655191208144,0.004009959337098494,3,False
+Linux (WSL) local,realista,pca,tabular,percentil,2,"{'components': 'major', 'weighted': True}",0.016994637184334582,0.0029562829352077257,3,False
+Linux (WSL) local,realista,pca,tabular,percentil,3,"{'components': 'major', 'weighted': False}",0.018281562008951632,0.004042477440643633,3,False
+Linux (WSL) local,realista,pca,tabular,percentil,4,"{'components': 'minor', 'weighted': True}",0.11244581449921616,0.0304793270728837,3,False
+Linux (WSL) local,realista,pca,tabular,percentil,5,"{'components': 'minor', 'weighted': False}",0.03898522210511778,0.048336925406309156,3,False
+Linux (WSL) local,realista,pca,grafo,original,0,"{'components': 'all', 'weighted': True}",0.058609908455755116,0.021342228373016796,3,False
+Linux (WSL) local,realista,pca,grafo,original,1,"{'components': 'all', 'weighted': False}",0.02374891555796942,0.007744374502297717,3,False
+Linux (WSL) local,realista,pca,grafo,original,2,"{'components': 'major', 'weighted': True}",0.026715908500079502,0.011415877716137609,3,False
+Linux (WSL) local,realista,pca,grafo,original,3,"{'components': 'major', 'weighted': False}",0.016527844055484946,0.006295866429491897,3,False
+Linux (WSL) local,realista,pca,grafo,original,4,"{'components': 'minor', 'weighted': True}",0.1271173190678416,0.028274429236954727,3,False
+Linux (WSL) local,realista,pca,grafo,original,5,"{'components': 'minor', 'weighted': False}",0.1754391694400997,0.0471048063399155,3,True
+Linux (WSL) local,realista,pca,grafo,percentil,0,"{'components': 'all', 'weighted': True}",0.30338029727963994,0.13249573283747473,3,False
+Linux (WSL) local,realista,pca,grafo,percentil,1,"{'components': 'all', 'weighted': False}",0.05772791954630472,0.022839774531103432,3,False
+Linux (WSL) local,realista,pca,grafo,percentil,2,"{'components': 'major', 'weighted': True}",0.3097041328862123,0.21634589394630574,3,True
+Linux (WSL) local,realista,pca,grafo,percentil,3,"{'components': 'major', 'weighted': False}",0.0487563077968034,0.02424803974921066,3,False
+Linux (WSL) local,realista,pca,grafo,percentil,4,"{'components': 'minor', 'weighted': True}",0.050655226237705055,0.035362245425815224,3,False
+Linux (WSL) local,realista,pca,grafo,percentil,5,"{'components': 'minor', 'weighted': False}",0.023598815865016314,0.009518122523373475,3,False
+Linux (WSL) local,realista,pca,temporal,original,0,"{'components': 'all', 'weighted': True}",0.27309913136929714,0.040232595642296524,3,True
+Linux (WSL) local,realista,pca,temporal,original,1,"{'components': 'all', 'weighted': False}",0.22373134484305265,0.036692299730567264,3,False
+Linux (WSL) local,realista,pca,temporal,original,2,"{'components': 'major', 'weighted': True}",0.27309913136929714,0.040232595642296524,3,False
+Linux (WSL) local,realista,pca,temporal,original,3,"{'components': 'major', 'weighted': False}",0.22373134484305265,0.036692299730567264,3,False
+Linux (WSL) local,realista,pca,temporal,original,4,"{'components': 'minor', 'weighted': True}",0.27309913136929714,0.040232595642296524,3,False
+Linux (WSL) local,realista,pca,temporal,original,5,"{'components': 'minor', 'weighted': False}",0.22373134484305265,0.036692299730567264,3,False
+Linux (WSL) local,realista,pca,temporal,percentil,0,"{'components': 'all', 'weighted': True}",0.5853209043016229,0.04560907981575477,3,False
+Linux (WSL) local,realista,pca,temporal,percentil,1,"{'components': 'all', 'weighted': False}",0.5891425951376187,0.052152913161609284,3,True
+Linux (WSL) local,realista,pca,temporal,percentil,2,"{'components': 'major', 'weighted': True}",0.5853209043016229,0.04560907981575477,3,False
+Linux (WSL) local,realista,pca,temporal,percentil,3,"{'components': 'major', 'weighted': False}",0.5891425951376187,0.052152913161609284,3,False
+Linux (WSL) local,realista,pca,temporal,percentil,4,"{'components': 'minor', 'weighted': True}",0.5853209043016229,0.04560907981575477,3,False
+Linux (WSL) local,realista,pca,temporal,percentil,5,"{'components': 'minor', 'weighted': False}",0.5891425951376187,0.052152913161609284,3,False
+Linux (WSL) local,realista,pca,completo,original,0,"{'components': 'all', 'weighted': True}",0.60135045736945,0.05029449549220017,3,False
+Linux (WSL) local,realista,pca,completo,original,1,"{'components': 'all', 'weighted': False}",0.11915854943402139,0.0358871280961629,3,False
+Linux (WSL) local,realista,pca,completo,original,2,"{'components': 'major', 'weighted': True}",0.3667298150644787,0.08965343996868208,3,False
+Linux (WSL) local,realista,pca,completo,original,3,"{'components': 'major', 'weighted': False}",0.08164098111365072,0.03348386716449526,3,False
+Linux (WSL) local,realista,pca,completo,original,4,"{'components': 'minor', 'weighted': True}",0.6943188356852324,0.04974678445529262,3,True
+Linux (WSL) local,realista,pca,completo,original,5,"{'components': 'minor', 'weighted': False}",0.597216607301449,0.11231456521590157,3,False
+Linux (WSL) local,realista,pca,completo,percentil,0,"{'components': 'all', 'weighted': True}",0.9951923076923076,0.008327167344081112,3,True
+Linux (WSL) local,realista,pca,completo,percentil,1,"{'components': 'all', 'weighted': False}",0.06914419914371354,0.015588737977340937,3,False
+Linux (WSL) local,realista,pca,completo,percentil,2,"{'components': 'major', 'weighted': True}",0.5933621957854855,0.06789792282938141,3,False
+Linux (WSL) local,realista,pca,completo,percentil,3,"{'components': 'major', 'weighted': False}",0.025488699420095805,0.0030577102320785018,3,False
+Linux (WSL) local,realista,pca,completo,percentil,4,"{'components': 'minor', 'weighted': True}",0.8906893756991926,0.01568617554773269,3,False
+Linux (WSL) local,realista,pca,completo,percentil,5,"{'components': 'minor', 'weighted': False}",0.44707288505497794,0.13853227971922796,3,False
+Linux (WSL) local,calibrado,pca,tabular,original,0,"{'components': 'all', 'weighted': True}",0.0565486575069259,0.02032774628728935,3,False
+Linux (WSL) local,calibrado,pca,tabular,original,1,"{'components': 'all', 'weighted': False}",0.02259392914156948,0.0039573508740138996,3,False
+Linux (WSL) local,calibrado,pca,tabular,original,2,"{'components': 'major', 'weighted': True}",0.01132534944044492,0.0021436230024921617,3,False
+Linux (WSL) local,calibrado,pca,tabular,original,3,"{'components': 'major', 'weighted': False}",0.022876434269268192,0.003806475203517781,3,False
+Linux (WSL) local,calibrado,pca,tabular,original,4,"{'components': 'minor', 'weighted': True}",0.3190807710735052,0.27112790085364497,3,True
+Linux (WSL) local,calibrado,pca,tabular,original,5,"{'components': 'minor', 'weighted': False}",0.0029510339369482456,0.000561881925747839,3,False
+Linux (WSL) local,calibrado,pca,tabular,percentil,0,"{'components': 'all', 'weighted': True}",0.04266706049599087,0.01942280066141588,3,True
+Linux (WSL) local,calibrado,pca,tabular,percentil,1,"{'components': 'all', 'weighted': False}",0.009586067146241306,0.0009178457027750847,3,False
+Linux (WSL) local,calibrado,pca,tabular,percentil,2,"{'components': 'major', 'weighted': True}",0.002848792723490756,0.00024055824007044406,3,False
+Linux (WSL) local,calibrado,pca,tabular,percentil,3,"{'components': 'major', 'weighted': False}",0.009083658945477696,0.0013462492554869483,3,False
+Linux (WSL) local,calibrado,pca,tabular,percentil,4,"{'components': 'minor', 'weighted': True}",0.03852237644026686,0.018862729832324465,3,False
+Linux (WSL) local,calibrado,pca,tabular,percentil,5,"{'components': 'minor', 'weighted': False}",0.037197205711626366,0.031115865679354857,3,False
+Linux (WSL) local,calibrado,pca,grafo,original,0,"{'components': 'all', 'weighted': True}",0.007667970563809363,0.0004719693252387268,3,False
+Linux (WSL) local,calibrado,pca,grafo,original,1,"{'components': 'all', 'weighted': False}",0.005554068751271753,0.0007205321744070839,3,False
+Linux (WSL) local,calibrado,pca,grafo,original,2,"{'components': 'major', 'weighted': True}",0.009862567374865764,0.002043767646631072,3,True
+Linux (WSL) local,calibrado,pca,grafo,original,3,"{'components': 'major', 'weighted': False}",0.0057007929280622205,0.000960964500364959,3,False
+Linux (WSL) local,calibrado,pca,grafo,original,4,"{'components': 'minor', 'weighted': True}",0.0020729100569259608,0.0005558750683447349,3,False
+Linux (WSL) local,calibrado,pca,grafo,original,5,"{'components': 'minor', 'weighted': False}",0.0022154940205346353,0.0007472240473554306,3,False
+Linux (WSL) local,calibrado,pca,grafo,percentil,0,"{'components': 'all', 'weighted': True}",0.028966024663880815,0.007785768863096136,3,False
+Linux (WSL) local,calibrado,pca,grafo,percentil,1,"{'components': 'all', 'weighted': False}",0.009481886538381406,0.002085500009746079,3,False
+Linux (WSL) local,calibrado,pca,grafo,percentil,2,"{'components': 'major', 'weighted': True}",0.12798933957256567,0.036956014568863556,3,True
+Linux (WSL) local,calibrado,pca,grafo,percentil,3,"{'components': 'major', 'weighted': False}",0.010642800802592148,0.002239333216573859,3,False
+Linux (WSL) local,calibrado,pca,grafo,percentil,4,"{'components': 'minor', 'weighted': True}",0.0013831716089470847,0.00021124668600984388,3,False
+Linux (WSL) local,calibrado,pca,grafo,percentil,5,"{'components': 'minor', 'weighted': False}",0.001379781684704158,0.0002204902202400858,3,False
+Linux (WSL) local,calibrado,pca,temporal,original,0,"{'components': 'all', 'weighted': True}",0.10051935824071616,0.012746037445513978,3,False
+Linux (WSL) local,calibrado,pca,temporal,original,1,"{'components': 'all', 'weighted': False}",0.10218664540219224,0.012515946591024181,3,True
+Linux (WSL) local,calibrado,pca,temporal,original,2,"{'components': 'major', 'weighted': True}",0.10051935824071616,0.012746037445513978,3,False
+Linux (WSL) local,calibrado,pca,temporal,original,3,"{'components': 'major', 'weighted': False}",0.10218664540219224,0.012515946591024181,3,False
+Linux (WSL) local,calibrado,pca,temporal,original,4,"{'components': 'minor', 'weighted': True}",0.10051935824071616,0.012746037445513978,3,False
+Linux (WSL) local,calibrado,pca,temporal,original,5,"{'components': 'minor', 'weighted': False}",0.10218664540219224,0.012515946591024181,3,False
+Linux (WSL) local,calibrado,pca,temporal,percentil,0,"{'components': 'all', 'weighted': True}",0.1809593199200049,0.03766204589513135,3,False
+Linux (WSL) local,calibrado,pca,temporal,percentil,1,"{'components': 'all', 'weighted': False}",0.20102165952585008,0.033627033954860545,3,True
+Linux (WSL) local,calibrado,pca,temporal,percentil,2,"{'components': 'major', 'weighted': True}",0.1809593199200049,0.03766204589513135,3,False
+Linux (WSL) local,calibrado,pca,temporal,percentil,3,"{'components': 'major', 'weighted': False}",0.20102165952585008,0.033627033954860545,3,False
+Linux (WSL) local,calibrado,pca,temporal,percentil,4,"{'components': 'minor', 'weighted': True}",0.1809593199200049,0.03766204589513135,3,False
+Linux (WSL) local,calibrado,pca,temporal,percentil,5,"{'components': 'minor', 'weighted': False}",0.20102165952585008,0.033627033954860545,3,False
+Linux (WSL) local,calibrado,pca,completo,original,0,"{'components': 'all', 'weighted': True}",0.3068458823182665,0.009063439932248089,3,False
+Linux (WSL) local,calibrado,pca,completo,original,1,"{'components': 'all', 'weighted': False}",0.06763722926953032,0.00128777104752746,3,False
+Linux (WSL) local,calibrado,pca,completo,original,2,"{'components': 'major', 'weighted': True}",0.16668992630321441,0.016159142570836824,3,False
+Linux (WSL) local,calibrado,pca,completo,original,3,"{'components': 'major', 'weighted': False}",0.04772368420811518,0.002025241120950167,3,False
+Linux (WSL) local,calibrado,pca,completo,original,4,"{'components': 'minor', 'weighted': True}",0.38677331286235955,0.0176127040567631,3,True
+Linux (WSL) local,calibrado,pca,completo,original,5,"{'components': 'minor', 'weighted': False}",0.25179461745949494,0.027670504921428026,3,False
+Linux (WSL) local,calibrado,pca,completo,percentil,0,"{'components': 'all', 'weighted': True}",0.7542863003650654,0.039123045082252506,3,True
+Linux (WSL) local,calibrado,pca,completo,percentil,1,"{'components': 'all', 'weighted': False}",0.020943835106124676,0.004215644392813108,3,False
+Linux (WSL) local,calibrado,pca,completo,percentil,2,"{'components': 'major', 'weighted': True}",0.27004079608135206,0.15972067779100702,3,False
+Linux (WSL) local,calibrado,pca,completo,percentil,3,"{'components': 'major', 'weighted': False}",0.006159034697559444,0.0010866654343154906,3,False
+Linux (WSL) local,calibrado,pca,completo,percentil,4,"{'components': 'minor', 'weighted': True}",0.7082765189008108,0.0271760817181879,3,False
+Linux (WSL) local,calibrado,pca,completo,percentil,5,"{'components': 'minor', 'weighted': False}",0.4223432486500312,0.004617523485920718,3,False
+Linux (WSL) local,realista,knn,tabular,original,0,"{'n_neighbors': 10, 'method': 'mean'}",0.10065366173942496,0.034575464750127835,3,False
+Linux (WSL) local,realista,knn,tabular,original,1,"{'n_neighbors': 3, 'method': 'mean'}",0.0906585241964298,0.018151356754345045,3,False
+Linux (WSL) local,realista,knn,tabular,original,2,"{'n_neighbors': 5, 'method': 'mean'}",0.10480732016539061,0.024222432102076426,3,False
+Linux (WSL) local,realista,knn,tabular,original,3,"{'n_neighbors': 5, 'method': 'largest'}",0.11179483323830804,0.042684702211470374,3,True
+Linux (WSL) local,realista,knn,tabular,original,4,"{'n_neighbors': 20, 'method': 'mean'}",0.08554305887100482,0.03335061201400041,3,False
+Linux (WSL) local,realista,knn,tabular,original,5,"{'n_neighbors': 80, 'method': 'largest'}",0.03287963413796824,0.014549360203755317,3,False
+Linux (WSL) local,realista,knn,tabular,percentil,0,"{'n_neighbors': 10, 'method': 'mean'}",0.05727578075373713,0.05231829563814999,3,True
+Linux (WSL) local,realista,knn,tabular,percentil,1,"{'n_neighbors': 3, 'method': 'mean'}",0.05299158412930579,0.04888063366911152,3,False
+Linux (WSL) local,realista,knn,tabular,percentil,2,"{'n_neighbors': 5, 'method': 'mean'}",0.05473272888413233,0.05067951380045254,3,False
+Linux (WSL) local,realista,knn,tabular,percentil,3,"{'n_neighbors': 5, 'method': 'largest'}",0.05632546694449255,0.05457241487601076,3,False
+Linux (WSL) local,realista,knn,tabular,percentil,4,"{'n_neighbors': 20, 'method': 'mean'}",0.044196568387733476,0.018521327326837613,3,False
+Linux (WSL) local,realista,knn,tabular,percentil,5,"{'n_neighbors': 80, 'method': 'largest'}",0.015179443966703699,0.0031471824178794278,3,False
+Linux (WSL) local,realista,knn,grafo,original,0,"{'n_neighbors': 10, 'method': 'mean'}",0.2009087149834883,0.015265266700085595,3,False
+Linux (WSL) local,realista,knn,grafo,original,1,"{'n_neighbors': 3, 'method': 'mean'}",0.22463848024376967,0.03417887550107511,3,True
+Linux (WSL) local,realista,knn,grafo,original,2,"{'n_neighbors': 5, 'method': 'mean'}",0.21981039028974939,0.024321303588878546,3,False
+Linux (WSL) local,realista,knn,grafo,original,3,"{'n_neighbors': 5, 'method': 'largest'}",0.2111279688171841,0.013783630829811442,3,False
+Linux (WSL) local,realista,knn,grafo,original,4,"{'n_neighbors': 20, 'method': 'mean'}",0.17894733540160837,0.013153216292832809,3,False
+Linux (WSL) local,realista,knn,grafo,original,5,"{'n_neighbors': 80, 'method': 'largest'}",0.07235119183496869,0.01242768375864666,3,False
+Linux (WSL) local,realista,knn,grafo,percentil,0,"{'n_neighbors': 10, 'method': 'mean'}",0.1365063778347985,0.06948269456799554,3,False
+Linux (WSL) local,realista,knn,grafo,percentil,1,"{'n_neighbors': 3, 'method': 'mean'}",0.047084561929017714,0.02882990493932104,3,False
+Linux (WSL) local,realista,knn,grafo,percentil,2,"{'n_neighbors': 5, 'method': 'mean'}",0.06826388155907938,0.03401043778387603,3,False
+Linux (WSL) local,realista,knn,grafo,percentil,3,"{'n_neighbors': 5, 'method': 'largest'}",0.14797157645444273,0.09923212852426026,3,False
+Linux (WSL) local,realista,knn,grafo,percentil,4,"{'n_neighbors': 20, 'method': 'mean'}",0.2593872483321905,0.09203718075913521,3,False
+Linux (WSL) local,realista,knn,grafo,percentil,5,"{'n_neighbors': 80, 'method': 'largest'}",0.3360327325874617,0.16038235112802932,3,True
+Linux (WSL) local,realista,knn,temporal,original,0,"{'n_neighbors': 10, 'method': 'mean'}",0.4359519157312049,0.09343926639726179,3,False
+Linux (WSL) local,realista,knn,temporal,original,1,"{'n_neighbors': 3, 'method': 'mean'}",0.4178244982175392,0.11469040886201057,3,False
+Linux (WSL) local,realista,knn,temporal,original,2,"{'n_neighbors': 5, 'method': 'mean'}",0.44311081175377476,0.10939918952272983,3,False
+Linux (WSL) local,realista,knn,temporal,original,3,"{'n_neighbors': 5, 'method': 'largest'}",0.4483130996863716,0.10009927061894146,3,True
+Linux (WSL) local,realista,knn,temporal,original,4,"{'n_neighbors': 20, 'method': 'mean'}",0.4193213738597856,0.08122733457935069,3,False
+Linux (WSL) local,realista,knn,temporal,original,5,"{'n_neighbors': 80, 'method': 'largest'}",0.2489371591012192,0.03570142545980758,3,False
+Linux (WSL) local,realista,knn,temporal,percentil,0,"{'n_neighbors': 10, 'method': 'mean'}",0.0717765703451236,0.013916562660551898,3,False
+Linux (WSL) local,realista,knn,temporal,percentil,1,"{'n_neighbors': 3, 'method': 'mean'}",0.07404822891707422,0.017613684759649226,3,False
+Linux (WSL) local,realista,knn,temporal,percentil,2,"{'n_neighbors': 5, 'method': 'mean'}",0.07163122146069727,0.01741280188753461,3,False
+Linux (WSL) local,realista,knn,temporal,percentil,3,"{'n_neighbors': 5, 'method': 'largest'}",0.05349501591398098,0.019634161167014,3,False
+Linux (WSL) local,realista,knn,temporal,percentil,4,"{'n_neighbors': 20, 'method': 'mean'}",0.16955203891373508,0.05719448967682975,3,False
+Linux (WSL) local,realista,knn,temporal,percentil,5,"{'n_neighbors': 80, 'method': 'largest'}",0.6828812756637137,0.09445794912246809,3,True
+Linux (WSL) local,realista,knn,completo,original,0,"{'n_neighbors': 10, 'method': 'mean'}",0.40831176578452005,0.0328476402964311,3,False
+Linux (WSL) local,realista,knn,completo,original,1,"{'n_neighbors': 3, 'method': 'mean'}",0.2400683519649047,0.03966943746724736,3,False
+Linux (WSL) local,realista,knn,completo,original,2,"{'n_neighbors': 5, 'method': 'mean'}",0.27371326680159674,0.0416759822994011,3,False
+Linux (WSL) local,realista,knn,completo,original,3,"{'n_neighbors': 5, 'method': 'largest'}",0.34319408055642814,0.05055380051805793,3,False
+Linux (WSL) local,realista,knn,completo,original,4,"{'n_neighbors': 20, 'method': 'mean'}",0.47185581222455086,0.05740027305135698,3,True
+Linux (WSL) local,realista,knn,completo,original,5,"{'n_neighbors': 80, 'method': 'largest'}",0.3063471157198943,0.058323801353339776,3,False
+Linux (WSL) local,realista,knn,completo,percentil,0,"{'n_neighbors': 10, 'method': 'mean'}",0.5351091082623836,0.07371435399613886,3,False
+Linux (WSL) local,realista,knn,completo,percentil,1,"{'n_neighbors': 3, 'method': 'mean'}",0.26775874413142003,0.04003387024869293,3,False
+Linux (WSL) local,realista,knn,completo,percentil,2,"{'n_neighbors': 5, 'method': 'mean'}",0.35462566632301323,0.028663435834174366,3,False
+Linux (WSL) local,realista,knn,completo,percentil,3,"{'n_neighbors': 5, 'method': 'largest'}",0.5555913621408943,0.16903181963394368,3,False
+Linux (WSL) local,realista,knn,completo,percentil,4,"{'n_neighbors': 20, 'method': 'mean'}",0.7108436685001861,0.09023926971482472,3,False
+Linux (WSL) local,realista,knn,completo,percentil,5,"{'n_neighbors': 80, 'method': 'largest'}",0.76743267799087,0.09289718657803947,3,True
+Linux (WSL) local,calibrado,knn,tabular,original,0,"{'n_neighbors': 10, 'method': 'mean'}",0.07774470526034558,0.015343915111169408,3,False
+Linux (WSL) local,calibrado,knn,tabular,original,1,"{'n_neighbors': 3, 'method': 'mean'}",0.07035419935875876,0.027762141706903692,3,False
+Linux (WSL) local,calibrado,knn,tabular,original,2,"{'n_neighbors': 5, 'method': 'mean'}",0.07423650808400097,0.028264096009124145,3,False
+Linux (WSL) local,calibrado,knn,tabular,original,3,"{'n_neighbors': 5, 'method': 'largest'}",0.07366460408043285,0.027926994126839248,3,False
+Linux (WSL) local,calibrado,knn,tabular,original,4,"{'n_neighbors': 20, 'method': 'mean'}",0.07957879627709509,0.01241999511756755,3,True
+Linux (WSL) local,calibrado,knn,tabular,original,5,"{'n_neighbors': 80, 'method': 'largest'}",0.04256638652004904,0.00898350564778988,3,False
+Linux (WSL) local,calibrado,knn,tabular,percentil,0,"{'n_neighbors': 10, 'method': 'mean'}",0.00612596308597511,0.0028837568130614835,3,False
+Linux (WSL) local,calibrado,knn,tabular,percentil,1,"{'n_neighbors': 3, 'method': 'mean'}",0.004365294138248939,0.0017306950314804176,3,False
+Linux (WSL) local,calibrado,knn,tabular,percentil,2,"{'n_neighbors': 5, 'method': 'mean'}",0.00496143633395706,0.002092075469974772,3,False
+Linux (WSL) local,calibrado,knn,tabular,percentil,3,"{'n_neighbors': 5, 'method': 'largest'}",0.005947390076686957,0.0025316047206455526,3,False
+Linux (WSL) local,calibrado,knn,tabular,percentil,4,"{'n_neighbors': 20, 'method': 'mean'}",0.007241507259516435,0.003910141342316718,3,True
+Linux (WSL) local,calibrado,knn,tabular,percentil,5,"{'n_neighbors': 80, 'method': 'largest'}",0.006127377313893292,0.003567475052038389,3,False
+Linux (WSL) local,calibrado,knn,grafo,original,0,"{'n_neighbors': 10, 'method': 'mean'}",0.01965999200894541,0.011362584200231538,3,False
+Linux (WSL) local,calibrado,knn,grafo,original,1,"{'n_neighbors': 3, 'method': 'mean'}",0.021407644478727266,0.013283851484726505,3,True
+Linux (WSL) local,calibrado,knn,grafo,original,2,"{'n_neighbors': 5, 'method': 'mean'}",0.02107537552547538,0.012907636430737016,3,False
+Linux (WSL) local,calibrado,knn,grafo,original,3,"{'n_neighbors': 5, 'method': 'largest'}",0.019578328376011835,0.011806136354906438,3,False
+Linux (WSL) local,calibrado,knn,grafo,original,4,"{'n_neighbors': 20, 'method': 'mean'}",0.018387383262748275,0.009285968876212743,3,False
+Linux (WSL) local,calibrado,knn,grafo,original,5,"{'n_neighbors': 80, 'method': 'largest'}",0.013541724843260909,0.0032346203272721145,3,False
+Linux (WSL) local,calibrado,knn,grafo,percentil,0,"{'n_neighbors': 10, 'method': 'mean'}",0.028100386748319436,0.03683304581568931,3,False
+Linux (WSL) local,calibrado,knn,grafo,percentil,1,"{'n_neighbors': 3, 'method': 'mean'}",0.030595353901477673,0.044604591479014,3,False
+Linux (WSL) local,calibrado,knn,grafo,percentil,2,"{'n_neighbors': 5, 'method': 'mean'}",0.03087166340325731,0.0443324413571858,3,False
+Linux (WSL) local,calibrado,knn,grafo,percentil,3,"{'n_neighbors': 5, 'method': 'largest'}",0.032475053119273116,0.04365871860742139,3,False
+Linux (WSL) local,calibrado,knn,grafo,percentil,4,"{'n_neighbors': 20, 'method': 'mean'}",0.028557900546269065,0.032221895574982805,3,False
+Linux (WSL) local,calibrado,knn,grafo,percentil,5,"{'n_neighbors': 80, 'method': 'largest'}",0.06268896160902869,0.02325234967570526,3,True
+Linux (WSL) local,calibrado,knn,temporal,original,0,"{'n_neighbors': 10, 'method': 'mean'}",0.2918830268906793,0.12522250184391467,3,False
+Linux (WSL) local,calibrado,knn,temporal,original,1,"{'n_neighbors': 3, 'method': 'mean'}",0.23581432624179846,0.08148272404028517,3,False
+Linux (WSL) local,calibrado,knn,temporal,original,2,"{'n_neighbors': 5, 'method': 'mean'}",0.2986181283688771,0.12346484610612152,3,False
+Linux (WSL) local,calibrado,knn,temporal,original,3,"{'n_neighbors': 5, 'method': 'largest'}",0.3364649950385116,0.14204818485560758,3,True
+Linux (WSL) local,calibrado,knn,temporal,original,4,"{'n_neighbors': 20, 'method': 'mean'}",0.264425515176728,0.09598277474944447,3,False
+Linux (WSL) local,calibrado,knn,temporal,original,5,"{'n_neighbors': 80, 'method': 'largest'}",0.16646047292631136,0.008047305749986147,3,False
+Linux (WSL) local,calibrado,knn,temporal,percentil,0,"{'n_neighbors': 10, 'method': 'mean'}",0.008015628676553617,0.0016231192794448493,3,True
+Linux (WSL) local,calibrado,knn,temporal,percentil,1,"{'n_neighbors': 3, 'method': 'mean'}",0.006386524548010398,0.0007533920919709912,3,False
+Linux (WSL) local,calibrado,knn,temporal,percentil,2,"{'n_neighbors': 5, 'method': 'mean'}",0.007139082463207877,0.0008582264596471856,3,False
+Linux (WSL) local,calibrado,knn,temporal,percentil,3,"{'n_neighbors': 5, 'method': 'largest'}",0.007419401576990022,0.0007872612014274622,3,False
+Linux (WSL) local,calibrado,knn,temporal,percentil,4,"{'n_neighbors': 20, 'method': 'mean'}",0.007809444862878506,0.0014040440634231716,3,False
+Linux (WSL) local,calibrado,knn,temporal,percentil,5,"{'n_neighbors': 80, 'method': 'largest'}",0.007446668202098747,0.0005536428562052198,3,False
+Linux (WSL) local,calibrado,knn,completo,original,0,"{'n_neighbors': 10, 'method': 'mean'}",0.11805805292651671,0.04197592631247039,3,False
+Linux (WSL) local,calibrado,knn,completo,original,1,"{'n_neighbors': 3, 'method': 'mean'}",0.06226821548700226,0.01768830979879378,3,False
+Linux (WSL) local,calibrado,knn,completo,original,2,"{'n_neighbors': 5, 'method': 'mean'}",0.08134557395436692,0.03409718193944265,3,False
+Linux (WSL) local,calibrado,knn,completo,original,3,"{'n_neighbors': 5, 'method': 'largest'}",0.10708562226274565,0.04887611283376576,3,False
+Linux (WSL) local,calibrado,knn,completo,original,4,"{'n_neighbors': 20, 'method': 'mean'}",0.1700291526148745,0.03138496994586685,3,True
+Linux (WSL) local,calibrado,knn,completo,original,5,"{'n_neighbors': 80, 'method': 'largest'}",0.14670211826047944,0.006681506315229336,3,False
+Linux (WSL) local,calibrado,knn,completo,percentil,0,"{'n_neighbors': 10, 'method': 'mean'}",0.19387290380667488,0.24446431203284433,3,False
+Linux (WSL) local,calibrado,knn,completo,percentil,1,"{'n_neighbors': 3, 'method': 'mean'}",0.11870996305929016,0.134491355355469,3,False
+Linux (WSL) local,calibrado,knn,completo,percentil,2,"{'n_neighbors': 5, 'method': 'mean'}",0.1411930278672983,0.17137237393451596,3,False
+Linux (WSL) local,calibrado,knn,completo,percentil,3,"{'n_neighbors': 5, 'method': 'largest'}",0.1892787785477311,0.23865446827916628,3,False
+Linux (WSL) local,calibrado,knn,completo,percentil,4,"{'n_neighbors': 20, 'method': 'mean'}",0.26591327613440185,0.20429709646424962,3,False
+Linux (WSL) local,calibrado,knn,completo,percentil,5,"{'n_neighbors': 80, 'method': 'largest'}",0.6144756136884567,0.110750799819667,3,True
+Linux (WSL) local,realista,dbscan,tabular,original,0,{'min_samples': 10},0.09330238968007458,0.04212975227354004,3,False
+Linux (WSL) local,realista,dbscan,tabular,original,1,{'min_samples': 3},0.09286254406435966,0.017575824454893717,3,False
+Linux (WSL) local,realista,dbscan,tabular,original,2,{'min_samples': 5},0.1195291944305602,0.04985428227513235,3,True
+Linux (WSL) local,realista,dbscan,tabular,original,3,{'min_samples': 20},0.06420758052848442,0.02745544662258973,3,False
+Linux (WSL) local,realista,dbscan,tabular,original,4,{'min_samples': 80},0.0331375998030794,0.014553705581786175,3,False
+Linux (WSL) local,realista,dbscan,tabular,original,5,{'min_samples': 160},0.025103686906035927,0.01047676964193412,3,False
+Linux (WSL) local,realista,dbscan,tabular,percentil,0,{'min_samples': 10},0.03628009140642942,0.011379495474039533,3,False
+Linux (WSL) local,realista,dbscan,tabular,percentil,1,{'min_samples': 3},0.03891949693820824,0.02576674384462707,3,False
+Linux (WSL) local,realista,dbscan,tabular,percentil,2,{'min_samples': 5},0.039423385837715014,0.02163610285074357,3,True
+Linux (WSL) local,realista,dbscan,tabular,percentil,3,{'min_samples': 20},0.028474497064319784,0.007392480869472457,3,False
+Linux (WSL) local,realista,dbscan,tabular,percentil,4,{'min_samples': 80},0.015167821114045835,0.0031383782015147617,3,False
+Linux (WSL) local,realista,dbscan,tabular,percentil,5,{'min_samples': 160},0.012901706617516018,0.001842782505607088,3,False
+Linux (WSL) local,realista,dbscan,grafo,original,0,{'min_samples': 10},0.17872261676597234,0.01714809066659648,3,False
+Linux (WSL) local,realista,dbscan,grafo,original,1,{'min_samples': 3},0.22275662910190652,0.019570161691501047,3,True
+Linux (WSL) local,realista,dbscan,grafo,original,2,{'min_samples': 5},0.2152366430045487,0.01419417612879366,3,False
+Linux (WSL) local,realista,dbscan,grafo,original,3,{'min_samples': 20},0.14582538728999206,0.016401282169207138,3,False
+Linux (WSL) local,realista,dbscan,grafo,original,4,{'min_samples': 80},0.07370742933211394,0.012568964859590323,3,False
+Linux (WSL) local,realista,dbscan,grafo,original,5,{'min_samples': 160},0.046618461645315225,0.009338663772041556,3,False
+Linux (WSL) local,realista,dbscan,grafo,percentil,0,{'min_samples': 10},0.26250600010263353,0.14532646738011049,3,False
+Linux (WSL) local,realista,dbscan,grafo,percentil,1,{'min_samples': 3},0.04955360398099912,0.03168751554872249,3,False
+Linux (WSL) local,realista,dbscan,grafo,percentil,2,{'min_samples': 5},0.1081229641975014,0.059324127563789415,3,False
+Linux (WSL) local,realista,dbscan,grafo,percentil,3,{'min_samples': 20},0.39670080049042195,0.11080058399122075,3,True
+Linux (WSL) local,realista,dbscan,grafo,percentil,4,{'min_samples': 80},0.3255531228957575,0.13733216650099603,3,False
+Linux (WSL) local,realista,dbscan,grafo,percentil,5,{'min_samples': 160},0.2576990633992707,0.16019707965037272,3,False
+Linux (WSL) local,realista,dbscan,temporal,original,0,{'min_samples': 10},0.46827937369800576,0.07730441950961041,3,True
+Linux (WSL) local,realista,dbscan,temporal,original,1,{'min_samples': 3},0.4322720337626132,0.13479760258837298,3,False
+Linux (WSL) local,realista,dbscan,temporal,original,2,{'min_samples': 5},0.4513634749828102,0.12334492578802807,3,False
+Linux (WSL) local,realista,dbscan,temporal,original,3,{'min_samples': 20},0.39451773707783694,0.0733233068969763,3,False
+Linux (WSL) local,realista,dbscan,temporal,original,4,{'min_samples': 80},0.24871453885741043,0.03604346484562414,3,False
+Linux (WSL) local,realista,dbscan,temporal,original,5,{'min_samples': 160},0.22926892435832036,0.0398951569185522,3,False
+Linux (WSL) local,realista,dbscan,temporal,percentil,0,{'min_samples': 10},0.09299580730880025,0.01656815652313053,3,False
+Linux (WSL) local,realista,dbscan,temporal,percentil,1,{'min_samples': 3},0.07023730166101784,0.020220182378162227,3,False
+Linux (WSL) local,realista,dbscan,temporal,percentil,2,{'min_samples': 5},0.05838607136466641,0.016337228690584085,3,False
+Linux (WSL) local,realista,dbscan,temporal,percentil,3,{'min_samples': 20},0.1352040920764233,0.060738931112090264,3,False
+Linux (WSL) local,realista,dbscan,temporal,percentil,4,{'min_samples': 80},0.6828165638642609,0.09473711889770643,3,False
+Linux (WSL) local,realista,dbscan,temporal,percentil,5,{'min_samples': 160},0.7131380060764033,0.1046691996703823,3,True
+Linux (WSL) local,realista,dbscan,completo,original,0,{'min_samples': 10},0.5110595616266481,0.03895478866357998,3,True
+Linux (WSL) local,realista,dbscan,completo,original,1,{'min_samples': 3},0.2424854633526625,0.017136579324084075,3,False
+Linux (WSL) local,realista,dbscan,completo,original,2,{'min_samples': 5},0.31133661989548644,0.05484791601490073,3,False
+Linux (WSL) local,realista,dbscan,completo,original,3,{'min_samples': 20},0.46468378309173736,0.05684282158389964,3,False
+Linux (WSL) local,realista,dbscan,completo,original,4,{'min_samples': 80},0.30784941185134646,0.05847401164690962,3,False
+Linux (WSL) local,realista,dbscan,completo,original,5,{'min_samples': 160},0.1578866019378374,0.04508786744781601,3,False
+Linux (WSL) local,realista,dbscan,completo,percentil,0,{'min_samples': 10},0.7891505152788402,0.10030734909242271,3,False
+Linux (WSL) local,realista,dbscan,completo,percentil,1,{'min_samples': 3},0.2582053892847203,0.04403842444435609,3,False
+Linux (WSL) local,realista,dbscan,completo,percentil,2,{'min_samples': 5},0.4306213257461446,0.08440377463448663,3,False
+Linux (WSL) local,realista,dbscan,completo,percentil,3,{'min_samples': 20},0.8557818108565179,0.03982543705378972,3,True
+Linux (WSL) local,realista,dbscan,completo,percentil,4,{'min_samples': 80},0.768069745797478,0.09301897751955071,3,False
+Linux (WSL) local,realista,dbscan,completo,percentil,5,{'min_samples': 160},0.6266583423735789,0.1402503570305121,3,False
+Linux (WSL) local,calibrado,dbscan,tabular,original,0,{'min_samples': 10},0.09203624213655841,0.015328439460577211,3,True
+Linux (WSL) local,calibrado,dbscan,tabular,original,1,{'min_samples': 3},0.07102608582752715,0.032131208949281384,3,False
+Linux (WSL) local,calibrado,dbscan,tabular,original,2,{'min_samples': 5},0.07540642187798913,0.027571861737876905,3,False
+Linux (WSL) local,calibrado,dbscan,tabular,original,3,{'min_samples': 20},0.07611802728408151,0.015853125145566367,3,False
+Linux (WSL) local,calibrado,dbscan,tabular,original,4,{'min_samples': 80},0.0429057355742288,0.009075819373079554,3,False
+Linux (WSL) local,calibrado,dbscan,tabular,original,5,{'min_samples': 160},0.030759924475637187,0.005833806918717611,3,False
+Linux (WSL) local,calibrado,dbscan,tabular,percentil,0,{'min_samples': 10},0.007165580828844203,0.003936068287067449,3,False
+Linux (WSL) local,calibrado,dbscan,tabular,percentil,1,{'min_samples': 3},0.006699093681884948,0.0049518248306144935,3,False
+Linux (WSL) local,calibrado,dbscan,tabular,percentil,2,{'min_samples': 5},0.006014543204614896,0.00288194918391933,3,False
+Linux (WSL) local,calibrado,dbscan,tabular,percentil,3,{'min_samples': 20},0.008945659990779382,0.005347422740923466,3,True
+Linux (WSL) local,calibrado,dbscan,tabular,percentil,4,{'min_samples': 80},0.006112311857990389,0.003606390490914438,3,False
+Linux (WSL) local,calibrado,dbscan,tabular,percentil,5,{'min_samples': 160},0.004433986261946692,0.002050000412184216,3,False
+Linux (WSL) local,calibrado,dbscan,grafo,original,0,{'min_samples': 10},0.017840545482307315,0.009467576139896095,3,False
+Linux (WSL) local,calibrado,dbscan,grafo,original,1,{'min_samples': 3},0.02147093344471601,0.014495295933006691,3,True
+Linux (WSL) local,calibrado,dbscan,grafo,original,2,{'min_samples': 5},0.020958982870652464,0.013170215436212973,3,False
+Linux (WSL) local,calibrado,dbscan,grafo,original,3,{'min_samples': 20},0.01675366023434023,0.006561652744840828,3,False
+Linux (WSL) local,calibrado,dbscan,grafo,original,4,{'min_samples': 80},0.013555934007531148,0.003232981292687738,3,False
+Linux (WSL) local,calibrado,dbscan,grafo,original,5,{'min_samples': 160},0.012084292674595673,0.0016294425287030508,3,False
+Linux (WSL) local,calibrado,dbscan,grafo,percentil,0,{'min_samples': 10},0.02639679866628836,0.028507601187443287,3,False
+Linux (WSL) local,calibrado,dbscan,grafo,percentil,1,{'min_samples': 3},0.03475905348300957,0.051671290000189454,3,False
+Linux (WSL) local,calibrado,dbscan,grafo,percentil,2,{'min_samples': 5},0.029491657645452404,0.03806706201400546,3,False
+Linux (WSL) local,calibrado,dbscan,grafo,percentil,3,{'min_samples': 20},0.02460629889703425,0.013443143519287815,3,False
+Linux (WSL) local,calibrado,dbscan,grafo,percentil,4,{'min_samples': 80},0.0621621598309706,0.022941458247013196,3,False
+Linux (WSL) local,calibrado,dbscan,grafo,percentil,5,{'min_samples': 160},0.08478575157587868,0.022688735131562644,3,True
+Linux (WSL) local,calibrado,dbscan,temporal,original,0,{'min_samples': 10},0.27961881452990217,0.11830217273478642,3,False
+Linux (WSL) local,calibrado,dbscan,temporal,original,1,{'min_samples': 3},0.21869078057333527,0.07803613671904439,3,False
+Linux (WSL) local,calibrado,dbscan,temporal,original,2,{'min_samples': 5},0.33035514338881994,0.13429113693913003,3,True
+Linux (WSL) local,calibrado,dbscan,temporal,original,3,{'min_samples': 20},0.22049913896525322,0.01899592016603934,3,False
+Linux (WSL) local,calibrado,dbscan,temporal,original,4,{'min_samples': 80},0.16729710417021862,0.010199682151745876,3,False
+Linux (WSL) local,calibrado,dbscan,temporal,original,5,{'min_samples': 160},0.13116175523631554,0.014516243373620546,3,False
+Linux (WSL) local,calibrado,dbscan,temporal,percentil,0,{'min_samples': 10},0.00831692542306428,0.0014388516006852321,3,False
+Linux (WSL) local,calibrado,dbscan,temporal,percentil,1,{'min_samples': 3},0.006121335377475186,0.00044305588120563877,3,False
+Linux (WSL) local,calibrado,dbscan,temporal,percentil,2,{'min_samples': 5},0.007274737180544436,0.0012491359700493173,3,False
+Linux (WSL) local,calibrado,dbscan,temporal,percentil,3,{'min_samples': 20},0.007576745024128822,0.0016396939810271697,3,False
+Linux (WSL) local,calibrado,dbscan,temporal,percentil,4,{'min_samples': 80},0.007449712119298929,0.0005460019450911532,3,False
+Linux (WSL) local,calibrado,dbscan,temporal,percentil,5,{'min_samples': 160},0.026211759340751737,0.010032215442678006,3,True
+Linux (WSL) local,calibrado,dbscan,completo,original,0,{'min_samples': 10},0.15105088133105402,0.052460451062479076,3,False
+Linux (WSL) local,calibrado,dbscan,completo,original,1,{'min_samples': 3},0.07198004813663617,0.02382811703713929,3,False
+Linux (WSL) local,calibrado,dbscan,completo,original,2,{'min_samples': 5},0.0868316459661576,0.03104715813160473,3,False
+Linux (WSL) local,calibrado,dbscan,completo,original,3,{'min_samples': 20},0.19111589825426278,0.021375881559519628,3,True
+Linux (WSL) local,calibrado,dbscan,completo,original,4,{'min_samples': 80},0.14685892574762952,0.006431002034968198,3,False
+Linux (WSL) local,calibrado,dbscan,completo,original,5,{'min_samples': 160},0.12451856838845676,0.0005417101067454712,3,False
+Linux (WSL) local,calibrado,dbscan,completo,percentil,0,{'min_samples': 10},0.30388250921707144,0.23366812196182454,3,False
+Linux (WSL) local,calibrado,dbscan,completo,percentil,1,{'min_samples': 3},0.14674090215883548,0.1669527327259238,3,False
+Linux (WSL) local,calibrado,dbscan,completo,percentil,2,{'min_samples': 5},0.18762174210727658,0.24081178847585427,3,False
+Linux (WSL) local,calibrado,dbscan,completo,percentil,3,{'min_samples': 20},0.5595231253071608,0.07335928297870443,3,False
+Linux (WSL) local,calibrado,dbscan,completo,percentil,4,{'min_samples': 80},0.6162325674643786,0.11170021726210747,3,True
+Linux (WSL) local,calibrado,dbscan,completo,percentil,5,{'min_samples': 160},0.6109602931330185,0.11913349741296696,3,False
+Linux (WSL) local,realista,local_outlier_factor,tabular,original,0,{'n_neighbors': 20},0.19037563459858806,0.09263980104053947,3,False
+Linux (WSL) local,realista,local_outlier_factor,tabular,original,1,{'n_neighbors': 5},0.23034939888283792,0.0921654119924374,3,False
+Linux (WSL) local,realista,local_outlier_factor,tabular,original,2,{'n_neighbors': 10},0.24180794829808927,0.10889651956687192,3,True
+Linux (WSL) local,realista,local_outlier_factor,tabular,original,3,{'n_neighbors': 50},0.12831696529628756,0.06538499483108044,3,False
+Linux (WSL) local,realista,local_outlier_factor,tabular,original,4,{'n_neighbors': 100},0.10957168395593486,0.060444084031238986,3,False
+Linux (WSL) local,realista,local_outlier_factor,tabular,original,5,{'n_neighbors': 200},0.059994736951734844,0.02797471836299566,3,False
+Linux (WSL) local,realista,local_outlier_factor,tabular,percentil,0,{'n_neighbors': 20},0.18540032664379988,0.08007569215440359,3,False
+Linux (WSL) local,realista,local_outlier_factor,tabular,percentil,1,{'n_neighbors': 5},0.1622540355565857,0.11346847613338801,3,False
+Linux (WSL) local,realista,local_outlier_factor,tabular,percentil,2,{'n_neighbors': 10},0.18691073853298676,0.09222395809502967,3,True
+Linux (WSL) local,realista,local_outlier_factor,tabular,percentil,3,{'n_neighbors': 50},0.10713061739244574,0.05291343105920717,3,False
+Linux (WSL) local,realista,local_outlier_factor,tabular,percentil,4,{'n_neighbors': 100},0.08283259977553901,0.04660802256571254,3,False
+Linux (WSL) local,realista,local_outlier_factor,tabular,percentil,5,{'n_neighbors': 200},0.06539544203903166,0.04882789170480317,3,False
+Linux (WSL) local,realista,local_outlier_factor,grafo,original,0,{'n_neighbors': 20},0.11765280716485223,0.007494981575041832,3,False
+Linux (WSL) local,realista,local_outlier_factor,grafo,original,1,{'n_neighbors': 5},0.10278957996652784,0.05892815247900318,3,False
+Linux (WSL) local,realista,local_outlier_factor,grafo,original,2,{'n_neighbors': 10},0.11890502094330091,0.04393136467620966,3,True
+Linux (WSL) local,realista,local_outlier_factor,grafo,original,3,{'n_neighbors': 50},0.11360316809305109,0.004205089400417564,3,False
+Linux (WSL) local,realista,local_outlier_factor,grafo,original,4,{'n_neighbors': 100},0.11790571236437512,0.006255082842966599,3,False
+Linux (WSL) local,realista,local_outlier_factor,grafo,original,5,{'n_neighbors': 200},0.062202440926200225,0.012964624279136363,3,False
+Linux (WSL) local,realista,local_outlier_factor,grafo,percentil,0,{'n_neighbors': 20},0.11845606730746816,0.0711695764407446,3,False
+Linux (WSL) local,realista,local_outlier_factor,grafo,percentil,1,{'n_neighbors': 5},0.019938021928848325,0.018099312623211614,3,False
+Linux (WSL) local,realista,local_outlier_factor,grafo,percentil,2,{'n_neighbors': 10},0.0396775180695028,0.026377474461918914,3,False
+Linux (WSL) local,realista,local_outlier_factor,grafo,percentil,3,{'n_neighbors': 50},0.26609513354159375,0.1479347634562755,3,False
+Linux (WSL) local,realista,local_outlier_factor,grafo,percentil,4,{'n_neighbors': 100},0.4181953525130733,0.15524285382323044,3,False
+Linux (WSL) local,realista,local_outlier_factor,grafo,percentil,5,{'n_neighbors': 200},0.5379251542857096,0.10540445582254787,3,True
+Linux (WSL) local,realista,local_outlier_factor,temporal,original,0,{'n_neighbors': 20},0.24217687823512937,0.028592134788982836,3,False
+Linux (WSL) local,realista,local_outlier_factor,temporal,original,1,{'n_neighbors': 5},0.05448398246483104,0.04255191326587331,3,False
+Linux (WSL) local,realista,local_outlier_factor,temporal,original,2,{'n_neighbors': 10},0.21034903199224378,0.06804245168506137,3,False
+Linux (WSL) local,realista,local_outlier_factor,temporal,original,3,{'n_neighbors': 50},0.2806603205064425,0.055297145184824044,3,False
+Linux (WSL) local,realista,local_outlier_factor,temporal,original,4,{'n_neighbors': 100},0.6455632533180325,0.16309292414444554,3,True
+Linux (WSL) local,realista,local_outlier_factor,temporal,original,5,{'n_neighbors': 200},0.553254611874373,0.09339019307242759,3,False
+Linux (WSL) local,realista,local_outlier_factor,temporal,percentil,0,{'n_neighbors': 20},0.06440070771052085,0.033900941416125735,3,False
+Linux (WSL) local,realista,local_outlier_factor,temporal,percentil,1,{'n_neighbors': 5},0.0732622162264936,0.04000433215247388,3,True
+Linux (WSL) local,realista,local_outlier_factor,temporal,percentil,2,{'n_neighbors': 10},0.03436422538784489,0.023696032757364482,3,False
+Linux (WSL) local,realista,local_outlier_factor,temporal,percentil,3,{'n_neighbors': 50},0.05979085242502807,0.014125725666876547,3,False
+Linux (WSL) local,realista,local_outlier_factor,temporal,percentil,4,{'n_neighbors': 100},0.06526432058409858,0.01509100114636197,3,False
+Linux (WSL) local,realista,local_outlier_factor,temporal,percentil,5,{'n_neighbors': 200},0.046312746833613805,0.010402224588007878,3,False
+Linux (WSL) local,realista,local_outlier_factor,completo,original,0,{'n_neighbors': 20},0.49422973720157576,0.05056967573931541,3,False
+Linux (WSL) local,realista,local_outlier_factor,completo,original,1,{'n_neighbors': 5},0.047641209148077256,0.025847161244358124,3,False
+Linux (WSL) local,realista,local_outlier_factor,completo,original,2,{'n_neighbors': 10},0.2411862608288234,0.11043079525460027,3,False
+Linux (WSL) local,realista,local_outlier_factor,completo,original,3,{'n_neighbors': 50},0.5254805048708359,0.05917432106376194,3,False
+Linux (WSL) local,realista,local_outlier_factor,completo,original,4,{'n_neighbors': 100},0.5952907323948048,0.1003430967057687,3,True
+Linux (WSL) local,realista,local_outlier_factor,completo,original,5,{'n_neighbors': 200},0.4555510176098411,0.0875736372513459,3,False
+Linux (WSL) local,realista,local_outlier_factor,completo,percentil,0,{'n_neighbors': 20},0.9314502113701199,0.05220732214588524,3,False
+Linux (WSL) local,realista,local_outlier_factor,completo,percentil,1,{'n_neighbors': 5},0.1368011241025409,0.08967870619142725,3,False
+Linux (WSL) local,realista,local_outlier_factor,completo,percentil,2,{'n_neighbors': 10},0.4978518533744765,0.22103401593793298,3,False
+Linux (WSL) local,realista,local_outlier_factor,completo,percentil,3,{'n_neighbors': 50},0.9928774928774929,0.012336544213453418,3,False
+Linux (WSL) local,realista,local_outlier_factor,completo,percentil,4,{'n_neighbors': 100},0.9981684981684982,0.0031722542263165417,3,True
+Linux (WSL) local,realista,local_outlier_factor,completo,percentil,5,{'n_neighbors': 200},0.9947496947496948,0.005132563994379352,3,False
+Linux (WSL) local,calibrado,local_outlier_factor,tabular,original,0,{'n_neighbors': 20},0.161171196171483,0.016290318113077018,3,False
+Linux (WSL) local,calibrado,local_outlier_factor,tabular,original,1,{'n_neighbors': 5},0.05061026800399298,0.025214141812107,3,False
+Linux (WSL) local,calibrado,local_outlier_factor,tabular,original,2,{'n_neighbors': 10},0.10903270247497954,0.02403427605517213,3,False
+Linux (WSL) local,calibrado,local_outlier_factor,tabular,original,3,{'n_neighbors': 50},0.20311958894603377,0.06530421899074394,3,True
+Linux (WSL) local,calibrado,local_outlier_factor,tabular,original,4,{'n_neighbors': 100},0.18241264403524768,0.061054225357034045,3,False
+Linux (WSL) local,calibrado,local_outlier_factor,tabular,original,5,{'n_neighbors': 200},0.14628401267455074,0.04583902058523914,3,False
+Linux (WSL) local,calibrado,local_outlier_factor,tabular,percentil,0,{'n_neighbors': 20},0.01805181048927434,0.006400487070500167,3,False
+Linux (WSL) local,calibrado,local_outlier_factor,tabular,percentil,1,{'n_neighbors': 5},0.009350274476969832,0.001382471349640733,3,False
+Linux (WSL) local,calibrado,local_outlier_factor,tabular,percentil,2,{'n_neighbors': 10},0.012732889260313318,0.002734899348344253,3,False
+Linux (WSL) local,calibrado,local_outlier_factor,tabular,percentil,3,{'n_neighbors': 50},0.02321517928082868,0.010810070587247346,3,False
+Linux (WSL) local,calibrado,local_outlier_factor,tabular,percentil,4,{'n_neighbors': 100},0.023618589964053804,0.01124259786697644,3,False
+Linux (WSL) local,calibrado,local_outlier_factor,tabular,percentil,5,{'n_neighbors': 200},0.024103285232025252,0.013222681377529803,3,True
+Linux (WSL) local,calibrado,local_outlier_factor,grafo,original,0,{'n_neighbors': 20},0.01605226293819344,0.01659037890916179,3,False
+Linux (WSL) local,calibrado,local_outlier_factor,grafo,original,1,{'n_neighbors': 5},0.016562055574279515,0.019458414848946077,3,False
+Linux (WSL) local,calibrado,local_outlier_factor,grafo,original,2,{'n_neighbors': 10},0.026765860480295906,0.03441832496924536,3,True
+Linux (WSL) local,calibrado,local_outlier_factor,grafo,original,3,{'n_neighbors': 50},0.0127110454565188,0.010660748529777003,3,False
+Linux (WSL) local,calibrado,local_outlier_factor,grafo,original,4,{'n_neighbors': 100},0.010225485170642588,0.007679430342265866,3,False
+Linux (WSL) local,calibrado,local_outlier_factor,grafo,original,5,{'n_neighbors': 200},0.008952402341928086,0.0052526489137787015,3,False
+Linux (WSL) local,calibrado,local_outlier_factor,grafo,percentil,0,{'n_neighbors': 20},0.010350569260230938,0.009356999017438587,3,False
+Linux (WSL) local,calibrado,local_outlier_factor,grafo,percentil,1,{'n_neighbors': 5},0.011933174817486951,0.00911059039276368,3,False
+Linux (WSL) local,calibrado,local_outlier_factor,grafo,percentil,2,{'n_neighbors': 10},0.015797886294287595,0.019066190858600344,3,False
+Linux (WSL) local,calibrado,local_outlier_factor,grafo,percentil,3,{'n_neighbors': 50},0.009363619683786925,0.005365935062964819,3,False
+Linux (WSL) local,calibrado,local_outlier_factor,grafo,percentil,4,{'n_neighbors': 100},0.015037792932838558,0.008347668442066365,3,False
+Linux (WSL) local,calibrado,local_outlier_factor,grafo,percentil,5,{'n_neighbors': 200},0.022355954531343442,0.011183066023380546,3,True
+Linux (WSL) local,calibrado,local_outlier_factor,temporal,original,0,{'n_neighbors': 20},0.12227416380713378,0.08451190241711541,3,False
+Linux (WSL) local,calibrado,local_outlier_factor,temporal,original,1,{'n_neighbors': 5},0.003605088043206153,0.00226807950209446,3,False
+Linux (WSL) local,calibrado,local_outlier_factor,temporal,original,2,{'n_neighbors': 10},0.03966988677105989,0.03708132523785181,3,False
+Linux (WSL) local,calibrado,local_outlier_factor,temporal,original,3,{'n_neighbors': 50},0.1438237676232168,0.008067991185249389,3,True
+Linux (WSL) local,calibrado,local_outlier_factor,temporal,original,4,{'n_neighbors': 100},0.05593404328738177,0.013399938940645287,3,False
+Linux (WSL) local,calibrado,local_outlier_factor,temporal,original,5,{'n_neighbors': 200},0.05512447580302866,0.0065327913016627204,3,False
+Linux (WSL) local,calibrado,local_outlier_factor,temporal,percentil,0,{'n_neighbors': 20},0.016552935760462007,0.0026200244460395667,3,True
+Linux (WSL) local,calibrado,local_outlier_factor,temporal,percentil,1,{'n_neighbors': 5},0.0029502969134865566,0.0008753212267416255,3,False
+Linux (WSL) local,calibrado,local_outlier_factor,temporal,percentil,2,{'n_neighbors': 10},0.012364489000258834,0.008369325124265223,3,False
+Linux (WSL) local,calibrado,local_outlier_factor,temporal,percentil,3,{'n_neighbors': 50},0.008900014821247379,0.005280408533625051,3,False
+Linux (WSL) local,calibrado,local_outlier_factor,temporal,percentil,4,{'n_neighbors': 100},0.007102374953816091,0.002064268407889524,3,False
+Linux (WSL) local,calibrado,local_outlier_factor,temporal,percentil,5,{'n_neighbors': 200},0.009969328225763406,0.0001729768365365938,3,False
+Linux (WSL) local,calibrado,local_outlier_factor,completo,original,0,{'n_neighbors': 20},0.11261672450706117,0.08298097669787431,3,False
+Linux (WSL) local,calibrado,local_outlier_factor,completo,original,1,{'n_neighbors': 5},0.008051194067453,0.003969317479618654,3,False
+Linux (WSL) local,calibrado,local_outlier_factor,completo,original,2,{'n_neighbors': 10},0.014179699638745727,0.008176928296603202,3,False
+Linux (WSL) local,calibrado,local_outlier_factor,completo,original,3,{'n_neighbors': 50},0.2179850878194155,0.023821727460418007,3,True
+Linux (WSL) local,calibrado,local_outlier_factor,completo,original,4,{'n_neighbors': 100},0.2017373896243763,0.028957709973399373,3,False
+Linux (WSL) local,calibrado,local_outlier_factor,completo,original,5,{'n_neighbors': 200},0.1810698925421715,0.024643632050747665,3,False
+Linux (WSL) local,calibrado,local_outlier_factor,completo,percentil,0,{'n_neighbors': 20},0.3448532464992729,0.2788294495269316,3,False
+Linux (WSL) local,calibrado,local_outlier_factor,completo,percentil,1,{'n_neighbors': 5},0.045743828741144237,0.013836866700623306,3,False
+Linux (WSL) local,calibrado,local_outlier_factor,completo,percentil,2,{'n_neighbors': 10},0.11612099277290426,0.16093874104278888,3,False
+Linux (WSL) local,calibrado,local_outlier_factor,completo,percentil,3,{'n_neighbors': 50},0.7640637471540911,0.0389465427497372,3,False
+Linux (WSL) local,calibrado,local_outlier_factor,completo,percentil,4,{'n_neighbors': 100},0.8005951274153218,0.05780002019000427,3,True
+Linux (WSL) local,calibrado,local_outlier_factor,completo,percentil,5,{'n_neighbors': 200},0.7999716775166782,0.06971667766117043,3,False
+Linux (WSL) local,realista,isolation_forest,tabular,original,0,"{'max_samples': 'auto', 'max_features': 1.0, 'n_estimators': 300}",0.046793253575084605,0.02477210717844548,3,False
+Linux (WSL) local,realista,isolation_forest,tabular,original,1,"{'max_samples': 'auto', 'max_features': 1.0, 'n_estimators': 100}",0.04568367520218475,0.023773667572918045,3,False
+Linux (WSL) local,realista,isolation_forest,tabular,original,2,"{'max_samples': 'auto', 'max_features': 0.25, 'n_estimators': 300}",0.0670399790899901,0.060989399959954074,3,False
+Linux (WSL) local,realista,isolation_forest,tabular,original,3,"{'max_samples': 0.1, 'max_features': 1.0, 'n_estimators': 300}",0.03861739617926515,0.01578252019462539,3,False
+Linux (WSL) local,realista,isolation_forest,tabular,original,4,"{'max_samples': 1.0, 'max_features': 1.0, 'n_estimators': 100}",0.1124166390897775,0.045588875372976484,3,True
+Linux (WSL) local,realista,isolation_forest,tabular,original,5,"{'max_samples': 1.0, 'max_features': 0.25, 'n_estimators': 300}",0.07757318973321621,0.039502937215112686,3,False
+Linux (WSL) local,realista,isolation_forest,tabular,percentil,0,"{'max_samples': 'auto', 'max_features': 1.0, 'n_estimators': 300}",0.03574632618408991,0.01568168516039065,3,False
+Linux (WSL) local,realista,isolation_forest,tabular,percentil,1,"{'max_samples': 'auto', 'max_features': 1.0, 'n_estimators': 100}",0.02728814213107007,0.008622028710725779,3,False
+Linux (WSL) local,realista,isolation_forest,tabular,percentil,2,"{'max_samples': 'auto', 'max_features': 0.25, 'n_estimators': 300}",0.0542079886679307,0.019790490106143546,3,False
+Linux (WSL) local,realista,isolation_forest,tabular,percentil,3,"{'max_samples': 0.1, 'max_features': 1.0, 'n_estimators': 300}",0.030532703804095705,0.011750713133809154,3,False
+Linux (WSL) local,realista,isolation_forest,tabular,percentil,4,"{'max_samples': 1.0, 'max_features': 1.0, 'n_estimators': 100}",0.09694580687095544,0.04117666755611018,3,False
+Linux (WSL) local,realista,isolation_forest,tabular,percentil,5,"{'max_samples': 1.0, 'max_features': 0.25, 'n_estimators': 300}",0.1049977043529634,0.046516037867482075,3,True
+Linux (WSL) local,realista,isolation_forest,grafo,original,0,"{'max_samples': 'auto', 'max_features': 1.0, 'n_estimators': 300}",0.16668666373423194,0.023181061415491283,3,False
+Linux (WSL) local,realista,isolation_forest,grafo,original,1,"{'max_samples': 'auto', 'max_features': 1.0, 'n_estimators': 100}",0.14179219210079433,0.015946941827903773,3,False
+Linux (WSL) local,realista,isolation_forest,grafo,original,2,"{'max_samples': 'auto', 'max_features': 0.25, 'n_estimators': 300}",0.3415332577007617,0.10521908684631319,3,True
+Linux (WSL) local,realista,isolation_forest,grafo,original,3,"{'max_samples': 0.1, 'max_features': 1.0, 'n_estimators': 300}",0.15829782551810798,0.028756403880590597,3,False
+Linux (WSL) local,realista,isolation_forest,grafo,original,4,"{'max_samples': 1.0, 'max_features': 1.0, 'n_estimators': 100}",0.26859909890172934,0.04378902971525299,3,False
+Linux (WSL) local,realista,isolation_forest,grafo,original,5,"{'max_samples': 1.0, 'max_features': 0.25, 'n_estimators': 300}",0.24341277519137203,0.0995004403004578,3,False
+Linux (WSL) local,realista,isolation_forest,grafo,percentil,0,"{'max_samples': 'auto', 'max_features': 1.0, 'n_estimators': 300}",0.25462495409568753,0.08971990587315815,3,False
+Linux (WSL) local,realista,isolation_forest,grafo,percentil,1,"{'max_samples': 'auto', 'max_features': 1.0, 'n_estimators': 100}",0.19516411973878464,0.032380305205348625,3,False
+Linux (WSL) local,realista,isolation_forest,grafo,percentil,2,"{'max_samples': 'auto', 'max_features': 0.25, 'n_estimators': 300}",0.22116032307461722,0.14011417484146152,3,False
+Linux (WSL) local,realista,isolation_forest,grafo,percentil,3,"{'max_samples': 0.1, 'max_features': 1.0, 'n_estimators': 300}",0.25406005330738474,0.04508704906949185,3,False
+Linux (WSL) local,realista,isolation_forest,grafo,percentil,4,"{'max_samples': 1.0, 'max_features': 1.0, 'n_estimators': 100}",0.28861397217164814,0.05509754918189359,3,True
+Linux (WSL) local,realista,isolation_forest,grafo,percentil,5,"{'max_samples': 1.0, 'max_features': 0.25, 'n_estimators': 300}",0.20415060158960216,0.09297957136512505,3,False
+Linux (WSL) local,realista,isolation_forest,temporal,original,0,"{'max_samples': 'auto', 'max_features': 1.0, 'n_estimators': 300}",0.6356799325914927,0.054683595315546424,3,False
+Linux (WSL) local,realista,isolation_forest,temporal,original,1,"{'max_samples': 'auto', 'max_features': 1.0, 'n_estimators': 100}",0.5845005977303361,0.11535186002765677,3,False
+Linux (WSL) local,realista,isolation_forest,temporal,original,2,"{'max_samples': 'auto', 'max_features': 0.25, 'n_estimators': 300}",0.6608467607637674,0.041591241687470276,3,True
+Linux (WSL) local,realista,isolation_forest,temporal,original,3,"{'max_samples': 0.1, 'max_features': 1.0, 'n_estimators': 300}",0.6321412084015116,0.08322121870790361,3,False
+Linux (WSL) local,realista,isolation_forest,temporal,original,4,"{'max_samples': 1.0, 'max_features': 1.0, 'n_estimators': 100}",0.46882195115175396,0.0844656758027389,3,False
+Linux (WSL) local,realista,isolation_forest,temporal,original,5,"{'max_samples': 1.0, 'max_features': 0.25, 'n_estimators': 300}",0.586640173430184,0.08259614710502615,3,False
+Linux (WSL) local,realista,isolation_forest,temporal,percentil,0,"{'max_samples': 'auto', 'max_features': 1.0, 'n_estimators': 300}",0.7457690983808282,0.060680619549244925,3,False
+Linux (WSL) local,realista,isolation_forest,temporal,percentil,1,"{'max_samples': 'auto', 'max_features': 1.0, 'n_estimators': 100}",0.7454135146378872,0.06449639391427217,3,False
+Linux (WSL) local,realista,isolation_forest,temporal,percentil,2,"{'max_samples': 'auto', 'max_features': 0.25, 'n_estimators': 300}",0.7274573685156084,0.07349672032773381,3,False
+Linux (WSL) local,realista,isolation_forest,temporal,percentil,3,"{'max_samples': 0.1, 'max_features': 1.0, 'n_estimators': 300}",0.7466210990813886,0.06529563497215819,3,True
+Linux (WSL) local,realista,isolation_forest,temporal,percentil,4,"{'max_samples': 1.0, 'max_features': 1.0, 'n_estimators': 100}",0.3413295773761173,0.12503928448448856,3,False
+Linux (WSL) local,realista,isolation_forest,temporal,percentil,5,"{'max_samples': 1.0, 'max_features': 0.25, 'n_estimators': 300}",0.5876920570811538,0.008233858801056107,3,False
+Linux (WSL) local,realista,isolation_forest,completo,original,0,"{'max_samples': 'auto', 'max_features': 1.0, 'n_estimators': 300}",0.20724885773521792,0.02438472403296565,3,False
+Linux (WSL) local,realista,isolation_forest,completo,original,1,"{'max_samples': 'auto', 'max_features': 1.0, 'n_estimators': 100}",0.25020985182143124,0.014452046622668975,3,False
+Linux (WSL) local,realista,isolation_forest,completo,original,2,"{'max_samples': 'auto', 'max_features': 0.25, 'n_estimators': 300}",0.2293253429035905,0.051534523629024914,3,False
+Linux (WSL) local,realista,isolation_forest,completo,original,3,"{'max_samples': 0.1, 'max_features': 1.0, 'n_estimators': 300}",0.20463072830024365,0.057573052509127615,3,False
+Linux (WSL) local,realista,isolation_forest,completo,original,4,"{'max_samples': 1.0, 'max_features': 1.0, 'n_estimators': 100}",0.45186730249481083,0.04686455678653207,3,True
+Linux (WSL) local,realista,isolation_forest,completo,original,5,"{'max_samples': 1.0, 'max_features': 0.25, 'n_estimators': 300}",0.43470907690134936,0.0172401011291948,3,False
+Linux (WSL) local,realista,isolation_forest,completo,percentil,0,"{'max_samples': 'auto', 'max_features': 1.0, 'n_estimators': 300}",0.5624224564745665,0.11813116828020945,3,False
+Linux (WSL) local,realista,isolation_forest,completo,percentil,1,"{'max_samples': 'auto', 'max_features': 1.0, 'n_estimators': 100}",0.6378230165318077,0.07447312065520113,3,False
+Linux (WSL) local,realista,isolation_forest,completo,percentil,2,"{'max_samples': 'auto', 'max_features': 0.25, 'n_estimators': 300}",0.5642831854990507,0.03766498479774895,3,False
+Linux (WSL) local,realista,isolation_forest,completo,percentil,3,"{'max_samples': 0.1, 'max_features': 1.0, 'n_estimators': 300}",0.6225174678946853,0.09525182575396332,3,False
+Linux (WSL) local,realista,isolation_forest,completo,percentil,4,"{'max_samples': 1.0, 'max_features': 1.0, 'n_estimators': 100}",0.6801760574559093,0.05999106983810638,3,True
+Linux (WSL) local,realista,isolation_forest,completo,percentil,5,"{'max_samples': 1.0, 'max_features': 0.25, 'n_estimators': 300}",0.6633875415130334,0.03471102200401438,3,False
+Linux (WSL) local,calibrado,isolation_forest,tabular,original,0,"{'max_samples': 'auto', 'max_features': 1.0, 'n_estimators': 300}",0.04307249931317906,0.005956466212454363,3,False
+Linux (WSL) local,calibrado,isolation_forest,tabular,original,1,"{'max_samples': 'auto', 'max_features': 1.0, 'n_estimators': 100}",0.053544130968949194,0.012214951486824535,3,False
+Linux (WSL) local,calibrado,isolation_forest,tabular,original,2,"{'max_samples': 'auto', 'max_features': 0.25, 'n_estimators': 300}",0.11164664169977007,0.04060434572803693,3,True
+Linux (WSL) local,calibrado,isolation_forest,tabular,original,3,"{'max_samples': 0.1, 'max_features': 1.0, 'n_estimators': 300}",0.061952741209069545,0.00635006921190225,3,False
+Linux (WSL) local,calibrado,isolation_forest,tabular,original,4,"{'max_samples': 1.0, 'max_features': 1.0, 'n_estimators': 100}",0.08181719710371614,0.012713021708827653,3,False
+Linux (WSL) local,calibrado,isolation_forest,tabular,original,5,"{'max_samples': 1.0, 'max_features': 0.25, 'n_estimators': 300}",0.08898585429539486,0.0006056903406059911,3,False
+Linux (WSL) local,calibrado,isolation_forest,tabular,percentil,0,"{'max_samples': 'auto', 'max_features': 1.0, 'n_estimators': 300}",0.020081902346348733,0.007305468706510695,3,False
+Linux (WSL) local,calibrado,isolation_forest,tabular,percentil,1,"{'max_samples': 'auto', 'max_features': 1.0, 'n_estimators': 100}",0.03277143040371852,0.020929828239888714,3,False
+Linux (WSL) local,calibrado,isolation_forest,tabular,percentil,2,"{'max_samples': 'auto', 'max_features': 0.25, 'n_estimators': 300}",0.06129495021373762,0.011917600473983915,3,True
+Linux (WSL) local,calibrado,isolation_forest,tabular,percentil,3,"{'max_samples': 0.1, 'max_features': 1.0, 'n_estimators': 300}",0.039266133891395716,0.03512818496698868,3,False
+Linux (WSL) local,calibrado,isolation_forest,tabular,percentil,4,"{'max_samples': 1.0, 'max_features': 1.0, 'n_estimators': 100}",0.03321595723284774,0.006691279237503504,3,False
+Linux (WSL) local,calibrado,isolation_forest,tabular,percentil,5,"{'max_samples': 1.0, 'max_features': 0.25, 'n_estimators': 300}",0.04731027341378669,0.008228295885461692,3,False
+Linux (WSL) local,calibrado,isolation_forest,grafo,original,0,"{'max_samples': 'auto', 'max_features': 1.0, 'n_estimators': 300}",0.017060701592295256,0.0013974754924915272,3,False
+Linux (WSL) local,calibrado,isolation_forest,grafo,original,1,"{'max_samples': 'auto', 'max_features': 1.0, 'n_estimators': 100}",0.016355335175303683,0.001242300513991766,3,False
+Linux (WSL) local,calibrado,isolation_forest,grafo,original,2,"{'max_samples': 'auto', 'max_features': 0.25, 'n_estimators': 300}",0.017127752771663746,0.0020884163685627975,3,False
+Linux (WSL) local,calibrado,isolation_forest,grafo,original,3,"{'max_samples': 0.1, 'max_features': 1.0, 'n_estimators': 300}",0.01851921102690901,0.003377813014786985,3,False
+Linux (WSL) local,calibrado,isolation_forest,grafo,original,4,"{'max_samples': 1.0, 'max_features': 1.0, 'n_estimators': 100}",0.020786416105816403,0.003317830771874314,3,True
+Linux (WSL) local,calibrado,isolation_forest,grafo,original,5,"{'max_samples': 1.0, 'max_features': 0.25, 'n_estimators': 300}",0.014522382687967633,0.0010599704487860735,3,False
+Linux (WSL) local,calibrado,isolation_forest,grafo,percentil,0,"{'max_samples': 'auto', 'max_features': 1.0, 'n_estimators': 300}",0.03603801882686625,0.009633096636765268,3,False
+Linux (WSL) local,calibrado,isolation_forest,grafo,percentil,1,"{'max_samples': 'auto', 'max_features': 1.0, 'n_estimators': 100}",0.030100417664609785,0.006214436223346552,3,False
+Linux (WSL) local,calibrado,isolation_forest,grafo,percentil,2,"{'max_samples': 'auto', 'max_features': 0.25, 'n_estimators': 300}",0.024495672119041818,0.010028471309272242,3,False
+Linux (WSL) local,calibrado,isolation_forest,grafo,percentil,3,"{'max_samples': 0.1, 'max_features': 1.0, 'n_estimators': 300}",0.08187370772115878,0.03805020210342151,3,True
+Linux (WSL) local,calibrado,isolation_forest,grafo,percentil,4,"{'max_samples': 1.0, 'max_features': 1.0, 'n_estimators': 100}",0.05145191340207649,0.025462974094666857,3,False
+Linux (WSL) local,calibrado,isolation_forest,grafo,percentil,5,"{'max_samples': 1.0, 'max_features': 0.25, 'n_estimators': 300}",0.010431668414239361,0.0012172036860135893,3,False
+Linux (WSL) local,calibrado,isolation_forest,temporal,original,0,"{'max_samples': 'auto', 'max_features': 1.0, 'n_estimators': 300}",0.40306590701541545,0.16688140603367602,3,False
+Linux (WSL) local,calibrado,isolation_forest,temporal,original,1,"{'max_samples': 'auto', 'max_features': 1.0, 'n_estimators': 100}",0.34151659258356465,0.061018836362756027,3,False
+Linux (WSL) local,calibrado,isolation_forest,temporal,original,2,"{'max_samples': 'auto', 'max_features': 0.25, 'n_estimators': 300}",0.5680554131683949,0.0740245169035563,3,True
+Linux (WSL) local,calibrado,isolation_forest,temporal,original,3,"{'max_samples': 0.1, 'max_features': 1.0, 'n_estimators': 300}",0.42504715463011983,0.10742255381347424,3,False
+Linux (WSL) local,calibrado,isolation_forest,temporal,original,4,"{'max_samples': 1.0, 'max_features': 1.0, 'n_estimators': 100}",0.34311149673414487,0.12543610827288396,3,False
+Linux (WSL) local,calibrado,isolation_forest,temporal,original,5,"{'max_samples': 1.0, 'max_features': 0.25, 'n_estimators': 300}",0.5243752262605204,0.15557318596627148,3,False
+Linux (WSL) local,calibrado,isolation_forest,temporal,percentil,0,"{'max_samples': 'auto', 'max_features': 1.0, 'n_estimators': 300}",0.34297923639215105,0.1627136044753557,3,False
+Linux (WSL) local,calibrado,isolation_forest,temporal,percentil,1,"{'max_samples': 'auto', 'max_features': 1.0, 'n_estimators': 100}",0.21464736681766436,0.1356843366939551,3,False
+Linux (WSL) local,calibrado,isolation_forest,temporal,percentil,2,"{'max_samples': 'auto', 'max_features': 0.25, 'n_estimators': 300}",0.36470222063319047,0.1691866852776192,3,True
+Linux (WSL) local,calibrado,isolation_forest,temporal,percentil,3,"{'max_samples': 0.1, 'max_features': 1.0, 'n_estimators': 300}",0.0484056123532882,0.003920295012563062,3,False
+Linux (WSL) local,calibrado,isolation_forest,temporal,percentil,4,"{'max_samples': 1.0, 'max_features': 1.0, 'n_estimators': 100}",0.019615758428591496,0.004142653176603363,3,False
+Linux (WSL) local,calibrado,isolation_forest,temporal,percentil,5,"{'max_samples': 1.0, 'max_features': 0.25, 'n_estimators': 300}",0.03904512963070815,0.022566929838588518,3,False
+Linux (WSL) local,calibrado,isolation_forest,completo,original,0,"{'max_samples': 'auto', 'max_features': 1.0, 'n_estimators': 300}",0.06157057725026573,0.011214621521059018,3,False
+Linux (WSL) local,calibrado,isolation_forest,completo,original,1,"{'max_samples': 'auto', 'max_features': 1.0, 'n_estimators': 100}",0.06944199793518983,0.0333399465295497,3,False
+Linux (WSL) local,calibrado,isolation_forest,completo,original,2,"{'max_samples': 'auto', 'max_features': 0.25, 'n_estimators': 300}",0.06139061254728445,0.010560471707525658,3,False
+Linux (WSL) local,calibrado,isolation_forest,completo,original,3,"{'max_samples': 0.1, 'max_features': 1.0, 'n_estimators': 300}",0.11186937598834014,0.009100222913409336,3,False
+Linux (WSL) local,calibrado,isolation_forest,completo,original,4,"{'max_samples': 1.0, 'max_features': 1.0, 'n_estimators': 100}",0.2108924306542652,0.028263447498380237,3,True
+Linux (WSL) local,calibrado,isolation_forest,completo,original,5,"{'max_samples': 1.0, 'max_features': 0.25, 'n_estimators': 300}",0.1861800987304554,0.007386692200903713,3,False
+Linux (WSL) local,calibrado,isolation_forest,completo,percentil,0,"{'max_samples': 'auto', 'max_features': 1.0, 'n_estimators': 300}",0.2700449775684435,0.05440936888086588,3,False
+Linux (WSL) local,calibrado,isolation_forest,completo,percentil,1,"{'max_samples': 'auto', 'max_features': 1.0, 'n_estimators': 100}",0.35116917891224997,0.1680306775482041,3,False
+Linux (WSL) local,calibrado,isolation_forest,completo,percentil,2,"{'max_samples': 'auto', 'max_features': 0.25, 'n_estimators': 300}",0.19095988076839357,0.0328182331833408,3,False
+Linux (WSL) local,calibrado,isolation_forest,completo,percentil,3,"{'max_samples': 0.1, 'max_features': 1.0, 'n_estimators': 300}",0.5120604041625906,0.14361023044740634,3,True
+Linux (WSL) local,calibrado,isolation_forest,completo,percentil,4,"{'max_samples': 1.0, 'max_features': 1.0, 'n_estimators': 100}",0.3428772535033753,0.09619602677456804,3,False
+Linux (WSL) local,calibrado,isolation_forest,completo,percentil,5,"{'max_samples': 1.0, 'max_features': 0.25, 'n_estimators': 300}",0.18202184130196142,0.052659220144227865,3,False
+Linux (WSL) local,realista,random_forest,tabular,original,0,"{'max_depth': None, 'min_samples_leaf': 1, 'max_features': 'sqrt'}",0.8858242089585372,0.08445446497847466,3,True
+Linux (WSL) local,realista,random_forest,tabular,original,1,"{'max_depth': None, 'min_samples_leaf': 1, 'max_features': 0.5}",0.7915073393524564,0.17150801799362345,3,False
+Linux (WSL) local,realista,random_forest,tabular,original,2,"{'max_depth': None, 'min_samples_leaf': 3, 'max_features': 'sqrt'}",0.877215328528354,0.08995858852681261,3,False
+Linux (WSL) local,realista,random_forest,tabular,original,3,"{'max_depth': None, 'min_samples_leaf': 3, 'max_features': 0.5}",0.8192374864711868,0.13934290917695868,3,False
+Linux (WSL) local,realista,random_forest,tabular,original,4,"{'max_depth': 8, 'min_samples_leaf': 3, 'max_features': 'sqrt'}",0.8684663763016381,0.08872072919661207,3,False
+Linux (WSL) local,realista,random_forest,tabular,original,5,"{'max_depth': 8, 'min_samples_leaf': 5, 'max_features': 0.5}",0.8332419334005062,0.1386585968230182,3,False
+Linux (WSL) local,realista,random_forest,tabular,percentil,0,"{'max_depth': None, 'min_samples_leaf': 1, 'max_features': 'sqrt'}",0.8651387101240955,0.12161323427289819,3,False
+Linux (WSL) local,realista,random_forest,tabular,percentil,1,"{'max_depth': None, 'min_samples_leaf': 1, 'max_features': 0.5}",0.7776620772604547,0.15126407812078121,3,False
+Linux (WSL) local,realista,random_forest,tabular,percentil,2,"{'max_depth': None, 'min_samples_leaf': 3, 'max_features': 'sqrt'}",0.8760060452368142,0.10018219489352433,3,True
+Linux (WSL) local,realista,random_forest,tabular,percentil,3,"{'max_depth': None, 'min_samples_leaf': 3, 'max_features': 0.5}",0.8291540944501229,0.12917055971960228,3,False
+Linux (WSL) local,realista,random_forest,tabular,percentil,4,"{'max_depth': 8, 'min_samples_leaf': 3, 'max_features': 'sqrt'}",0.8730392050575189,0.1035802168037691,3,False
+Linux (WSL) local,realista,random_forest,tabular,percentil,5,"{'max_depth': 8, 'min_samples_leaf': 5, 'max_features': 0.5}",0.8304946716092774,0.13053468194747264,3,False
+Linux (WSL) local,realista,random_forest,grafo,original,0,"{'max_depth': None, 'min_samples_leaf': 1, 'max_features': 'sqrt'}",0.89333909243418,0.07033579408850354,3,True
+Linux (WSL) local,realista,random_forest,grafo,original,1,"{'max_depth': None, 'min_samples_leaf': 1, 'max_features': 0.5}",0.8875102412775592,0.06517776760364927,3,False
+Linux (WSL) local,realista,random_forest,grafo,original,2,"{'max_depth': None, 'min_samples_leaf': 3, 'max_features': 'sqrt'}",0.8681493622118621,0.07738987929066814,3,False
+Linux (WSL) local,realista,random_forest,grafo,original,3,"{'max_depth': None, 'min_samples_leaf': 3, 'max_features': 0.5}",0.8554202799979516,0.0753546990767811,3,False
+Linux (WSL) local,realista,random_forest,grafo,original,4,"{'max_depth': 8, 'min_samples_leaf': 3, 'max_features': 'sqrt'}",0.8681493622118621,0.07738987929066822,3,False
+Linux (WSL) local,realista,random_forest,grafo,original,5,"{'max_depth': 8, 'min_samples_leaf': 5, 'max_features': 0.5}",0.8322784956541507,0.0831842820788429,3,False
+Linux (WSL) local,realista,random_forest,grafo,percentil,0,"{'max_depth': None, 'min_samples_leaf': 1, 'max_features': 'sqrt'}",0.8908080685331871,0.08749821192384875,3,True
+Linux (WSL) local,realista,random_forest,grafo,percentil,1,"{'max_depth': None, 'min_samples_leaf': 1, 'max_features': 0.5}",0.8884447455816287,0.08062154209558749,3,False
+Linux (WSL) local,realista,random_forest,grafo,percentil,2,"{'max_depth': None, 'min_samples_leaf': 3, 'max_features': 'sqrt'}",0.868570544379612,0.09628320571533466,3,False
+Linux (WSL) local,realista,random_forest,grafo,percentil,3,"{'max_depth': None, 'min_samples_leaf': 3, 'max_features': 0.5}",0.8570643007760412,0.09473066959956195,3,False
+Linux (WSL) local,realista,random_forest,grafo,percentil,4,"{'max_depth': 8, 'min_samples_leaf': 3, 'max_features': 'sqrt'}",0.868570544379612,0.09628320571533466,3,False
+Linux (WSL) local,realista,random_forest,grafo,percentil,5,"{'max_depth': 8, 'min_samples_leaf': 5, 'max_features': 0.5}",0.8406299543760923,0.10133338743026486,3,False
+Linux (WSL) local,realista,random_forest,temporal,original,0,"{'max_depth': None, 'min_samples_leaf': 1, 'max_features': 'sqrt'}",0.7284195857523468,0.17115977549614086,3,False
+Linux (WSL) local,realista,random_forest,temporal,original,1,"{'max_depth': None, 'min_samples_leaf': 1, 'max_features': 0.5}",0.7284195857523468,0.17115977549614086,3,False
+Linux (WSL) local,realista,random_forest,temporal,original,2,"{'max_depth': None, 'min_samples_leaf': 3, 'max_features': 'sqrt'}",0.8409284575488462,0.07360173000063529,3,False
+Linux (WSL) local,realista,random_forest,temporal,original,3,"{'max_depth': None, 'min_samples_leaf': 3, 'max_features': 0.5}",0.8409284575488462,0.07360173000063529,3,False
+Linux (WSL) local,realista,random_forest,temporal,original,4,"{'max_depth': 8, 'min_samples_leaf': 3, 'max_features': 'sqrt'}",0.8409284575488462,0.07360173000063529,3,False
+Linux (WSL) local,realista,random_forest,temporal,original,5,"{'max_depth': 8, 'min_samples_leaf': 5, 'max_features': 0.5}",0.8448523401328626,0.06515107780935671,3,True
+Linux (WSL) local,realista,random_forest,temporal,percentil,0,"{'max_depth': None, 'min_samples_leaf': 1, 'max_features': 'sqrt'}",0.8017082382720119,0.10742821886965309,3,False
+Linux (WSL) local,realista,random_forest,temporal,percentil,1,"{'max_depth': None, 'min_samples_leaf': 1, 'max_features': 0.5}",0.8017082382720119,0.10742821886965309,3,False
+Linux (WSL) local,realista,random_forest,temporal,percentil,2,"{'max_depth': None, 'min_samples_leaf': 3, 'max_features': 'sqrt'}",0.8196582098280253,0.10804255703494672,3,False
+Linux (WSL) local,realista,random_forest,temporal,percentil,3,"{'max_depth': None, 'min_samples_leaf': 3, 'max_features': 0.5}",0.8196582098280253,0.10804255703494672,3,False
+Linux (WSL) local,realista,random_forest,temporal,percentil,4,"{'max_depth': 8, 'min_samples_leaf': 3, 'max_features': 'sqrt'}",0.8196582098280253,0.10804255703494672,3,False
+Linux (WSL) local,realista,random_forest,temporal,percentil,5,"{'max_depth': 8, 'min_samples_leaf': 5, 'max_features': 0.5}",0.8572912226115,0.08059865389766732,3,True
+Linux (WSL) local,realista,random_forest,completo,original,0,"{'max_depth': None, 'min_samples_leaf': 1, 'max_features': 'sqrt'}",0.9999999999999999,1.3597399555105182e-16,3,False
+Linux (WSL) local,realista,random_forest,completo,original,1,"{'max_depth': None, 'min_samples_leaf': 1, 'max_features': 0.5}",0.9999999999999999,1.3597399555105182e-16,3,False
+Linux (WSL) local,realista,random_forest,completo,original,2,"{'max_depth': None, 'min_samples_leaf': 3, 'max_features': 'sqrt'}",1.0,0.0,3,True
+Linux (WSL) local,realista,random_forest,completo,original,3,"{'max_depth': None, 'min_samples_leaf': 3, 'max_features': 0.5}",1.0,1.1102230246251565e-16,3,False
+Linux (WSL) local,realista,random_forest,completo,original,4,"{'max_depth': 8, 'min_samples_leaf': 3, 'max_features': 'sqrt'}",1.0,0.0,3,False
+Linux (WSL) local,realista,random_forest,completo,original,5,"{'max_depth': 8, 'min_samples_leaf': 5, 'max_features': 0.5}",0.9999999999999999,1.3597399555105182e-16,3,False
+Linux (WSL) local,realista,random_forest,completo,percentil,0,"{'max_depth': None, 'min_samples_leaf': 1, 'max_features': 'sqrt'}",0.9999999999999999,7.850462293418876e-17,3,False
+Linux (WSL) local,realista,random_forest,completo,percentil,1,"{'max_depth': None, 'min_samples_leaf': 1, 'max_features': 0.5}",0.9999999999999999,1.3597399555105182e-16,3,False
+Linux (WSL) local,realista,random_forest,completo,percentil,2,"{'max_depth': None, 'min_samples_leaf': 3, 'max_features': 'sqrt'}",0.9999999999999999,7.850462293418876e-17,3,False
+Linux (WSL) local,realista,random_forest,completo,percentil,3,"{'max_depth': None, 'min_samples_leaf': 3, 'max_features': 0.5}",1.0,1.3597399555105182e-16,3,True
+Linux (WSL) local,realista,random_forest,completo,percentil,4,"{'max_depth': 8, 'min_samples_leaf': 3, 'max_features': 'sqrt'}",0.9999999999999999,1.3597399555105182e-16,3,False
+Linux (WSL) local,realista,random_forest,completo,percentil,5,"{'max_depth': 8, 'min_samples_leaf': 5, 'max_features': 0.5}",1.0,7.850462293418876e-17,3,False
+Linux (WSL) local,calibrado,random_forest,tabular,original,0,"{'max_depth': None, 'min_samples_leaf': 1, 'max_features': 'sqrt'}",0.9505124011902559,0.036325356225259786,3,True
+Linux (WSL) local,calibrado,random_forest,tabular,original,1,"{'max_depth': None, 'min_samples_leaf': 1, 'max_features': 0.5}",0.9462445055104665,0.052221899224058115,3,False
+Linux (WSL) local,calibrado,random_forest,tabular,original,2,"{'max_depth': None, 'min_samples_leaf': 3, 'max_features': 'sqrt'}",0.9496361516174375,0.03444814187340838,3,False
+Linux (WSL) local,calibrado,random_forest,tabular,original,3,"{'max_depth': None, 'min_samples_leaf': 3, 'max_features': 0.5}",0.946111360147058,0.04988627949391046,3,False
+Linux (WSL) local,calibrado,random_forest,tabular,original,4,"{'max_depth': 8, 'min_samples_leaf': 3, 'max_features': 'sqrt'}",0.9496017944402232,0.03450762595044217,3,False
+Linux (WSL) local,calibrado,random_forest,tabular,original,5,"{'max_depth': 8, 'min_samples_leaf': 5, 'max_features': 0.5}",0.9440087366902677,0.050839408289481254,3,False
+Linux (WSL) local,calibrado,random_forest,tabular,percentil,0,"{'max_depth': None, 'min_samples_leaf': 1, 'max_features': 'sqrt'}",0.9778962901090713,0.03828474856685122,3,False
+Linux (WSL) local,calibrado,random_forest,tabular,percentil,1,"{'max_depth': None, 'min_samples_leaf': 1, 'max_features': 0.5}",0.9778962901090713,0.03828474856685122,3,False
+Linux (WSL) local,calibrado,random_forest,tabular,percentil,2,"{'max_depth': None, 'min_samples_leaf': 3, 'max_features': 'sqrt'}",0.9803685897435898,0.034002599988331356,3,True
+Linux (WSL) local,calibrado,random_forest,tabular,percentil,3,"{'max_depth': None, 'min_samples_leaf': 3, 'max_features': 0.5}",0.9732459924900235,0.04633930031335818,3,False
+Linux (WSL) local,calibrado,random_forest,tabular,percentil,4,"{'max_depth': 8, 'min_samples_leaf': 3, 'max_features': 'sqrt'}",0.9803685897435898,0.034002599988331356,3,False
+Linux (WSL) local,calibrado,random_forest,tabular,percentil,5,"{'max_depth': 8, 'min_samples_leaf': 5, 'max_features': 0.5}",0.9725695855636167,0.04751087147648662,3,False
+Linux (WSL) local,calibrado,random_forest,grafo,original,0,"{'max_depth': None, 'min_samples_leaf': 1, 'max_features': 'sqrt'}",0.6758622245992941,0.09079148509435318,3,True
+Linux (WSL) local,calibrado,random_forest,grafo,original,1,"{'max_depth': None, 'min_samples_leaf': 1, 'max_features': 0.5}",0.6454001442952734,0.0948614691913058,3,False
+Linux (WSL) local,calibrado,random_forest,grafo,original,2,"{'max_depth': None, 'min_samples_leaf': 3, 'max_features': 'sqrt'}",0.6555440800425715,0.09160108246819162,3,False
+Linux (WSL) local,calibrado,random_forest,grafo,original,3,"{'max_depth': None, 'min_samples_leaf': 3, 'max_features': 0.5}",0.6370291947557815,0.07965949645330148,3,False
+Linux (WSL) local,calibrado,random_forest,grafo,original,4,"{'max_depth': 8, 'min_samples_leaf': 3, 'max_features': 'sqrt'}",0.6203052018622605,0.1091760599724688,3,False
+Linux (WSL) local,calibrado,random_forest,grafo,original,5,"{'max_depth': 8, 'min_samples_leaf': 5, 'max_features': 0.5}",0.6170164563736846,0.10594118334471922,3,False
+Linux (WSL) local,calibrado,random_forest,grafo,percentil,0,"{'max_depth': None, 'min_samples_leaf': 1, 'max_features': 'sqrt'}",0.71919620469669,0.08681186037194531,3,True
+Linux (WSL) local,calibrado,random_forest,grafo,percentil,1,"{'max_depth': None, 'min_samples_leaf': 1, 'max_features': 0.5}",0.6707199410518649,0.10162773028315415,3,False
+Linux (WSL) local,calibrado,random_forest,grafo,percentil,2,"{'max_depth': None, 'min_samples_leaf': 3, 'max_features': 'sqrt'}",0.7138807451497334,0.05960008538417039,3,False
+Linux (WSL) local,calibrado,random_forest,grafo,percentil,3,"{'max_depth': None, 'min_samples_leaf': 3, 'max_features': 0.5}",0.6789047161738591,0.09502973768745297,3,False
+Linux (WSL) local,calibrado,random_forest,grafo,percentil,4,"{'max_depth': 8, 'min_samples_leaf': 3, 'max_features': 'sqrt'}",0.694709551282202,0.07719411619766459,3,False
+Linux (WSL) local,calibrado,random_forest,grafo,percentil,5,"{'max_depth': 8, 'min_samples_leaf': 5, 'max_features': 0.5}",0.6467893616089834,0.1329437012969786,3,False
+Linux (WSL) local,calibrado,random_forest,temporal,original,0,"{'max_depth': None, 'min_samples_leaf': 1, 'max_features': 'sqrt'}",0.8557835099624959,0.13402196159801566,3,False
+Linux (WSL) local,calibrado,random_forest,temporal,original,1,"{'max_depth': None, 'min_samples_leaf': 1, 'max_features': 0.5}",0.8557835099624959,0.13402196159801566,3,False
+Linux (WSL) local,calibrado,random_forest,temporal,original,2,"{'max_depth': None, 'min_samples_leaf': 3, 'max_features': 'sqrt'}",0.8452798590392466,0.10318860349128811,3,False
+Linux (WSL) local,calibrado,random_forest,temporal,original,3,"{'max_depth': None, 'min_samples_leaf': 3, 'max_features': 0.5}",0.8452798590392466,0.10318860349128811,3,False
+Linux (WSL) local,calibrado,random_forest,temporal,original,4,"{'max_depth': 8, 'min_samples_leaf': 3, 'max_features': 'sqrt'}",0.8433596775028249,0.10279047747330662,3,False
+Linux (WSL) local,calibrado,random_forest,temporal,original,5,"{'max_depth': 8, 'min_samples_leaf': 5, 'max_features': 0.5}",0.8634896654228413,0.06789913763746042,3,True
+Linux (WSL) local,calibrado,random_forest,temporal,percentil,0,"{'max_depth': None, 'min_samples_leaf': 1, 'max_features': 'sqrt'}",0.8483393924721669,0.10072011026364808,3,True
+Linux (WSL) local,calibrado,random_forest,temporal,percentil,1,"{'max_depth': None, 'min_samples_leaf': 1, 'max_features': 0.5}",0.8483393924721669,0.10072011026364808,3,False
+Linux (WSL) local,calibrado,random_forest,temporal,percentil,2,"{'max_depth': None, 'min_samples_leaf': 3, 'max_features': 'sqrt'}",0.8083244293581563,0.09112039061618946,3,False
+Linux (WSL) local,calibrado,random_forest,temporal,percentil,3,"{'max_depth': None, 'min_samples_leaf': 3, 'max_features': 0.5}",0.8083244293581563,0.09112039061618946,3,False
+Linux (WSL) local,calibrado,random_forest,temporal,percentil,4,"{'max_depth': 8, 'min_samples_leaf': 3, 'max_features': 'sqrt'}",0.8074400083925993,0.09041851302948253,3,False
+Linux (WSL) local,calibrado,random_forest,temporal,percentil,5,"{'max_depth': 8, 'min_samples_leaf': 5, 'max_features': 0.5}",0.8143122233455831,0.04928526712605999,3,False
+Linux (WSL) local,calibrado,random_forest,completo,original,0,"{'max_depth': None, 'min_samples_leaf': 1, 'max_features': 'sqrt'}",0.9791983734424047,0.036029474077829235,3,False
+Linux (WSL) local,calibrado,random_forest,completo,original,1,"{'max_depth': None, 'min_samples_leaf': 1, 'max_features': 0.5}",0.9864130434782609,0.02353329901588146,3,True
+Linux (WSL) local,calibrado,random_forest,completo,original,2,"{'max_depth': None, 'min_samples_leaf': 3, 'max_features': 'sqrt'}",0.9791983734424047,0.03602947407782918,3,False
+Linux (WSL) local,calibrado,random_forest,completo,original,3,"{'max_depth': None, 'min_samples_leaf': 3, 'max_features': 0.5}",0.9858333333333332,0.024537386440559028,3,False
+Linux (WSL) local,calibrado,random_forest,completo,original,4,"{'max_depth': 8, 'min_samples_leaf': 3, 'max_features': 'sqrt'}",0.9791983734424047,0.03602947407782918,3,False
+Linux (WSL) local,calibrado,random_forest,completo,original,5,"{'max_depth': 8, 'min_samples_leaf': 5, 'max_features': 0.5}",0.9850146198830408,0.025955439733305455,3,False
+Linux (WSL) local,calibrado,random_forest,completo,percentil,0,"{'max_depth': None, 'min_samples_leaf': 1, 'max_features': 'sqrt'}",0.9925,0.012990381056766552,3,True
+Linux (WSL) local,calibrado,random_forest,completo,percentil,1,"{'max_depth': None, 'min_samples_leaf': 1, 'max_features': 0.5}",0.9911979166666667,0.015245655545788479,3,False
+Linux (WSL) local,calibrado,random_forest,completo,percentil,2,"{'max_depth': None, 'min_samples_leaf': 3, 'max_features': 'sqrt'}",0.9899193548387096,0.017460189592428142,3,False
+Linux (WSL) local,calibrado,random_forest,completo,percentil,3,"{'max_depth': None, 'min_samples_leaf': 3, 'max_features': 0.5}",0.9864471326164875,0.023474254896486746,3,False
+Linux (WSL) local,calibrado,random_forest,completo,percentil,4,"{'max_depth': 8, 'min_samples_leaf': 3, 'max_features': 'sqrt'}",0.9899193548387096,0.017460189592428142,3,False
+Linux (WSL) local,calibrado,random_forest,completo,percentil,5,"{'max_depth': 8, 'min_samples_leaf': 5, 'max_features': 0.5}",0.9824735449735448,0.030356710582390995,3,False
+Linux (WSL) local,realista,graphsage,tabular,original,0,"{'hidden': 64, 'learning_rate': 0.01, 'dropout': 0.3}",0.8430251201736613,0.057010108235194965,3,False
+Linux (WSL) local,realista,graphsage,tabular,original,1,"{'hidden': 64, 'learning_rate': 0.003, 'dropout': 0.5}",0.7702240196986461,0.12367980942675086,3,False
+Linux (WSL) local,realista,graphsage,tabular,original,2,"{'hidden': 64, 'learning_rate': 0.03, 'dropout': 0.5}",0.8612379929590467,0.04080289501795564,3,False
+Linux (WSL) local,realista,graphsage,tabular,original,3,"{'hidden': 32, 'learning_rate': 0.03, 'dropout': 0.1}",0.8331799666615657,0.07431884473341657,3,False
+Linux (WSL) local,realista,graphsage,tabular,original,4,"{'hidden': 128, 'learning_rate': 0.01, 'dropout': 0.1}",0.8660844613196014,0.0570097539588767,3,True
+Linux (WSL) local,realista,graphsage,tabular,original,5,"{'hidden': 128, 'learning_rate': 0.03, 'dropout': 0.5}",0.8144761737653988,0.02986392323614668,3,False
+Linux (WSL) local,realista,graphsage,tabular,percentil,0,"{'hidden': 64, 'learning_rate': 0.01, 'dropout': 0.3}",0.7253703040412698,0.2644573591189427,3,False
+Linux (WSL) local,realista,graphsage,tabular,percentil,1,"{'hidden': 64, 'learning_rate': 0.003, 'dropout': 0.5}",0.6068013055961144,0.13148401932402923,3,False
+Linux (WSL) local,realista,graphsage,tabular,percentil,2,"{'hidden': 64, 'learning_rate': 0.03, 'dropout': 0.5}",0.7576793676061265,0.284610899707827,3,False
+Linux (WSL) local,realista,graphsage,tabular,percentil,3,"{'hidden': 32, 'learning_rate': 0.03, 'dropout': 0.1}",0.7958594807389149,0.18920310287250106,3,True
+Linux (WSL) local,realista,graphsage,tabular,percentil,4,"{'hidden': 128, 'learning_rate': 0.01, 'dropout': 0.1}",0.5443437832464773,0.2322501375914003,3,False
+Linux (WSL) local,realista,graphsage,tabular,percentil,5,"{'hidden': 128, 'learning_rate': 0.03, 'dropout': 0.5}",0.6438317094457556,0.07809887073245998,3,False
+Linux (WSL) local,realista,graphsage,grafo,original,0,"{'hidden': 64, 'learning_rate': 0.01, 'dropout': 0.3}",0.8423893858990011,0.07138771092244031,3,False
+Linux (WSL) local,realista,graphsage,grafo,original,1,"{'hidden': 64, 'learning_rate': 0.003, 'dropout': 0.5}",0.8502113979491693,0.06443938648530223,3,True
+Linux (WSL) local,realista,graphsage,grafo,original,2,"{'hidden': 64, 'learning_rate': 0.03, 'dropout': 0.5}",0.8445583631736948,0.07413271892942391,3,False
+Linux (WSL) local,realista,graphsage,grafo,original,3,"{'hidden': 32, 'learning_rate': 0.03, 'dropout': 0.1}",0.8470562145157287,0.11031658389588228,3,False
+Linux (WSL) local,realista,graphsage,grafo,original,4,"{'hidden': 128, 'learning_rate': 0.01, 'dropout': 0.1}",0.8271422999392121,0.0779098746082977,3,False
+Linux (WSL) local,realista,graphsage,grafo,original,5,"{'hidden': 128, 'learning_rate': 0.03, 'dropout': 0.5}",0.8213846658806957,0.11716662387023383,3,False
+Linux (WSL) local,realista,graphsage,grafo,percentil,0,"{'hidden': 64, 'learning_rate': 0.01, 'dropout': 0.3}",0.7981188130181938,0.08299327427625378,3,True
+Linux (WSL) local,realista,graphsage,grafo,percentil,1,"{'hidden': 64, 'learning_rate': 0.003, 'dropout': 0.5}",0.7781789513675369,0.12449964523536519,3,False
+Linux (WSL) local,realista,graphsage,grafo,percentil,2,"{'hidden': 64, 'learning_rate': 0.03, 'dropout': 0.5}",0.785712717853186,0.15784695366130838,3,False
+Linux (WSL) local,realista,graphsage,grafo,percentil,3,"{'hidden': 32, 'learning_rate': 0.03, 'dropout': 0.1}",0.6511135663453843,0.14052785806577345,3,False
+Linux (WSL) local,realista,graphsage,grafo,percentil,4,"{'hidden': 128, 'learning_rate': 0.01, 'dropout': 0.1}",0.7511476051181933,0.026553727056558726,3,False
+Linux (WSL) local,realista,graphsage,grafo,percentil,5,"{'hidden': 128, 'learning_rate': 0.03, 'dropout': 0.5}",0.7657397017980886,0.08179998259012161,3,False
+Linux (WSL) local,realista,graphsage,temporal,original,0,"{'hidden': 64, 'learning_rate': 0.01, 'dropout': 0.3}",0.963992303992304,0.062367158948824504,3,True
+Linux (WSL) local,realista,graphsage,temporal,original,1,"{'hidden': 64, 'learning_rate': 0.003, 'dropout': 0.5}",0.9587419987419987,0.05786926250007456,3,False
+Linux (WSL) local,realista,graphsage,temporal,original,2,"{'hidden': 64, 'learning_rate': 0.03, 'dropout': 0.5}",0.9506528656528657,0.06185414719595529,3,False
+Linux (WSL) local,realista,graphsage,temporal,original,3,"{'hidden': 32, 'learning_rate': 0.03, 'dropout': 0.1}",0.9320081770081771,0.1177652919210672,3,False
+Linux (WSL) local,realista,graphsage,temporal,original,4,"{'hidden': 128, 'learning_rate': 0.01, 'dropout': 0.1}",0.9479544529544529,0.0854313341802702,3,False
+Linux (WSL) local,realista,graphsage,temporal,original,5,"{'hidden': 128, 'learning_rate': 0.03, 'dropout': 0.5}",0.960188415573031,0.059347817509337625,3,False
+Linux (WSL) local,realista,graphsage,temporal,percentil,0,"{'hidden': 64, 'learning_rate': 0.01, 'dropout': 0.3}",0.6764082173366308,0.23051101943815136,3,False
+Linux (WSL) local,realista,graphsage,temporal,percentil,1,"{'hidden': 64, 'learning_rate': 0.003, 'dropout': 0.5}",0.6572357590642253,0.2656144625458543,3,False
+Linux (WSL) local,realista,graphsage,temporal,percentil,2,"{'hidden': 64, 'learning_rate': 0.03, 'dropout': 0.5}",0.7140532321355408,0.19217922215122682,3,False
+Linux (WSL) local,realista,graphsage,temporal,percentil,3,"{'hidden': 32, 'learning_rate': 0.03, 'dropout': 0.1}",0.7955894997765541,0.167928482839237,3,True
+Linux (WSL) local,realista,graphsage,temporal,percentil,4,"{'hidden': 128, 'learning_rate': 0.01, 'dropout': 0.1}",0.7490801682712456,0.14998532182409477,3,False
+Linux (WSL) local,realista,graphsage,temporal,percentil,5,"{'hidden': 128, 'learning_rate': 0.03, 'dropout': 0.5}",0.791062499998806,0.12944087997096332,3,False
+Linux (WSL) local,realista,graphsage,completo,original,0,"{'hidden': 64, 'learning_rate': 0.01, 'dropout': 0.3}",0.9981684981684982,0.0031722542263165417,3,False
+Linux (WSL) local,realista,graphsage,completo,original,1,"{'hidden': 64, 'learning_rate': 0.003, 'dropout': 0.5}",0.9757866065558373,0.041938827668944946,3,False
+Linux (WSL) local,realista,graphsage,completo,original,2,"{'hidden': 64, 'learning_rate': 0.03, 'dropout': 0.5}",0.9585279392971701,0.07183171623188202,3,False
+Linux (WSL) local,realista,graphsage,completo,original,3,"{'hidden': 32, 'learning_rate': 0.03, 'dropout': 0.1}",0.9793353875239731,0.026530205606679638,3,False
+Linux (WSL) local,realista,graphsage,completo,original,4,"{'hidden': 128, 'learning_rate': 0.01, 'dropout': 0.1}",1.0,7.850462293418876e-17,3,True
+Linux (WSL) local,realista,graphsage,completo,original,5,"{'hidden': 128, 'learning_rate': 0.03, 'dropout': 0.5}",1.0,7.850462293418876e-17,3,False
+Linux (WSL) local,realista,graphsage,completo,percentil,0,"{'hidden': 64, 'learning_rate': 0.01, 'dropout': 0.3}",1.0,7.850462293418876e-17,3,True
+Linux (WSL) local,realista,graphsage,completo,percentil,1,"{'hidden': 64, 'learning_rate': 0.003, 'dropout': 0.5}",0.9981684981684982,0.0031722542263166137,3,False
+Linux (WSL) local,realista,graphsage,completo,percentil,2,"{'hidden': 64, 'learning_rate': 0.03, 'dropout': 0.5}",1.0,7.850462293418876e-17,3,False
+Linux (WSL) local,realista,graphsage,completo,percentil,3,"{'hidden': 32, 'learning_rate': 0.03, 'dropout': 0.1}",0.9961961115807269,0.0065885280085037825,3,False
+Linux (WSL) local,realista,graphsage,completo,percentil,4,"{'hidden': 128, 'learning_rate': 0.01, 'dropout': 0.1}",0.9981684981684982,0.0031722542263166137,3,False
+Linux (WSL) local,realista,graphsage,completo,percentil,5,"{'hidden': 128, 'learning_rate': 0.03, 'dropout': 0.5}",1.0,7.850462293418876e-17,3,False
+Linux (WSL) local,calibrado,graphsage,tabular,original,0,"{'hidden': 64, 'learning_rate': 0.01, 'dropout': 0.3}",0.9696778300039169,0.05251953902895648,3,True
+Linux (WSL) local,calibrado,graphsage,tabular,original,1,"{'hidden': 64, 'learning_rate': 0.003, 'dropout': 0.5}",0.8604403449638088,0.17072083967256219,3,False
+Linux (WSL) local,calibrado,graphsage,tabular,original,2,"{'hidden': 64, 'learning_rate': 0.03, 'dropout': 0.5}",0.9526233787245673,0.07612387993153727,3,False
+Linux (WSL) local,calibrado,graphsage,tabular,original,3,"{'hidden': 32, 'learning_rate': 0.03, 'dropout': 0.1}",0.9659298111988183,0.059011298027110914,3,False
+Linux (WSL) local,calibrado,graphsage,tabular,original,4,"{'hidden': 128, 'learning_rate': 0.01, 'dropout': 0.1}",0.9582702198568681,0.062380074642126804,3,False
+Linux (WSL) local,calibrado,graphsage,tabular,original,5,"{'hidden': 128, 'learning_rate': 0.03, 'dropout': 0.5}",0.9646895159047938,0.061159552492750104,3,False
+Linux (WSL) local,calibrado,graphsage,tabular,percentil,0,"{'hidden': 64, 'learning_rate': 0.01, 'dropout': 0.3}",0.7772418992479464,0.09215400286337991,3,False
+Linux (WSL) local,calibrado,graphsage,tabular,percentil,1,"{'hidden': 64, 'learning_rate': 0.003, 'dropout': 0.5}",0.8051575144609476,0.07302124112075548,3,False
+Linux (WSL) local,calibrado,graphsage,tabular,percentil,2,"{'hidden': 64, 'learning_rate': 0.03, 'dropout': 0.5}",0.7836044139402326,0.133430822531003,3,False
+Linux (WSL) local,calibrado,graphsage,tabular,percentil,3,"{'hidden': 32, 'learning_rate': 0.03, 'dropout': 0.1}",0.7837300461239609,0.10661086463590397,3,False
+Linux (WSL) local,calibrado,graphsage,tabular,percentil,4,"{'hidden': 128, 'learning_rate': 0.01, 'dropout': 0.1}",0.7462695389894871,0.08367444253864015,3,False
+Linux (WSL) local,calibrado,graphsage,tabular,percentil,5,"{'hidden': 128, 'learning_rate': 0.03, 'dropout': 0.5}",0.8243168176799508,0.0475127005481238,3,True
+Linux (WSL) local,calibrado,graphsage,grafo,original,0,"{'hidden': 64, 'learning_rate': 0.01, 'dropout': 0.3}",0.6426069260455551,0.1890811892590746,3,False
+Linux (WSL) local,calibrado,graphsage,grafo,original,1,"{'hidden': 64, 'learning_rate': 0.003, 'dropout': 0.5}",0.5563388129978607,0.2740607257788256,3,False
+Linux (WSL) local,calibrado,graphsage,grafo,original,2,"{'hidden': 64, 'learning_rate': 0.03, 'dropout': 0.5}",0.6749561883518019,0.21802319445950624,3,False
+Linux (WSL) local,calibrado,graphsage,grafo,original,3,"{'hidden': 32, 'learning_rate': 0.03, 'dropout': 0.1}",0.7554700012376973,0.14244924926870278,3,True
+Linux (WSL) local,calibrado,graphsage,grafo,original,4,"{'hidden': 128, 'learning_rate': 0.01, 'dropout': 0.1}",0.6509764458627241,0.18885907488047993,3,False
+Linux (WSL) local,calibrado,graphsage,grafo,original,5,"{'hidden': 128, 'learning_rate': 0.03, 'dropout': 0.5}",0.6860646786121628,0.19242525880246394,3,False
+Linux (WSL) local,calibrado,graphsage,grafo,percentil,0,"{'hidden': 64, 'learning_rate': 0.01, 'dropout': 0.3}",0.7138799338807426,0.13279528156117693,3,False
+Linux (WSL) local,calibrado,graphsage,grafo,percentil,1,"{'hidden': 64, 'learning_rate': 0.003, 'dropout': 0.5}",0.7389544794841275,0.13102010655581336,3,False
+Linux (WSL) local,calibrado,graphsage,grafo,percentil,2,"{'hidden': 64, 'learning_rate': 0.03, 'dropout': 0.5}",0.7664097658938934,0.15187754271882817,3,True
+Linux (WSL) local,calibrado,graphsage,grafo,percentil,3,"{'hidden': 32, 'learning_rate': 0.03, 'dropout': 0.1}",0.7662953863948548,0.13948408214625377,3,False
+Linux (WSL) local,calibrado,graphsage,grafo,percentil,4,"{'hidden': 128, 'learning_rate': 0.01, 'dropout': 0.1}",0.7159562069715489,0.12851590310077698,3,False
+Linux (WSL) local,calibrado,graphsage,grafo,percentil,5,"{'hidden': 128, 'learning_rate': 0.03, 'dropout': 0.5}",0.7528318498995676,0.1050991899614849,3,False
+Linux (WSL) local,calibrado,graphsage,temporal,original,0,"{'hidden': 64, 'learning_rate': 0.01, 'dropout': 0.3}",0.9607514881565776,0.023544458409277196,3,False
+Linux (WSL) local,calibrado,graphsage,temporal,original,1,"{'hidden': 64, 'learning_rate': 0.003, 'dropout': 0.5}",0.9705131192353371,0.028242168837428798,3,False
+Linux (WSL) local,calibrado,graphsage,temporal,original,2,"{'hidden': 64, 'learning_rate': 0.03, 'dropout': 0.5}",0.9701015913957872,0.02909092534625641,3,False
+Linux (WSL) local,calibrado,graphsage,temporal,original,3,"{'hidden': 32, 'learning_rate': 0.03, 'dropout': 0.1}",0.9723147280237837,0.031549548432422636,3,False
+Linux (WSL) local,calibrado,graphsage,temporal,original,4,"{'hidden': 128, 'learning_rate': 0.01, 'dropout': 0.1}",0.9723244797584406,0.031533623314652336,3,True
+Linux (WSL) local,calibrado,graphsage,temporal,original,5,"{'hidden': 128, 'learning_rate': 0.03, 'dropout': 0.5}",0.9660938692993218,0.03659664947741433,3,False
+Linux (WSL) local,calibrado,graphsage,temporal,percentil,0,"{'hidden': 64, 'learning_rate': 0.01, 'dropout': 0.3}",0.7344643091166715,0.23054204788372507,3,False
+Linux (WSL) local,calibrado,graphsage,temporal,percentil,1,"{'hidden': 64, 'learning_rate': 0.003, 'dropout': 0.5}",0.7053865698417613,0.2503056265011258,3,False
+Linux (WSL) local,calibrado,graphsage,temporal,percentil,2,"{'hidden': 64, 'learning_rate': 0.03, 'dropout': 0.5}",0.7587879561967998,0.21847421239375206,3,True
+Linux (WSL) local,calibrado,graphsage,temporal,percentil,3,"{'hidden': 32, 'learning_rate': 0.03, 'dropout': 0.1}",0.7059596815970401,0.1471856792136883,3,False
+Linux (WSL) local,calibrado,graphsage,temporal,percentil,4,"{'hidden': 128, 'learning_rate': 0.01, 'dropout': 0.1}",0.6825439818686451,0.16966940872276706,3,False
+Linux (WSL) local,calibrado,graphsage,temporal,percentil,5,"{'hidden': 128, 'learning_rate': 0.03, 'dropout': 0.5}",0.7085871187984424,0.19725952485223644,3,False
+Linux (WSL) local,calibrado,graphsage,completo,original,0,"{'hidden': 64, 'learning_rate': 0.01, 'dropout': 0.3}",0.9804438058748403,0.03387232182745642,3,False
+Linux (WSL) local,calibrado,graphsage,completo,original,1,"{'hidden': 64, 'learning_rate': 0.003, 'dropout': 0.5}",0.9789945268361581,0.036382546756798556,3,False
+Linux (WSL) local,calibrado,graphsage,completo,original,2,"{'hidden': 64, 'learning_rate': 0.03, 'dropout': 0.5}",0.9821428571428571,0.03092947870658704,3,True
+Linux (WSL) local,calibrado,graphsage,completo,original,3,"{'hidden': 32, 'learning_rate': 0.03, 'dropout': 0.1}",0.9773951247165532,0.03915279248968761,3,False
+Linux (WSL) local,calibrado,graphsage,completo,original,4,"{'hidden': 128, 'learning_rate': 0.01, 'dropout': 0.1}",0.980405824039653,0.03393810829576561,3,False
+Linux (WSL) local,calibrado,graphsage,completo,original,5,"{'hidden': 128, 'learning_rate': 0.03, 'dropout': 0.5}",0.9794149709302326,0.03565431622411949,3,False
+Linux (WSL) local,calibrado,graphsage,completo,percentil,0,"{'hidden': 64, 'learning_rate': 0.01, 'dropout': 0.3}",0.9629620013283379,0.026628551770029082,3,False
+Linux (WSL) local,calibrado,graphsage,completo,percentil,1,"{'hidden': 64, 'learning_rate': 0.003, 'dropout': 0.5}",0.9756552706552707,0.027320164993064267,3,False
+Linux (WSL) local,calibrado,graphsage,completo,percentil,2,"{'hidden': 64, 'learning_rate': 0.03, 'dropout': 0.5}",0.971744595274007,0.021502656737212227,3,False
+Linux (WSL) local,calibrado,graphsage,completo,percentil,3,"{'hidden': 32, 'learning_rate': 0.03, 'dropout': 0.1}",0.9768443544759333,0.02267896909376281,3,False
+Linux (WSL) local,calibrado,graphsage,completo,percentil,4,"{'hidden': 128, 'learning_rate': 0.01, 'dropout': 0.1}",0.9786665427969775,0.012395645167636906,3,False
+Linux (WSL) local,calibrado,graphsage,completo,percentil,5,"{'hidden': 128, 'learning_rate': 0.03, 'dropout': 0.5}",0.9834054749036366,0.011313699646072675,3,True
+Linux (WSL) local,realista,dominant,tabular,original,0,"{'alpha': 0.5, 'learning_rate': 0.005, 'hidden': 64, 'latent': 32}",0.025643682425831645,0.008122134368104302,3,False
+Linux (WSL) local,realista,dominant,tabular,original,1,"{'alpha': 0.5, 'learning_rate': 0.005, 'hidden': 64, 'latent': 16}",0.030542553582162107,0.010994484701746169,3,False
+Linux (WSL) local,realista,dominant,tabular,original,2,"{'alpha': 0.5, 'learning_rate': 0.001, 'hidden': 64, 'latent': 16}",0.04107026373346426,0.014375186160946216,3,False
+Linux (WSL) local,realista,dominant,tabular,original,3,"{'alpha': 0.2, 'learning_rate': 0.01, 'hidden': 64, 'latent': 16}",0.041100259892700115,0.005664511816670875,3,True
+Linux (WSL) local,realista,dominant,tabular,original,4,"{'alpha': 0.8, 'learning_rate': 0.001, 'hidden': 64, 'latent': 32}",0.029635400986388064,0.0038393832407918327,3,False
+Linux (WSL) local,realista,dominant,tabular,original,5,"{'alpha': 0.8, 'learning_rate': 0.01, 'hidden': 32, 'latent': 16}",0.032856927372838976,0.007038234519359397,3,False
+Linux (WSL) local,realista,dominant,tabular,percentil,0,"{'alpha': 0.5, 'learning_rate': 0.005, 'hidden': 64, 'latent': 32}",0.012444998487209764,0.0032197501641391194,3,False
+Linux (WSL) local,realista,dominant,tabular,percentil,1,"{'alpha': 0.5, 'learning_rate': 0.005, 'hidden': 64, 'latent': 16}",0.015722755809291795,0.005099472672743719,3,False
+Linux (WSL) local,realista,dominant,tabular,percentil,2,"{'alpha': 0.5, 'learning_rate': 0.001, 'hidden': 64, 'latent': 16}",0.011703788119368447,0.0013830858209870859,3,False
+Linux (WSL) local,realista,dominant,tabular,percentil,3,"{'alpha': 0.2, 'learning_rate': 0.01, 'hidden': 64, 'latent': 16}",0.01745839826214819,0.006543293963718512,3,True
+Linux (WSL) local,realista,dominant,tabular,percentil,4,"{'alpha': 0.8, 'learning_rate': 0.001, 'hidden': 64, 'latent': 32}",0.012097788886745835,0.002508811264520146,3,False
+Linux (WSL) local,realista,dominant,tabular,percentil,5,"{'alpha': 0.8, 'learning_rate': 0.01, 'hidden': 32, 'latent': 16}",0.017353139715436294,0.004743262593387398,3,False
+Linux (WSL) local,realista,dominant,grafo,original,0,"{'alpha': 0.5, 'learning_rate': 0.005, 'hidden': 64, 'latent': 32}",0.01642467339783141,0.0010561680421919337,3,False
+Linux (WSL) local,realista,dominant,grafo,original,1,"{'alpha': 0.5, 'learning_rate': 0.005, 'hidden': 64, 'latent': 16}",0.018827212458790762,0.010520492084281081,3,False
+Linux (WSL) local,realista,dominant,grafo,original,2,"{'alpha': 0.5, 'learning_rate': 0.001, 'hidden': 64, 'latent': 16}",0.02467542501040639,0.008803647067570659,3,True
+Linux (WSL) local,realista,dominant,grafo,original,3,"{'alpha': 0.2, 'learning_rate': 0.01, 'hidden': 64, 'latent': 16}",0.023380177806874246,0.005370294140414997,3,False
+Linux (WSL) local,realista,dominant,grafo,original,4,"{'alpha': 0.8, 'learning_rate': 0.001, 'hidden': 64, 'latent': 32}",0.021594718443761346,0.0005220837067807277,3,False
+Linux (WSL) local,realista,dominant,grafo,original,5,"{'alpha': 0.8, 'learning_rate': 0.01, 'hidden': 32, 'latent': 16}",0.019767163785549397,0.002199502264040074,3,False
+Linux (WSL) local,realista,dominant,grafo,percentil,0,"{'alpha': 0.5, 'learning_rate': 0.005, 'hidden': 64, 'latent': 32}",0.011280561028123963,0.003952499533121105,3,False
+Linux (WSL) local,realista,dominant,grafo,percentil,1,"{'alpha': 0.5, 'learning_rate': 0.005, 'hidden': 64, 'latent': 16}",0.010731694630009237,0.004073448877070331,3,False
+Linux (WSL) local,realista,dominant,grafo,percentil,2,"{'alpha': 0.5, 'learning_rate': 0.001, 'hidden': 64, 'latent': 16}",0.015387153363634694,0.006986535173027934,3,False
+Linux (WSL) local,realista,dominant,grafo,percentil,3,"{'alpha': 0.2, 'learning_rate': 0.01, 'hidden': 64, 'latent': 16}",0.023600862141205936,0.020528293343476414,3,True
+Linux (WSL) local,realista,dominant,grafo,percentil,4,"{'alpha': 0.8, 'learning_rate': 0.001, 'hidden': 64, 'latent': 32}",0.021385865023420325,0.012318555716902414,3,False
+Linux (WSL) local,realista,dominant,grafo,percentil,5,"{'alpha': 0.8, 'learning_rate': 0.01, 'hidden': 32, 'latent': 16}",0.012554128145968409,0.00417346786564157,3,False
+Linux (WSL) local,realista,dominant,temporal,original,0,"{'alpha': 0.5, 'learning_rate': 0.005, 'hidden': 64, 'latent': 32}",0.43097615109759796,0.05304210386287179,3,False
+Linux (WSL) local,realista,dominant,temporal,original,1,"{'alpha': 0.5, 'learning_rate': 0.005, 'hidden': 64, 'latent': 16}",0.44991771196374525,0.07661683619549316,3,False
+Linux (WSL) local,realista,dominant,temporal,original,2,"{'alpha': 0.5, 'learning_rate': 0.001, 'hidden': 64, 'latent': 16}",0.4790896670963613,0.07672293790026427,3,True
+Linux (WSL) local,realista,dominant,temporal,original,3,"{'alpha': 0.2, 'learning_rate': 0.01, 'hidden': 64, 'latent': 16}",0.4717390461501618,0.011027702213913816,3,False
+Linux (WSL) local,realista,dominant,temporal,original,4,"{'alpha': 0.8, 'learning_rate': 0.001, 'hidden': 64, 'latent': 32}",0.4377599362289004,0.048211349131828674,3,False
+Linux (WSL) local,realista,dominant,temporal,original,5,"{'alpha': 0.8, 'learning_rate': 0.01, 'hidden': 32, 'latent': 16}",0.4648089615586735,0.013106649664977819,3,False
+Linux (WSL) local,realista,dominant,temporal,percentil,0,"{'alpha': 0.5, 'learning_rate': 0.005, 'hidden': 64, 'latent': 32}",0.09075462805126068,0.06791719170292028,3,False
+Linux (WSL) local,realista,dominant,temporal,percentil,1,"{'alpha': 0.5, 'learning_rate': 0.005, 'hidden': 64, 'latent': 16}",0.1041097332371413,0.08941926984399376,3,False
+Linux (WSL) local,realista,dominant,temporal,percentil,2,"{'alpha': 0.5, 'learning_rate': 0.001, 'hidden': 64, 'latent': 16}",0.1398369509034649,0.12312137285545868,3,False
+Linux (WSL) local,realista,dominant,temporal,percentil,3,"{'alpha': 0.2, 'learning_rate': 0.01, 'hidden': 64, 'latent': 16}",0.1118614540646362,0.06239457520140095,3,False
+Linux (WSL) local,realista,dominant,temporal,percentil,4,"{'alpha': 0.8, 'learning_rate': 0.001, 'hidden': 64, 'latent': 32}",0.11031745869140365,0.10338339216725015,3,False
+Linux (WSL) local,realista,dominant,temporal,percentil,5,"{'alpha': 0.8, 'learning_rate': 0.01, 'hidden': 32, 'latent': 16}",0.2270644991181462,0.21483903167266782,3,True
+Linux (WSL) local,realista,dominant,completo,original,0,"{'alpha': 0.5, 'learning_rate': 0.005, 'hidden': 64, 'latent': 32}",0.36238111604470064,0.0455882070908822,3,False
+Linux (WSL) local,realista,dominant,completo,original,1,"{'alpha': 0.5, 'learning_rate': 0.005, 'hidden': 64, 'latent': 16}",0.3625627303177253,0.022891883580373404,3,False
+Linux (WSL) local,realista,dominant,completo,original,2,"{'alpha': 0.5, 'learning_rate': 0.001, 'hidden': 64, 'latent': 16}",0.32745949831104987,0.04856356168865291,3,False
+Linux (WSL) local,realista,dominant,completo,original,3,"{'alpha': 0.2, 'learning_rate': 0.01, 'hidden': 64, 'latent': 16}",0.3743425552581287,0.03991938378626719,3,True
+Linux (WSL) local,realista,dominant,completo,original,4,"{'alpha': 0.8, 'learning_rate': 0.001, 'hidden': 64, 'latent': 32}",0.32742544592062495,0.046621756195146725,3,False
+Linux (WSL) local,realista,dominant,completo,original,5,"{'alpha': 0.8, 'learning_rate': 0.01, 'hidden': 32, 'latent': 16}",0.2829502865192117,0.09827136359165109,3,False
+Linux (WSL) local,realista,dominant,completo,percentil,0,"{'alpha': 0.5, 'learning_rate': 0.005, 'hidden': 64, 'latent': 32}",0.10701674998280579,0.023731840723052747,3,False
+Linux (WSL) local,realista,dominant,completo,percentil,1,"{'alpha': 0.5, 'learning_rate': 0.005, 'hidden': 64, 'latent': 16}",0.13123315369603958,0.039657823140151566,3,False
+Linux (WSL) local,realista,dominant,completo,percentil,2,"{'alpha': 0.5, 'learning_rate': 0.001, 'hidden': 64, 'latent': 16}",0.1111544381193628,0.028810573577962482,3,False
+Linux (WSL) local,realista,dominant,completo,percentil,3,"{'alpha': 0.2, 'learning_rate': 0.01, 'hidden': 64, 'latent': 16}",0.14436576062611364,0.06389494435712284,3,True
+Linux (WSL) local,realista,dominant,completo,percentil,4,"{'alpha': 0.8, 'learning_rate': 0.001, 'hidden': 64, 'latent': 32}",0.1182807887694154,0.02334364629356471,3,False
+Linux (WSL) local,realista,dominant,completo,percentil,5,"{'alpha': 0.8, 'learning_rate': 0.01, 'hidden': 32, 'latent': 16}",0.12477882653466627,0.004685824954451722,3,False
+Linux (WSL) local,calibrado,dominant,tabular,original,0,"{'alpha': 0.5, 'learning_rate': 0.005, 'hidden': 64, 'latent': 32}",0.009170169741960957,0.008739765313437621,3,False
+Linux (WSL) local,calibrado,dominant,tabular,original,1,"{'alpha': 0.5, 'learning_rate': 0.005, 'hidden': 64, 'latent': 16}",0.010610205461619374,0.009117368298479395,3,False
+Linux (WSL) local,calibrado,dominant,tabular,original,2,"{'alpha': 0.5, 'learning_rate': 0.001, 'hidden': 64, 'latent': 16}",0.013724306800617106,0.008299850006737651,3,True
+Linux (WSL) local,calibrado,dominant,tabular,original,3,"{'alpha': 0.2, 'learning_rate': 0.01, 'hidden': 64, 'latent': 16}",0.011171816561971854,0.010631302330420202,3,False
+Linux (WSL) local,calibrado,dominant,tabular,original,4,"{'alpha': 0.8, 'learning_rate': 0.001, 'hidden': 64, 'latent': 32}",0.00917691057562916,0.005939715571812095,3,False
+Linux (WSL) local,calibrado,dominant,tabular,original,5,"{'alpha': 0.8, 'learning_rate': 0.01, 'hidden': 32, 'latent': 16}",0.00749934412691471,0.0043824030158659665,3,False
+Linux (WSL) local,calibrado,dominant,tabular,percentil,0,"{'alpha': 0.5, 'learning_rate': 0.005, 'hidden': 64, 'latent': 32}",0.001670339672199821,0.0007117562971941248,3,False
+Linux (WSL) local,calibrado,dominant,tabular,percentil,1,"{'alpha': 0.5, 'learning_rate': 0.005, 'hidden': 64, 'latent': 16}",0.0017737802746605573,0.0009662142167366988,3,False
+Linux (WSL) local,calibrado,dominant,tabular,percentil,2,"{'alpha': 0.5, 'learning_rate': 0.001, 'hidden': 64, 'latent': 16}",0.0014409902099834658,0.00045795301977764625,3,False
+Linux (WSL) local,calibrado,dominant,tabular,percentil,3,"{'alpha': 0.2, 'learning_rate': 0.01, 'hidden': 64, 'latent': 16}",0.0022644361870299474,0.0018041670045139578,3,True
+Linux (WSL) local,calibrado,dominant,tabular,percentil,4,"{'alpha': 0.8, 'learning_rate': 0.001, 'hidden': 64, 'latent': 32}",0.0014630220598696184,0.0003544628971047561,3,False
+Linux (WSL) local,calibrado,dominant,tabular,percentil,5,"{'alpha': 0.8, 'learning_rate': 0.01, 'hidden': 32, 'latent': 16}",0.001557687654220032,0.0005021862951811717,3,False
+Linux (WSL) local,calibrado,dominant,grafo,original,0,"{'alpha': 0.5, 'learning_rate': 0.005, 'hidden': 64, 'latent': 32}",0.0032504675200443352,0.0009083419672507084,3,False
+Linux (WSL) local,calibrado,dominant,grafo,original,1,"{'alpha': 0.5, 'learning_rate': 0.005, 'hidden': 64, 'latent': 16}",0.0026541003426517004,0.0015388373094708833,3,False
+Linux (WSL) local,calibrado,dominant,grafo,original,2,"{'alpha': 0.5, 'learning_rate': 0.001, 'hidden': 64, 'latent': 16}",0.00449924915159101,0.0004420771984409194,3,True
+Linux (WSL) local,calibrado,dominant,grafo,original,3,"{'alpha': 0.2, 'learning_rate': 0.01, 'hidden': 64, 'latent': 16}",0.0038123111259134902,0.001945801193392956,3,False
+Linux (WSL) local,calibrado,dominant,grafo,original,4,"{'alpha': 0.8, 'learning_rate': 0.001, 'hidden': 64, 'latent': 32}",0.004276712471612431,0.0016861964088986854,3,False
+Linux (WSL) local,calibrado,dominant,grafo,original,5,"{'alpha': 0.8, 'learning_rate': 0.01, 'hidden': 32, 'latent': 16}",0.0032391744834763653,0.0010762542444120045,3,False
+Linux (WSL) local,calibrado,dominant,grafo,percentil,0,"{'alpha': 0.5, 'learning_rate': 0.005, 'hidden': 64, 'latent': 32}",0.0019692880862202254,0.0011565105550548581,3,False
+Linux (WSL) local,calibrado,dominant,grafo,percentil,1,"{'alpha': 0.5, 'learning_rate': 0.005, 'hidden': 64, 'latent': 16}",0.004440188641827754,0.005607615763267061,3,False
+Linux (WSL) local,calibrado,dominant,grafo,percentil,2,"{'alpha': 0.5, 'learning_rate': 0.001, 'hidden': 64, 'latent': 16}",0.0032965847292181143,0.0013066215889965755,3,False
+Linux (WSL) local,calibrado,dominant,grafo,percentil,3,"{'alpha': 0.2, 'learning_rate': 0.01, 'hidden': 64, 'latent': 16}",0.004617642452756737,0.005986235150317927,3,True
+Linux (WSL) local,calibrado,dominant,grafo,percentil,4,"{'alpha': 0.8, 'learning_rate': 0.001, 'hidden': 64, 'latent': 32}",0.0033191180290069035,0.0027888979454163475,3,False
+Linux (WSL) local,calibrado,dominant,grafo,percentil,5,"{'alpha': 0.8, 'learning_rate': 0.01, 'hidden': 32, 'latent': 16}",0.003242231130328384,0.0009515578569462505,3,False
+Linux (WSL) local,calibrado,dominant,temporal,original,0,"{'alpha': 0.5, 'learning_rate': 0.005, 'hidden': 64, 'latent': 32}",0.047143813099835126,0.05948266846368234,3,False
+Linux (WSL) local,calibrado,dominant,temporal,original,1,"{'alpha': 0.5, 'learning_rate': 0.005, 'hidden': 64, 'latent': 16}",0.04360599508549429,0.056494239810534704,3,False
+Linux (WSL) local,calibrado,dominant,temporal,original,2,"{'alpha': 0.5, 'learning_rate': 0.001, 'hidden': 64, 'latent': 16}",0.12072412491201406,0.09034817343447507,3,False
+Linux (WSL) local,calibrado,dominant,temporal,original,3,"{'alpha': 0.2, 'learning_rate': 0.01, 'hidden': 64, 'latent': 16}",0.08078180352932259,0.0873684996539387,3,False
+Linux (WSL) local,calibrado,dominant,temporal,original,4,"{'alpha': 0.8, 'learning_rate': 0.001, 'hidden': 64, 'latent': 32}",0.13121438051656106,0.1064291369623958,3,True
+Linux (WSL) local,calibrado,dominant,temporal,original,5,"{'alpha': 0.8, 'learning_rate': 0.01, 'hidden': 32, 'latent': 16}",0.07873272268191604,0.10484140847439173,3,False
+Linux (WSL) local,calibrado,dominant,temporal,percentil,0,"{'alpha': 0.5, 'learning_rate': 0.005, 'hidden': 64, 'latent': 32}",0.002529603054460136,0.0025478887535350945,3,False
+Linux (WSL) local,calibrado,dominant,temporal,percentil,1,"{'alpha': 0.5, 'learning_rate': 0.005, 'hidden': 64, 'latent': 16}",0.002799418598834747,0.0031267045157636567,3,False
+Linux (WSL) local,calibrado,dominant,temporal,percentil,2,"{'alpha': 0.5, 'learning_rate': 0.001, 'hidden': 64, 'latent': 16}",0.020491726003939354,0.026917376716846145,3,True
+Linux (WSL) local,calibrado,dominant,temporal,percentil,3,"{'alpha': 0.2, 'learning_rate': 0.01, 'hidden': 64, 'latent': 16}",0.00316467799703188,0.0036405629462264865,3,False
+Linux (WSL) local,calibrado,dominant,temporal,percentil,4,"{'alpha': 0.8, 'learning_rate': 0.001, 'hidden': 64, 'latent': 32}",0.0026946511784589626,0.002769987150082502,3,False
+Linux (WSL) local,calibrado,dominant,temporal,percentil,5,"{'alpha': 0.8, 'learning_rate': 0.01, 'hidden': 32, 'latent': 16}",0.0036367904719066114,0.0036297929600099615,3,False
+Linux (WSL) local,calibrado,dominant,completo,original,0,"{'alpha': 0.5, 'learning_rate': 0.005, 'hidden': 64, 'latent': 32}",0.11879051334978152,0.00883232159072668,3,False
+Linux (WSL) local,calibrado,dominant,completo,original,1,"{'alpha': 0.5, 'learning_rate': 0.005, 'hidden': 64, 'latent': 16}",0.1235647118680027,0.011622942779804739,3,False
+Linux (WSL) local,calibrado,dominant,completo,original,2,"{'alpha': 0.5, 'learning_rate': 0.001, 'hidden': 64, 'latent': 16}",0.11380440849979745,0.006506758923341195,3,False
+Linux (WSL) local,calibrado,dominant,completo,original,3,"{'alpha': 0.2, 'learning_rate': 0.01, 'hidden': 64, 'latent': 16}",0.1238932339870376,0.008937449298401836,3,True
+Linux (WSL) local,calibrado,dominant,completo,original,4,"{'alpha': 0.8, 'learning_rate': 0.001, 'hidden': 64, 'latent': 32}",0.10613912325828907,0.006013456923189743,3,False
+Linux (WSL) local,calibrado,dominant,completo,original,5,"{'alpha': 0.8, 'learning_rate': 0.01, 'hidden': 32, 'latent': 16}",0.11746259890618944,0.013213224878231138,3,False
+Linux (WSL) local,calibrado,dominant,completo,percentil,0,"{'alpha': 0.5, 'learning_rate': 0.005, 'hidden': 64, 'latent': 32}",0.020137775291901052,0.007631587596696915,3,False
+Linux (WSL) local,calibrado,dominant,completo,percentil,1,"{'alpha': 0.5, 'learning_rate': 0.005, 'hidden': 64, 'latent': 16}",0.023975428055262555,0.009117301673343544,3,True
+Linux (WSL) local,calibrado,dominant,completo,percentil,2,"{'alpha': 0.5, 'learning_rate': 0.001, 'hidden': 64, 'latent': 16}",0.020077629567928953,0.003487265708257321,3,False
+Linux (WSL) local,calibrado,dominant,completo,percentil,3,"{'alpha': 0.2, 'learning_rate': 0.01, 'hidden': 64, 'latent': 16}",0.023702555897722005,0.006563323024461429,3,False
+Linux (WSL) local,calibrado,dominant,completo,percentil,4,"{'alpha': 0.8, 'learning_rate': 0.001, 'hidden': 64, 'latent': 32}",0.02231619269260891,0.007815276270626276,3,False
+Linux (WSL) local,calibrado,dominant,completo,percentil,5,"{'alpha': 0.8, 'learning_rate': 0.01, 'hidden': 32, 'latent': 16}",0.017583937354776744,0.008965763559085434,3,False

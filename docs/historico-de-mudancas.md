@@ -15,6 +15,9 @@ Volta para o [índice da documentação](mapa-da-pesquisa.md).
 
 ## 16/12/2026
 
+- **Guarda as rodadas do Windows com a máquina e o código de cada uma** ([b89fb0f](https://github.com/gblsun/deteccao-fraudes-pix-grafos/commit/b89fb0f50f66))
+  - Novos: 10 arquivos de código, 3 figuras (`calibrado_fila.png`, `calibrado_mudancas.png`, `pix_real.png`), 38 arquivos de resultado
+  - Alterados: 1 arquivo de código, 1 arquivo de teste
 - **Aproxima o gerador do Pix real e repete o AMLworld em janelas de 1 dia** ([755a5ab](https://github.com/gblsun/deteccao-fraudes-pix-grafos/commit/755a5ab36294))
   - Novos: 3 arquivos de código (`padroes_no_tempo.py`, `comparar_dataset_realista.py`, `run_export.py`), 3 figuras (`padroes_tempo.png`, `amlworld_pix_1dia_tipologias.png`, `amlworld_pix_moedas_1dia_tipologias.png`), 14 arquivos de resultado, 1 outro arquivo (`cenarios_pix_real.yaml`)
   - Alterados: 8 arquivos de código, 6 arquivos de teste, 1 figura, 7 arquivos de resultado, 4 documentos, 1 outro arquivo

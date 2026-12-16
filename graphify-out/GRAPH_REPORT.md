@@ -1,7 +1,7 @@
 # Graph Report - deteccao-fraudes-pix-grafos  (2026-12-16)
 
 ## Corpus Check
-- 305 files · ~199,048 words
+- 305 files · ~199,191 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 4 file(s) not represented in the graph (top: (none) 3, .bib 1)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `755a5ab3`
+- Built from commit: `b89fb0f5`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -884,7 +884,7 @@ Nodes (3): `pixfraud.models.unsupervised.neural`, Quem usa este módulo, Documen
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `modelos` connect `modelos` to `resultados.md`?**
-  _High betweenness centrality (0.033) - this node is a cross-community bridge._
+  _High betweenness centrality (0.043) - this node is a cross-community bridge._
 - **Are the 5 inferred relationships involving `generate_dataset()` (e.g. with ``draw_structure` (função)` and ``generate_dataset` (função)`) actually correct?**
   _`generate_dataset()` has 5 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `pixfraud` to the rest of the system?**
@@ -892,8 +892,8 @@ _Questions this graph is uniquely positioned to answer:_
 - **Should `audit_roles` be split into smaller, more focused modules?**
   _Cohesion score 0.10144927536231885 - nodes in this community are weakly interconnected._
 - **Why does `Módulos` connect `external.py` to `main`, `out_of_fold_scores`, `explorer.py`, `conformal.py`, `prepare`, `plot_heat_graph`, `argparse`, `network.py`, `test_graph_tools.py`, `build_graph`, `search_space.py`, `hubs_authorities`, `build_features`, `label_spreading`, `test_experiment.py`, `burst_features`, `draw_graph`, `Detection`, `graph_from_csv`, `account_type.py`, `communities.py`, `Classes e funções`, ``pixfraud.algorithms``, ``pixfraud.stats``, `bcb.py`, `test_temporal.py`, `load_dataset`, `test_algorithms.py`, `run_resumable`, `seeded_models`, `Módulos`, `matplotlib_pyplot`, `_over_time`, `compare_groups`?**
-  _High betweenness centrality (0.031) - this node is a cross-community bridge._
+  _High betweenness centrality (0.028) - this node is a cross-community bridge._
 - **Should `modelos` be split into smaller, more focused modules?**
   _Cohesion score 0.043478260869565216 - nodes in this community are weakly interconnected._
-- **Why does `modelos` connect `modelos` to `autoencoder`, `isolation_forest`, `one_class_svm`, `dbscan`, `gradient_boosting`, `kmeans`, `random_forest`, `experimento_otimizado.yaml`?**
-  _High betweenness centrality (0.026) - this node is a cross-community bridge._
+- **Why does `empresas_reais` connect `empresas_reais` to `aleatorio`?**
+  _High betweenness centrality (0.027) - this node is a cross-community bridge._

@@ -1,0 +1,367 @@
+diff --git a/configs/parametros-dos-experimentos.md b/configs/parametros-dos-experimentos.md
+index ea57ff7..bbda391 100644
+--- a/configs/parametros-dos-experimentos.md
++++ b/configs/parametros-dos-experimentos.md
+@@ -20,6 +20,7 @@ passe `--seed N` (o `reproduzir_tudo.py` usa `--seed 42`, o dataset dos resultad
+ | [`busca_hiperparametros.yaml`](busca_hiperparametros.yaml) | `otimizar_hiperparametros.py` | os valores testados de cada hiperparâmetro e os limites até onde a grade pode crescer |
+ | `experimento_otimizado.yaml` | `avaliar_modelos.py --config` | cópia gerada por `scripts/03_modelos/otimizar_hiperparametros.py`, com os hiperparâmetros que venceram nas redes de validação (ver [mapa dos modelos](../src/pixfraud/models/mapa-dos-modelos.md)) |
+ | [`cenarios.yaml`](cenarios.yaml) | `avaliar_cenarios.py`, `avaliar_deteccao_online.py` | cenários de dificuldade: cada um troca alguns parâmetros de `simulacao` |
++| [`cenarios_pix_real.yaml`](cenarios_pix_real.yaml) | `validar_realismo.py`, `comparar_dataset_realista.py`, `padroes_no_tempo.py` | o caminho do `calibrado` até o `pix_real`, que tem a taxa de golpes do Banco Central (90 mil pessoas, por isso fora do `cenarios.yaml`) |
+ 
+ Os comentários dentro de cada arquivo explicam os parâmetros. Um deles decide quanta
+ memória o experimento pode usar: `modelos.dbscan.max_exact` é o número de contas até o
+@@ -36,7 +37,7 @@ mostra qual parâmetro desliga qual sinal. Eles se dividem em quatro grupos:
+ |-------|------------|
+ | atalhos originais | `fraud_hours`, `p_new_fraud_account`, `quiet_fraction`, `forward_delay_min` |
+ | calibração com o BCB | `p_merchant`, `amount_mu`, `merchant_amount_mu` e `merchant_amount_sigma`, `fraud_amount_shift`, `calendar`, e a escala (`n_people`, `n_merchants`, `n_rings`) |
+-| negativos difíceis | `employees_per_merchant`, `salary_business_day`, `supplier_tx_per_week`, `p_organizer`, `p_fast_forwarder` |
++| negativos difíceis | `employees_per_merchant`, `salary_business_day`, `supplier_tx_per_week`, `supplier_amount_mean`, `company_payouts_per_week`, `company_payout_mean` e `p_payout_worker` (Pix de empresas para pessoas), `p_organizer`, `p_fast_forwarder` |
+ | quadrilhas | `p_recruited_mule`, `p_company_fraud_account` e `front_company_sales` (empresas de fachada), `collector_cashout` e `cashout_delay_min`, `collector_payouts`, `laundering_typologies`, `p_contested` e `contest_delay_h` |
+ 
+ Todos ficam desligados no `base`, que por isso continua gerando o mesmo dataset de sempre.
+diff --git a/src/pixfraud/patterns.py b/src/pixfraud/patterns.py
+index 36f175f..e58e027 100644
+--- a/src/pixfraud/patterns.py
++++ b/src/pixfraud/patterns.py
+@@ -21,6 +21,7 @@ from collections.abc import Iterable
+ import networkx as nx
+ import numpy as np
+ import pandas as pd
++from scipy import sparse
+ 
+ from pixfraud.simulation import FRAUD_ROLES
+ 
+@@ -231,10 +232,20 @@ def cycles_through(graph: nx.DiGraph, nodes: Iterable, max_len: int = 4) -> pd.S
+ 
+     É a marca do *round-tripping*: o dinheiro sai e volta à mesma conta em
+     poucos saltos. Pares recíprocos (A paga B, B paga A) ficam de fora, porque
+-    entre amigos são comuns e diriam pouco. Busca em profundidade limitada a
+-    partir de cada conta; um ciclo com ``m`` contas de ``nodes`` conta uma vez
+-    para cada uma delas.
++    entre amigos são comuns e diriam pouco. Um ciclo com ``m`` contas de
++    ``nodes`` conta uma vez para cada uma delas.
++
++    Até 5 contas, conta com a matriz de adjacência (``_count_cycles``): percorrer
++    os ciclos um a um explode quando há contas que pagam centenas de outras.
+     """
++    nodes = list(nodes)
++    if 3 <= max_len <= 5 and nodes:
++        return pd.Series(_count_cycles(graph, nodes, max_len), index=nodes, name="ciclos_curtos", dtype=float)
++    return _walk_cycles(graph, nodes, max_len)
++
++
++def _walk_cycles(graph: nx.DiGraph, nodes: Iterable, max_len: int) -> pd.Series:
++    """``cycles_through`` por busca em profundidade, para qualquer ``max_len``."""
+     counts = {}
+     for start in nodes:
+         found, stack = 0, [(start, iter(graph.successors(start)), 1)]
+@@ -255,6 +266,62 @@ def cycles_through(graph: nx.DiGraph, nodes: Iterable, max_len: int = 4) -> pd.S
+     return pd.Series(counts, name="ciclos_curtos", dtype=float)
+ 
+ 
++def _count_cycles(graph: nx.DiGraph, nodes: list, max_len: int) -> list[int]:
++    """Ciclos simples de 3 a ``max_len`` (no máximo 5) contas por cada conta, sem percorrê-los.
++
++    Conta os passeios ``s -> a -> ... -> b -> s`` com produtos da matriz de adjacência e desconta os que
++    repetem conta. Com ``o`` = quem ``s`` paga e ``i`` = quem paga ``s``, um passeio de 5 contas
++    ``s a x y b`` só repete se ``a = y``, ``x = b`` ou ``a = b`` (as duas primeiras podem ocorrer juntas).
++    """
++    order = {v: n for n, v in enumerate(graph)}
++    edges = np.array([(order[u], order[v]) for u, v in graph.edges() if u != v], dtype=int).reshape(-1, 2)
++    size = len(order)
++    out = sparse.csr_matrix((np.ones(len(edges)), (edges[:, 0], edges[:, 1])), shape=(size, size))
++    back = out.T.tocsr()
++    mutual = out.multiply(back).tocsr()
++    pairs = np.asarray(mutual.sum(axis=1)).ravel()
++    triangles: dict[int, float] = {}  # passeios a -> x -> y -> a, calculados só para quem precisa
++
++    def row(matrix, n):
++        """Linha ``n`` da matriz como vetor denso."""
++        dense = np.zeros(size)
++        start, end = matrix.indptr[n], matrix.indptr[n + 1]
++        dense[matrix.indices[start:end]] = matrix.data[start:end]
++        return dense
++
++    counts = []
++    for node in nodes:
++        s = order[node]
++        o, i = row(out, s), row(back, s)
++        two = back @ o  # passeios s -> a -> .
++        into = out @ i  # passeios . -> b -> s
++        total = two @ i
++        if max_len >= 4:
++            pairs_s = pairs - row(mutual, s)
++            x = two.copy()
++            x[s] = 0
++            three = back @ x
++            total += three @ i - (o * i) @ pairs_s
++        if max_len == 5:
++            y = three.copy()
++            y[s] = 0
++            both = np.flatnonzero(o * i)
++            for a in both:
++                if a not in triangles:
++                    triangles[a] = float((back @ (back @ _unit(size, a))) @ row(back, a))
++            closed = sum(triangles[a] for a in both) - two[both].sum() - into[both].sum()
++            total += (back @ y) @ i - (o * pairs_s) @ into - (i * pairs_s) @ two + o @ (mutual @ i) - closed
++        counts.append(round(total))
++    return counts
++
++
++def _unit(size: int, n: int) -> np.ndarray:
++    """Vetor com 1 na posição ``n``."""
++    vector = np.zeros(size)
++    vector[n] = 1.0
++    return vector
++
++
+ def parallel_paths(graph: nx.DiGraph, nodes: Iterable) -> pd.Series:
+     """Para cada conta ``u``, o maior nº de caminhos ``u -> v -> w`` distintos até um mesmo destino ``w``.
+ 
+diff --git a/src/pixfraud/simulation.py b/src/pixfraud/simulation.py
+index a6ffe17..ba6a3d3 100644
+--- a/src/pixfraud/simulation.py
++++ b/src/pixfraud/simulation.py
+@@ -54,7 +54,7 @@ SCAM_SCENARIOS = ("falso_suporte", "clonagem_whatsapp")
+ LAUNDERING_SCENARIOS = ("repasse_laranja", "lavagem_em_cadeia", "ciclo", "espalha_junta", "bipartido")
+ EXIT_SCENARIOS = ("saque", "saida_coletor")
+ # Pix legítimos; todo o resto (golpes, repasses da quadrilha, saques) é fraude.
+-LEGIT_SCENARIOS = ("normal", "salario", "fornecedor", "vaquinha", "repasse_salario")
++LEGIT_SCENARIOS = ("normal", "salario", "fornecedor", "pagamento_pj", "vaquinha", "repasse_salario")
+ COLUMNS = ["t", "sender", "receiver", "amount", "scenario"]
+ 
+ # Peso relativo de cada hora do dia (0h a 23h): pouco uso de madrugada, picos
+@@ -107,6 +107,10 @@ class SimulationConfig:
+     employees_per_merchant: float = 0.0  # funcionários pagos por Pix, em média, por comércio
+     salary_business_day: int = 5         # dia útil do mês em que caem os salários
+     supplier_tx_per_week: float = 0.0    # pagamentos semanais de cada comércio a fornecedores
++    supplier_amount_mean: float = 1500.0  # valor médio (R$) de um pagamento a fornecedor
++    company_payouts_per_week: float = 0.0  # Pix semanais de cada empresa para pessoas, além do salário
++    company_payout_mean: float = 230.0   # valor médio (R$) desses Pix
++    p_payout_worker: float = 0.2         # fração das pessoas que recebem esses Pix (entregadores, vendedores...)
+     p_organizer: float = 0.0             # fração de pessoas que organizam "vaquinhas"
+     p_fast_forwarder: float = 0.0        # fração de pessoas que repassam o salário em poucas horas
+     # quadrilhas mais realistas
+@@ -135,7 +139,8 @@ class SimulationConfig:
+         if unknown or not self.laundering_typologies:
+             raise ValueError(f"laundering_typologies deve conter apenas {LAUNDERING_TYPOLOGIES}")
+         for name in ("p_merchant", "p_contact", "p_chain", "p_new_fraud_account", "quiet_fraction",
+-                     "p_organizer", "p_fast_forwarder", "p_recruited_mule", "p_company_fraud_account", "p_contested"):
++                     "p_organizer", "p_fast_forwarder", "p_recruited_mule", "p_company_fraud_account", "p_contested",
++                     "p_payout_worker"):
+             if not 0.0 <= getattr(self, name) <= 1.0:
+                 raise ValueError(f"{name} deve estar entre 0 e 1")
+         if self.collector_cashout and self.collector_payouts > 0:
+@@ -281,6 +286,8 @@ def generate_dataset(cfg: SimulationConfig) -> tuple[pd.DataFrame, pd.DataFrame]
+         parts.append(sales)
+     if _has_look_alikes(cfg):
+         parts.append(_look_alike_transactions(rng, cfg, people, merchants, community, day_p))
++    if cfg.company_payouts_per_week > 0:
++        parts.append(_company_payouts(cfg, people, merchants, day_p))
+ 
+     tx = pd.concat(parts, ignore_index=True)
+     tx["timestamp"] = (pd.Timestamp(cfg.start_date) + pd.to_timedelta(tx.pop("t"), unit="s")).dt.floor("s")
+@@ -302,7 +309,7 @@ def audit_roles(accounts: pd.DataFrame, transactions: pd.DataFrame) -> pd.DataFr
+     Devolve uma linha por violação (``account_id``, ``role``, ``regra``); vazia
+     quando todo papel confere. As regras dizem o que cada papel **faz**:
+ 
+-    * ``comercio``: é PJ; só paga salário ou fornecedor; não aplica nem repassa golpe;
++    * ``comercio``: é PJ; só paga salário, fornecedor ou prestador; não aplica nem repassa golpe;
+     * ``laranja``: recebe golpe de vítimas e repassa para a quadrilha;
+     * ``intermediario``: recebe repasse da quadrilha e repassa adiante, sem
+       receber golpe direto de vítima;
+@@ -322,7 +329,7 @@ def audit_roles(accounts: pd.DataFrame, transactions: pd.DataFrame) -> pd.DataFr
+     victim = accounts.set_index("account_id")["is_victim"].astype(bool)
+     scam, laundering = tx["scenario"].isin(SCAM_SCENARIOS), tx["scenario"].isin(LAUNDERING_SCENARIOS)
+     exits = tx["scenario"].isin(EXIT_SCENARIOS)
+-    legit_out = tx["scenario"].isin(("salario", "fornecedor"))
++    legit_out = tx["scenario"].isin(("salario", "fornecedor", "pagamento_pj"))
+ 
+     def accounts_with(mask, column):
+         """Contas de ``column`` nas transações selecionadas por ``mask``."""
+@@ -705,7 +712,7 @@ def _look_alike_transactions(rng, cfg, people, merchants, community, day_p=None)
+         supplier = rng.choice(len(merchants), size=payer.size, p=popularity)
+         supplier = np.where(supplier == payer, (supplier + 1) % len(merchants), supplier)
+         times = _random_seconds(rng, payer.size, cfg.n_days, day_p)
+-        amounts = rng.lognormal(np.log(1500) - 0.5, 1.0, payer.size)  # média ~R$ 1.500
++        amounts = rng.lognormal(np.log(cfg.supplier_amount_mean) - 0.5, 1.0, payer.size)
+         rows += list(zip(times, merchants[payer], merchants[supplier], amounts, ["fornecedor"] * payer.size))
+ 
+     if cfg.p_organizer > 0:
+@@ -728,6 +735,29 @@ def _look_alike_transactions(rng, cfg, people, merchants, community, day_p=None)
+     return pd.DataFrame(rows, columns=COLUMNS)
+ 
+ 
++def _company_payouts(cfg, people, merchants, day_p=None) -> pd.DataFrame:
++    """Pix de empresas para pessoas fora da folha: entregadores, vendedores de marketplace, reembolsos.
++
++    No Pix real, 9% dos Pix vão de empresa para pessoa, e quase todos são pequenos (média de R$ 563); só com a
++    folha mensal, eram 1,5% no gerador. As empresas grandes pagam mais (a mesma Zipf das vendas), sempre para
++    as mesmas pessoas: ``p_payout_worker`` delas, sorteadas por empresa. O Banco Central não publica essa
++    fração, então ela é uma suposição. Usa um gerador próprio (``default_rng([seed, 3])``): ligar o parâmetro
++    não muda nenhum outro Pix da rede.
++    """
++    rng = np.random.default_rng([cfg.seed, 3])
++    workers = people[rng.random(len(people)) < cfg.p_payout_worker]
++    n = rng.poisson(cfg.company_payouts_per_week * cfg.n_days / 7 * len(merchants)) if len(workers) else 0
++    employer = rng.choice(len(merchants), size=len(workers), p=_merchant_popularity(len(merchants)))
++    chosen = rng.integers(0, max(len(workers), 1), n)
++    return pd.DataFrame({
++        "t": _random_seconds(rng, n, cfg.n_days, day_p),
++        "sender": merchants[employer[chosen]],
++        "receiver": workers[chosen],
++        "amount": rng.lognormal(np.log(cfg.company_payout_mean) - 1.1**2 / 2, 1.1, n),
++        "scenario": "pagamento_pj",
++    })
++
++
+ def _salary_days(cfg) -> list[int]:
+     """Dias do período (a partir de 0) em que cai o ``salary_business_day``-ésimo dia útil do mês."""
+     start = pd.Timestamp(cfg.start_date)
+diff --git a/src/pixfraud/stats.py b/src/pixfraud/stats.py
+index bdce482..546876c 100644
+--- a/src/pixfraud/stats.py
++++ b/src/pixfraud/stats.py
+@@ -289,6 +289,22 @@ def null_model_tests(
+     return results
+ 
+ 
++def equivalence_test(values, reference: float, margin: float = 0.1) -> dict[str, float | bool]:
++    """A média de ``values`` é igual a ``reference``, a menos de ``margin`` (fração dela)? Dois testes t (TOST).
++
++    Um teste comum só pode rejeitar a igualdade, e com redes bastantes rejeita qualquer diferença, por menor
++    que seja. Aqui a H0 é o contrário, "a diferença passa da margem", e rejeitá-la **confirma** a
++    equivalência. Vale quando o IC 90% cabe inteiro dentro da margem (Schuirmann, 1987).
++    """
++    values = np.asarray(values, dtype=float)
++    low, high = sorted((reference * (1 - margin), reference * (1 + margin)))
++    p = max(stats.ttest_1samp(values, low, alternative="greater").pvalue,
++            stats.ttest_1samp(values, high, alternative="less").pvalue)
++    half = stats.t.ppf(0.95, len(values) - 1) * values.std(ddof=1) / np.sqrt(len(values))
++    return {"média": float(values.mean()), "ic90_inferior": float(values.mean() - half),
++            "ic90_superior": float(values.mean() + half), "p TOST": float(p), "equivalente": bool(p < 0.05)}
++
++
+ def _z_score(observed: float, mean: float, std: float) -> float:
+     """Escore z; com o nulo constante, 0 se o observado é igual a ele e ±infinito se não."""
+     if std > 0:
+diff --git a/src/pixfraud/temporal.py b/src/pixfraud/temporal.py
+index b6dd987..d4a5976 100644
+--- a/src/pixfraud/temporal.py
++++ b/src/pixfraud/temporal.py
+@@ -8,7 +8,11 @@ funções trabalham direto sobre a tabela de transações (colunas ``sender``,
+ 
+ from __future__ import annotations
+ 
++from bisect import bisect_right
++from collections.abc import Iterable
++
+ import networkx as nx
++import numpy as np
+ import pandas as pd
+ 
+ from pixfraud.graph import build_graph
+@@ -144,6 +148,103 @@ def temporal_features(transactions: pd.DataFrame, accounts: pd.DataFrame, freq:
+     return df
+ 
+ 
++def money_returns(transactions: pd.DataFrame, accounts: Iterable, window: str = "24h", max_len: int = 5) -> pd.Series:
++    """Quantos Pix enviados por cada conta voltam a ela por um ciclo de 3 a ``max_len`` contas dentro de ``window``.
++
++    É a versão no tempo de ``patterns.cycles_through``: ali basta os Pix existirem em algum dia do mês; aqui
++    cada um precisa acontecer depois do anterior, e a volta se fecha em ``window``. A devolução direta (A paga
++    B, B paga A) não conta. O caminho mais cedo até cada conta basta: um caminho que passa duas vezes pela
++    mesma conta sempre pode ser encurtado.
++    """
++    sent, span = _sent_by(transactions), pd.Timedelta(window).value
++    returns = {}
++    for account in accounts:
++        times, receivers = sent.get(account, ((), ()))
++        returns[account] = sum(_comes_back(sent, account, first, t, t + span, max_len)
++                               for t, first in zip(times, receivers) if first != account)
++    return pd.Series(returns, name="voltas_24h", dtype=float)
++
++
++def _comes_back(sent, account, first, start, end, max_len) -> bool:
++    """O dinheiro que saiu para ``first`` em ``start`` pode ter voltado a ``account`` até ``end``, sem devolução?"""
++    arrival, frontier = {first: start}, [first]
++    for hop in range(2, max_len + 1):
++        reached = {}
++        for node in frontier:
++            times, receivers = sent.get(node, ((), ()))
++            for i in range(bisect_right(times, arrival[node]), bisect_right(times, end)):
++                target, t = receivers[i], times[i]
++                if target == account:
++                    if hop >= 3 and node != first:
++                        return True
++                elif t < arrival.get(target, end + 1):
++                    if t < reached.get(target, end + 1):
++                        reached[target] = t
++        arrival.update(reached)
++        frontier = list(reached)
++    return False
++
++
++def windowed_parallel_paths(transactions: pd.DataFrame, accounts: Iterable, window: str = "24h") -> pd.Series:
++    """Maior nº de intermediários por onde o dinheiro de cada conta chega a um mesmo destino dentro de ``window``.
++
++    É a versão no tempo de ``patterns.parallel_paths``: ``u -> v`` e depois ``v -> w``, tudo dentro da janela
++    que começa num Pix de ``u``.
++    """
++    sent, span = _sent_by(transactions), pd.Timedelta(window).value
++    widest = {}
++    for account in accounts:
++        times, receivers = sent.get(account, ((), ()))
++        best = 0
++        for i, start in enumerate(times):
++            middle: dict = {}  # destino -> intermediários que já entregaram a ele
++            for j in range(i, bisect_right(times, start + span)):
++                v = receivers[j]
++                out_times, targets = sent.get(v, ((), ()))
++                for k in range(bisect_right(out_times, times[j]), bisect_right(out_times, start + span)):
++                    if targets[k] not in (account, v):
++                        middle.setdefault(targets[k], set()).add(v)
++            best = max(best, max(map(len, middle.values()), default=0))
++        widest[account] = best
++    return pd.Series(widest, name="paralelos_24h", dtype=float)
++
++
++def strangers_then_out(transactions: pd.DataFrame, accounts: Iterable, gather: str = "1h",
++                       out: str = "6h") -> pd.Series:
++    """Maior valor que a conta recebe de pagadores **novos** em ``gather`` e manda embora nas ``out`` seguintes.
++
++    É a marca do golpe, e não só a de receber de muita gente (que todo comércio tem): estranhos pagam e o
++    dinheiro sai logo. Conta o menor entre o que entrou dos novos e o que saiu, em reais.
++    """
++    tx = transactions.sort_values("timestamp", kind="stable")
++    fresh = tx[~tx.duplicated(["sender", "receiver"])]
++    wanted = set(accounts)
++    incoming = fresh[fresh["receiver"].isin(wanted)].groupby("receiver")
++    outgoing = dict(list(tx[tx["sender"].isin(wanted)].groupby("sender")[["timestamp", "amount"]]))
++    gather_ns, out_ns = pd.Timedelta(gather).to_timedelta64(), pd.Timedelta(out).to_timedelta64()
++    result = dict.fromkeys(accounts, 0.0)
++    for account, rows in incoming:
++        if account not in outgoing:
++            continue
++        t, total = rows["timestamp"].to_numpy(), np.concatenate([[0.0], rows["amount"].cumsum().to_numpy()])
++        t_out = outgoing[account]["timestamp"].to_numpy()
++        total_out = np.concatenate([[0.0], outgoing[account]["amount"].cumsum().to_numpy()])
++        received = total[1:] - total[np.searchsorted(t, t - gather_ns, side="left")]
++        first = np.searchsorted(t, t - gather_ns, side="left")  # 1º Pix de cada rajada
++        left = np.searchsorted(t_out, t[first], side="right")
++        gone = total_out[np.searchsorted(t_out, t + out_ns, side="right")] - total_out[left]
++        result[account] = float(np.minimum(received, gone).max())
++    return pd.Series(result, name="estranhos_e_sai", dtype=float)
++
++
++def _sent_by(transactions: pd.DataFrame) -> dict:
++    """Para cada conta, os instantes (ns) dos Pix que enviou, em ordem, e quem recebeu cada um."""
++    tx = transactions.sort_values("timestamp", kind="stable")
++    times = tx["timestamp"].astype("datetime64[ns]").astype("int64").to_numpy()
++    receivers = tx["receiver"].to_numpy()
++    return {a: (times[i].tolist(), receivers[i].tolist()) for a, i in tx.groupby("sender", sort=False).indices.items()}
++
++
+ def _best_hops(events, t, forward, delay, is_origin):
+     """Menor nº de saltos entre os eventos compatíveis com um Pix no instante ``t``."""
+     best = None
