@@ -45,6 +45,13 @@ Cada diretório do repositório e o que ele guarda. As pastas `results/` e `figu
 | &nbsp;&nbsp;`03_modelos/` | resultados da etapa 3: rodada única, otimização e vitrine dos modelos | [README.md](../../reports/03_modelos/README.md) |
 | &nbsp;&nbsp;`04_avaliacao/` | resultados da etapa 4: robustez, cenários, ablação, propagação, GNN e sementes | [README.md](../../reports/04_avaliacao/README.md) |
 | &nbsp;&nbsp;`05_interpretacao/` | resultados da etapa 5: falsos positivos | [README.md](../../reports/05_interpretacao/README.md) |
+| &nbsp;&nbsp;`ambiente_linux/` | rodadas no Ubuntu (WSL) deste PC, com DOMINANT e GraphSAGE na GPU |  |
+| &nbsp;&nbsp;`ambiente_local/` | rodadas no Windows deste PC, com a tabela de ambiente, o painel e o MLflow local |  |
+| &nbsp;&nbsp;&nbsp;&nbsp;`calibrado_30_sementes/` | realista e calibrado com 30 sementes, em 7 variantes |  |
+| &nbsp;&nbsp;&nbsp;&nbsp;`exportacoes/` | execuções em JSON Lines, para o MLflow importar |  |
+| &nbsp;&nbsp;&nbsp;&nbsp;`grade/` | grade de modelos, atributos e protocolos, com busca e conferência de vazamento |  |
+| &nbsp;&nbsp;&nbsp;&nbsp;`pix_real/` | detecção do calibrado até a taxa de golpes do Banco Central |  |
+| &nbsp;&nbsp;&nbsp;&nbsp;`registros/` | configuração e cópia do código de cada rodada |  |
 | &nbsp;&nbsp;`amlworld/` | validação externa no dataset AMLworld |  |
 | &nbsp;&nbsp;`coletor_ativo/` | rodada à parte do cenário com a coletora que esvazia o dinheiro |  |
 | &nbsp;&nbsp;`estudos/` | grafos gerados nos estudos e a rede inteira em HTML |  |

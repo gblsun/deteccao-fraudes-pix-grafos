@@ -13,6 +13,12 @@ está no [diário de pesquisa](diario/diario-de-pesquisa.md).
 
 Volta para o [índice da documentação](mapa-da-pesquisa.md).
 
+## 16/12/2026
+
+- **Aproxima o gerador do Pix real e repete o AMLworld em janelas de 1 dia** ([755a5ab](https://github.com/gblsun/deteccao-fraudes-pix-grafos/commit/755a5ab36294))
+  - Novos: 3 arquivos de código (`padroes_no_tempo.py`, `comparar_dataset_realista.py`, `run_export.py`), 3 figuras (`padroes_tempo.png`, `amlworld_pix_1dia_tipologias.png`, `amlworld_pix_moedas_1dia_tipologias.png`), 14 arquivos de resultado, 1 outro arquivo (`cenarios_pix_real.yaml`)
+  - Alterados: 8 arquivos de código, 6 arquivos de teste, 1 figura, 7 arquivos de resultado, 4 documentos, 1 outro arquivo
+
 ## 14/12/2026
 
 Por quê: [diário do dia](diario/2026-12-14.md).

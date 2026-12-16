@@ -153,7 +153,8 @@ def test_code_graph_is_up_to_date():
     """O grafo do Graphify conhece as funções e classes de hoje, sem faltar nem sobrar.
 
     Compara nomes por arquivo e não roda o Graphify, que o CI não instala. Mudança só no corpo
-    de uma função passa: exigir o grafo novo a cada linha editada encheria o histórico do git."""
+    de uma função passa: exigir o grafo novo a cada linha editada encheria o histórico do git.
+    Os scripts guardados em reports/ ficam fora: o .graphifyignore não lê essa pasta."""
     graph = ROOT / "graphify-out" / "graph.json"
     if not graph.exists() or VERSIONED is None:
         pytest.skip("sem grafo do Graphify ou fora de um repositório git")
@@ -161,7 +162,8 @@ def test_code_graph_is_up_to_date():
     in_graph = {(n["source_file"], n["label"].strip(".").removesuffix("()"))
                 for n in nodes if n.get("_callable") and n["source_file"].endswith(".py")}
     top_level, defined = set(), set()
-    for path in (p for p in VERSIONED if p.suffix == ".py" and p.exists()):
+    for path in (p for p in VERSIONED if p.suffix == ".py" and p.exists()
+                 and not p.is_relative_to(ROOT / "reports")):
         tree, name = ast.parse(path.read_text(encoding="utf-8")), path.relative_to(ROOT).as_posix()
         kinds = (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)
         top_level |= {(name, n.name) for n in tree.body if isinstance(n, kinds)}

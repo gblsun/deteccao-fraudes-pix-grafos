@@ -1,0 +1,5 @@
+ambiente,treino,teste,mean,std
+Windows local,calibrado,calibrado,0.9613541246335368,0.043886855556640285
+Windows local,calibrado,realista,0.9842513573395231,0.03003928144535709
+Windows local,realista,calibrado,0.9206883883157773,0.07071769834914722
+Windows local,realista,realista,0.991014906146485,0.01502342709910185

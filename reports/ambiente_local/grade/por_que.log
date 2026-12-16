@@ -1,0 +1,58 @@
+par 1/10
+par 2/10
+par 3/10
+par 4/10
+par 5/10
+par 6/10
+par 7/10
+par 8/10
+par 9/10
+par 10/10
+                               sozinho_mean  sozinho_std  so_ele_mean  so_ele_std  sem_ele_mean  sem_ele_std
+cenario   atributo                                                                                          
+calibrado account_age_days            0.003        0.005        0.002       0.000         0.961        0.043
+          amount_received             0.126        0.034        0.103       0.051         0.965        0.040
+          amount_sent                 0.196        0.112        0.094       0.113         0.958        0.048
+          avg_neighbor_degree         0.069        0.059        0.003       0.001         0.959        0.046
+          betweenness                 0.002        0.000        0.003       0.002         0.960        0.045
+          clustering                  0.050        0.009        0.041       0.009         0.959        0.046
+          core_number                 0.007        0.004        0.003       0.001         0.960        0.045
+          dwell_time_min              0.772        0.110        0.660       0.118         0.939        0.059
+          in_degree                   0.013        0.011        0.014       0.013         0.960        0.044
+          max_amount_received         0.052        0.028        0.009       0.013         0.963        0.044
+          max_daily_in_degree         0.015        0.003        0.016       0.007         0.960        0.045
+          n_received                  0.016        0.006        0.012       0.021         0.962        0.042
+          n_sent                      0.043        0.047        0.005       0.004         0.963        0.042
+          night_ratio                 0.009        0.022        0.003       0.004         0.964        0.041
+          oddball_en                  0.007        0.002        0.002       0.001         0.961        0.044
+          oddball_ew                  0.855        0.070        0.713       0.087         0.963        0.039
+          out_degree                  0.002        0.001        0.004       0.001         0.962        0.043
+          pagerank                    0.023        0.007        0.009       0.010         0.960        0.046
+          participation               0.002        0.001        0.002       0.001         0.959        0.046
+          pass_through                0.036        0.012        0.014       0.013         0.960        0.042
+realista  account_age_days            0.008        0.003        0.006       0.001         0.993        0.010
+          amount_received             0.092        0.036        0.078       0.065         0.993        0.010
+          amount_sent                 0.138        0.128        0.050       0.063         0.991        0.013
+          avg_neighbor_degree         0.215        0.167        0.058       0.061         0.994        0.009
+          betweenness                 0.009        0.004        0.011       0.015         0.993        0.010
+          clustering                  0.134        0.053        0.154       0.054         0.992        0.011
+          core_number                 0.050        0.035        0.017       0.008         0.993        0.009
+          dwell_time_min              0.809        0.083        0.762       0.108         0.964        0.032
+          in_degree                   0.105        0.100        0.090       0.113         0.993        0.011
+          max_amount_received         0.027        0.009        0.027       0.029         0.993        0.010
+          max_daily_in_degree         0.066        0.018        0.062       0.044         0.993        0.010
+          n_received                  0.036        0.022        0.027       0.063         0.993        0.010
+          n_sent                      0.011        0.006        0.014       0.013         0.991        0.012
+          night_ratio                 0.008        0.004        0.016       0.024         0.992        0.013
+          oddball_en                  0.016        0.007        0.015       0.010         0.993        0.009
+          oddball_ew                  0.911        0.049        0.843       0.066         0.994        0.011
+          out_degree                  0.012        0.002        0.028       0.007         0.993        0.010
+          pagerank                    0.112        0.045        0.106       0.055         0.993        0.010
+          participation               0.014        0.004        0.032       0.030         0.993        0.009
+          pass_through                0.104        0.051        0.045       0.029         0.991        0.012 
+                       mean    std
+treino    teste                  
+calibrado calibrado  0.961  0.044
+          realista   0.984  0.030
+realista  calibrado  0.921  0.071
+          realista   0.991  0.015
