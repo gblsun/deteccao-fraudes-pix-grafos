@@ -195,6 +195,24 @@ Saída de `avaliar_cenarios.py --cenarios realista coletor_ativo --sementes 10 -
 (pedido da reunião de 24/09): as mesmas tabelas e figuras de `cenarios_*`, só com esses dois
 cenários, para não misturar com a rodada completa dos cenários em `04_avaliacao/results/`.
 
+## `ambiente_local/` e `ambiente_linux/`: as rodadas no Windows e no Ubuntu
+
+As mesmas três rodadas em cada sistema, com a coluna `ambiente` em todas as tabelas. A leitura está em
+[rodadas nos três ambientes](../docs/rodadas-nos-tres-ambientes.md).
+
+| Arquivo | Uma linha por... |
+|---------|------------------|
+| `ambiente.csv`, `ambiente.json` | tentativa de cada rodada: início, fim, status, commit, sementes, configuração, máquina e versões |
+| `grade/execucoes.csv`, `grade/resumo.csv` | (cenário, rede, modelo, atributos, variante, protocolo): AP, precision@k e ROC-AUC; e a média das 10 redes |
+| `grade/busca_execucoes.csv`, `grade/busca_resumo.csv` | configuração de hiperparâmetros testada nas redes de validação |
+| `grade/melhores.csv`, `grade/comparacoes.csv` | teste pareado: a melhor combinação contra cada outra; percentil contra original |
+| `grade/vazamento.csv`, `grade/redes.csv` | AP na mesma rede contra redes separadas; tamanho de cada rede e Pix repetidos entre elas |
+| `calibrado_30_sementes/results/` | as mesmas tabelas `calibrado_*.csv` da etapa 5 |
+| `pix_real/results/pix_real_execucoes.csv` | (cenário, rede, atributos, modelo): AP, fraudes entre as 50 contas mais suspeitas e golpes a cada 100 mil Pix |
+| `pix_real/results/pix_real_resumo.csv`, `pix_real_comparacoes.csv` | média com IC 95%; teste pareado entre conjuntos de atributos |
+| `exportacoes/*.jsonl` | execução, no formato que o MLflow local importa |
+| `registros/` | a configuração e uma cópia do código de cada rodada |
+
 ## `estudos/`: grafos dos estudos
 
 Saídas de `criar_grafo.py` e de `visualizar_rede.py` (`rede_completa.html`: a rede

@@ -20,6 +20,7 @@ do projeto e o passo a passo para rodar estão no [README principal](../README.m
 | [Próximos passos](proximos-passos.md) | o que ficou em aberto, para retomar na próxima sessão |
 | [Histórico de mudanças](historico-de-mudancas.md) | o que foi criado e alterado em cada dia, gerado dos commits; o porquê fica no diário |
 | [Resultados](resultados.md) | o que os experimentos mostraram, com números, figuras e ressalvas |
+| [Rodadas nos três ambientes](rodadas-nos-tres-ambientes.md) | a grade, as 30 sementes e a taxa real de golpes no Windows, no Ubuntu e na nuvem: tempos, quedas e o que mudou entre eles |
 | [Modelos](modelos.md) | o que cada modelo faz, como está configurado e que outros caberiam |
 | [Revisão bibliográfica](revisao-bibliografica.md) | índice das leituras e sugestões; referências em [`referencias.bib`](referencias.bib) |
 | [Glossário](glossario/glossario.md) | termos técnicos, fórmulas e onde cada um aparece no projeto |

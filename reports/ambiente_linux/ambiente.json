@@ -1,6 +1,6 @@
 {
   "ambiente": "Linux (WSL) local",
-  "atualizado_em": "2026-12-16T01:46:58",
+  "atualizado_em": "2026-12-16T19:52:02",
   "maquina": {
     "sistema": "Ubuntu 26.04.1 LTS no WSL 2 (6.18.58.1-microsoft-standard-WSL2)",
     "cpu": "AMD Ryzen 7 3800X 8-Core Processor",
@@ -1709,6 +1709,426 @@
       "gpu_motivo": "Isolation Forest e DBSCAN só têm versão para CPU",
       "observacao": "",
       "duracao_min": 109.5
+    },
+    {
+      "rodada": "pix_real",
+      "tentativa": 1,
+      "inicio": "2026-12-16T13:02:45",
+      "fim": "2026-12-16T19:52:02",
+      "status": "concluída",
+      "commit": "cb67e470effc7e904909095dee0d4a8f51ab8248",
+      "sementes": {
+        "teste": [
+          201,
+          202,
+          203,
+          204,
+          205,
+          206,
+          207,
+          208,
+          209,
+          210,
+          211,
+          212,
+          213,
+          214,
+          215,
+          216,
+          217,
+          218,
+          219,
+          220,
+          221,
+          222,
+          223,
+          224,
+          225,
+          226,
+          227,
+          228,
+          229,
+          230
+        ],
+        "teste_redes_grandes": [
+          201,
+          202,
+          203,
+          204,
+          205,
+          206,
+          207,
+          208,
+          209,
+          210
+        ]
+      },
+      "config": {
+        "comando": "python scripts/04_avaliacao/comparar_dataset_realista.py --sementes 30 --sementes-grandes 10 --processos 6 --saida reports/ambiente_linux/pix_real --exportar reports/ambiente_linux/exportacoes/pix_real.jsonl --processos-grandes 3",
+        "cenarios": {
+          "calibrado": {
+            "n_people": 10000,
+            "n_merchants": 500,
+            "p_merchant": 0.49,
+            "amount_mu": 4.94,
+            "n_rings": 2,
+            "fraud_amount_shift": 2.57,
+            "fraud_hours": "comercial",
+            "p_new_fraud_account": 0.0,
+            "quiet_fraction": 0.3,
+            "merchant_amount_mu": 4.13,
+            "calendar": "semanal",
+            "employees_per_merchant": 4,
+            "supplier_tx_per_week": 1,
+            "p_organizer": 0.02,
+            "p_fast_forwarder": 0.05,
+            "p_recruited_mule": 0.5,
+            "collector_cashout": true,
+            "laundering_typologies": [
+              "cadeia",
+              "espalha_junta",
+              "ciclo",
+              "bipartido"
+            ],
+            "p_contested": 0.6
+          },
+          "empresas_reais": {
+            "n_people": 10000,
+            "n_merchants": 500,
+            "p_merchant": 0.4945,
+            "amount_mu": 4.9335,
+            "n_rings": 2,
+            "fraud_amount_shift": 2.57,
+            "fraud_hours": "comercial",
+            "p_new_fraud_account": 0.0,
+            "quiet_fraction": 0.3,
+            "merchant_amount_mu": 4.1277,
+            "calendar": "semanal",
+            "employees_per_merchant": 4,
+            "supplier_tx_per_week": 2.85,
+            "supplier_amount_mean": 5585,
+            "company_payouts_per_week": 6.42,
+            "company_payout_mean": 247,
+            "p_organizer": 0.02,
+            "p_fast_forwarder": 0.05,
+            "p_recruited_mule": 0.5,
+            "collector_cashout": true,
+            "laundering_typologies": [
+              "cadeia",
+              "espalha_junta",
+              "ciclo",
+              "bipartido"
+            ],
+            "p_contested": 0.6
+          },
+          "taxa_4x": {
+            "n_people": 22500,
+            "n_merchants": 1125,
+            "p_merchant": 0.4945,
+            "amount_mu": 4.9335,
+            "n_rings": 2,
+            "fraud_amount_shift": 2.57,
+            "fraud_hours": "comercial",
+            "p_new_fraud_account": 0.0,
+            "quiet_fraction": 0.3,
+            "merchant_amount_mu": 4.1277,
+            "calendar": "semanal",
+            "employees_per_merchant": 4,
+            "supplier_tx_per_week": 2.85,
+            "supplier_amount_mean": 5585,
+            "company_payouts_per_week": 6.42,
+            "company_payout_mean": 247,
+            "p_organizer": 0.02,
+            "p_fast_forwarder": 0.05,
+            "p_recruited_mule": 0.5,
+            "collector_cashout": true,
+            "laundering_typologies": [
+              "cadeia",
+              "espalha_junta",
+              "ciclo",
+              "bipartido"
+            ],
+            "p_contested": 0.6
+          },
+          "taxa_2x": {
+            "n_people": 45000,
+            "n_merchants": 2250,
+            "p_merchant": 0.4945,
+            "amount_mu": 4.9335,
+            "n_rings": 2,
+            "fraud_amount_shift": 2.57,
+            "fraud_hours": "comercial",
+            "p_new_fraud_account": 0.0,
+            "quiet_fraction": 0.3,
+            "merchant_amount_mu": 4.1277,
+            "calendar": "semanal",
+            "employees_per_merchant": 4,
+            "supplier_tx_per_week": 2.85,
+            "supplier_amount_mean": 5585,
+            "company_payouts_per_week": 6.42,
+            "company_payout_mean": 247,
+            "p_organizer": 0.02,
+            "p_fast_forwarder": 0.05,
+            "p_recruited_mule": 0.5,
+            "collector_cashout": true,
+            "laundering_typologies": [
+              "cadeia",
+              "espalha_junta",
+              "ciclo",
+              "bipartido"
+            ],
+            "p_contested": 0.6
+          },
+          "pix_real": {
+            "n_people": 90000,
+            "n_merchants": 4500,
+            "p_merchant": 0.4945,
+            "amount_mu": 4.9335,
+            "n_rings": 2,
+            "fraud_amount_shift": 2.57,
+            "fraud_hours": "comercial",
+            "p_new_fraud_account": 0.0,
+            "quiet_fraction": 0.3,
+            "merchant_amount_mu": 4.1277,
+            "calendar": "semanal",
+            "employees_per_merchant": 4,
+            "supplier_tx_per_week": 2.85,
+            "supplier_amount_mean": 5585,
+            "company_payouts_per_week": 6.42,
+            "company_payout_mean": 247,
+            "p_organizer": 0.02,
+            "p_fast_forwarder": 0.05,
+            "p_recruited_mule": 0.5,
+            "collector_cashout": true,
+            "laundering_typologies": [
+              "cadeia",
+              "espalha_junta",
+              "ciclo",
+              "bipartido"
+            ],
+            "p_contested": 0.6
+          }
+        },
+        "gerador_base": {
+          "start_date": "2026-01-01",
+          "n_days": 30,
+          "n_people": 2000,
+          "n_merchants": 100,
+          "community_size": 20,
+          "tx_per_person_day": 0.6,
+          "p_merchant": 0.4,
+          "p_contact": 0.8,
+          "amount_mu": 4.0,
+          "amount_sigma": 1.1,
+          "n_rings": 6,
+          "mules_per_ring": 4,
+          "victims_per_ring": 15,
+          "p_chain": 0.5,
+          "chain_length": 3,
+          "fraud_amount_shift": 1.5,
+          "forward_delay_min": 30,
+          "camouflage_tx": 3,
+          "fraud_hours": "uniforme",
+          "p_new_fraud_account": 0.7,
+          "quiet_fraction": 0.0,
+          "quiet_activity": 0.1,
+          "merchant_amount_mu": null,
+          "merchant_amount_sigma": null,
+          "calendar": "uniforme",
+          "employees_per_merchant": 0,
+          "salary_business_day": 5,
+          "supplier_tx_per_week": 0,
+          "supplier_amount_mean": 1500.0,
+          "company_payouts_per_week": 0.0,
+          "company_payout_mean": 230.0,
+          "p_payout_worker": 0.2,
+          "p_organizer": 0.0,
+          "p_fast_forwarder": 0.0,
+          "p_recruited_mule": 0.0,
+          "p_company_fraud_account": 0.0,
+          "front_company_sales": 0,
+          "collector_cashout": false,
+          "cashout_delay_min": 180,
+          "collector_payouts": 0,
+          "laundering_typologies": [
+            "cadeia"
+          ],
+          "p_contested": 0.0,
+          "contest_delay_h": 48,
+          "estrutura_aleatoria": false
+        },
+        "redes_grandes": [
+          "taxa_4x",
+          "taxa_2x",
+          "pix_real"
+        ],
+        "atributos": {
+          "betweenness_k": 500,
+          "seed": 42,
+          "conjuntos": {
+            "tabular": [
+              "account_age_days",
+              "n_sent",
+              "n_received",
+              "amount_sent",
+              "amount_received",
+              "max_amount_received",
+              "pass_through",
+              "night_ratio"
+            ],
+            "grafo": [
+              "in_degree",
+              "out_degree",
+              "pagerank",
+              "betweenness",
+              "clustering",
+              "avg_neighbor_degree"
+            ],
+            "combinado": [
+              "account_age_days",
+              "n_sent",
+              "n_received",
+              "amount_sent",
+              "amount_received",
+              "max_amount_received",
+              "pass_through",
+              "night_ratio",
+              "in_degree",
+              "out_degree",
+              "pagerank",
+              "betweenness",
+              "clustering",
+              "avg_neighbor_degree"
+            ],
+            "temporal": [
+              "dwell_time_min",
+              "max_daily_in_degree"
+            ],
+            "grafo_avancado": [
+              "in_degree",
+              "out_degree",
+              "pagerank",
+              "betweenness",
+              "clustering",
+              "avg_neighbor_degree",
+              "core_number",
+              "participation",
+              "oddball_en",
+              "oddball_ew"
+            ],
+            "completo": [
+              "account_age_days",
+              "n_sent",
+              "n_received",
+              "amount_sent",
+              "amount_received",
+              "max_amount_received",
+              "pass_through",
+              "night_ratio",
+              "dwell_time_min",
+              "max_daily_in_degree",
+              "in_degree",
+              "out_degree",
+              "pagerank",
+              "betweenness",
+              "clustering",
+              "avg_neighbor_degree",
+              "core_number",
+              "participation",
+              "oddball_en",
+              "oddball_ew"
+            ],
+            "completo_tempo": [
+              "account_age_days",
+              "n_sent",
+              "n_received",
+              "amount_sent",
+              "amount_received",
+              "max_amount_received",
+              "pass_through",
+              "night_ratio",
+              "dwell_time_min",
+              "max_daily_in_degree",
+              "in_degree",
+              "out_degree",
+              "pagerank",
+              "betweenness",
+              "clustering",
+              "avg_neighbor_degree",
+              "core_number",
+              "participation",
+              "oddball_en",
+              "oddball_ew",
+              "voltas_24h",
+              "paralelos_24h",
+              "estranhos_e_sai"
+            ]
+          }
+        },
+        "variantes": [
+          "original"
+        ],
+        "protocolos": [
+          "sem_rotulos"
+        ],
+        "contas_revisadas": 50,
+        "hiperparametros": {
+          "busca": null,
+          "fixos": "a semente do modelo é a da rede",
+          "testados": {
+            "isolation_forest": [
+              {
+                "n_estimators": 300,
+                "contamination": "auto"
+              }
+            ],
+            "dbscan": [
+              {
+                "eps": "auto",
+                "min_samples": 10,
+                "eps_quantile": 0.95,
+                "max_exact": 20000
+              }
+            ]
+          },
+          "escolhidos": {
+            "isolation_forest": {
+              "n_estimators": 300,
+              "contamination": "auto"
+            },
+            "dbscan": {
+              "eps": "auto",
+              "min_samples": 10,
+              "eps_quantile": 0.95,
+              "max_exact": 20000
+            }
+          }
+        },
+        "codigo": {
+          "copia": "reports/ambiente_linux/registros/codigo.zip",
+          "fora_do_commit": [
+            "configs/parametros-dos-experimentos.md",
+            "scripts/01_dados/validar_realismo.py",
+            "scripts/02_exploracao/testes_por_padrao_externo.py",
+            "scripts/05_interpretacao/investigar_calibrado.py",
+            "scripts/mapa-dos-scripts.md",
+            "scripts/reproduzir_tudo.py",
+            "src/pixfraud/patterns.py",
+            "src/pixfraud/simulation.py",
+            "src/pixfraud/stats.py",
+            "src/pixfraud/temporal.py",
+            "configs/cenarios_pix_real.yaml",
+            "scripts/02_exploracao/padroes_no_tempo.py",
+            "scripts/04_avaliacao/comparar_dataset_realista.py",
+            "src/pixfraud/run_export.py"
+          ]
+        }
+      },
+      "mudancas_nao_commitadas": "sim",
+      "gpu_usada": "não",
+      "gpu_motivo": "Isolation Forest e DBSCAN só têm versão para CPU",
+      "observacao": "",
+      "duracao_min": 409.3
     }
   ]
 }

@@ -76,6 +76,7 @@ DIRECTORIES = {
     "reports/ambiente_linux/calibrado_30_sementes": "as 30 sementes em 7 variantes, repetidas no Ubuntu",
     "reports/ambiente_linux/exportacoes": "execuções da grade do Ubuntu em JSON Lines, para o MLflow importar",
     "reports/ambiente_linux/grade": "a grade de modelos, atributos e protocolos, repetida no Ubuntu",
+    "reports/ambiente_linux/pix_real": "a detecção até a taxa de golpes do Banco Central, repetida no Ubuntu",
     "reports/ambiente_linux/registros": "cópia do código usado nas rodadas do Ubuntu",
     "reports/ambiente_local": "rodadas no Windows deste PC, com a tabela de ambiente, o painel e o MLflow local",
     "reports/ambiente_local/calibrado_30_sementes": "realista e calibrado com 30 sementes, em 7 variantes",

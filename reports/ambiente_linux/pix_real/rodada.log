@@ -1,0 +1,227 @@
+calibrado: semente 201 (93 s)
+calibrado: semente 202 (95 s)
+calibrado: semente 203 (95 s)
+calibrado: semente 204 (95 s)
+calibrado: semente 205 (97 s)
+calibrado: semente 206 (97 s)
+calibrado: semente 207 (176 s)
+calibrado: semente 208 (176 s)
+calibrado: semente 209 (176 s)
+calibrado: semente 210 (176 s)
+calibrado: semente 211 (177 s)
+calibrado: semente 212 (181 s)
+calibrado: semente 213 (249 s)
+calibrado: semente 214 (255 s)
+calibrado: semente 215 (255 s)
+calibrado: semente 216 (255 s)
+calibrado: semente 217 (255 s)
+calibrado: semente 218 (258 s)
+calibrado: semente 219 (327 s)
+calibrado: semente 220 (329 s)
+calibrado: semente 221 (332 s)
+calibrado: semente 222 (333 s)
+calibrado: semente 223 (333 s)
+calibrado: semente 224 (338 s)
+calibrado: semente 225 (405 s)
+calibrado: semente 226 (406 s)
+calibrado: semente 227 (409 s)
+calibrado: semente 228 (410 s)
+calibrado: semente 229 (412 s)
+calibrado: semente 230 (415 s)
+calibrado: salvo em reports/ambiente_linux/pix_real/logs/pix_real_prontos/calibrado_57b251fff0074961.csv
+empresas_reais: semente 201 (507 s)
+empresas_reais: semente 202 (508 s)
+empresas_reais: semente 203 (508 s)
+empresas_reais: semente 204 (508 s)
+empresas_reais: semente 205 (510 s)
+empresas_reais: semente 206 (510 s)
+empresas_reais: semente 207 (593 s)
+empresas_reais: semente 208 (594 s)
+empresas_reais: semente 209 (595 s)
+empresas_reais: semente 210 (595 s)
+empresas_reais: semente 211 (595 s)
+empresas_reais: semente 212 (596 s)
+empresas_reais: semente 213 (678 s)
+empresas_reais: semente 214 (679 s)
+empresas_reais: semente 215 (679 s)
+empresas_reais: semente 216 (680 s)
+empresas_reais: semente 217 (680 s)
+empresas_reais: semente 218 (682 s)
+empresas_reais: semente 219 (765 s)
+empresas_reais: semente 220 (765 s)
+empresas_reais: semente 221 (765 s)
+empresas_reais: semente 222 (766 s)
+empresas_reais: semente 223 (766 s)
+empresas_reais: semente 224 (767 s)
+empresas_reais: semente 225 (849 s)
+empresas_reais: semente 226 (851 s)
+empresas_reais: semente 227 (851 s)
+empresas_reais: semente 228 (851 s)
+empresas_reais: semente 229 (853 s)
+empresas_reais: semente 230 (853 s)
+empresas_reais: salvo em reports/ambiente_linux/pix_real/logs/pix_real_prontos/empresas_reais_015ef9d3c1bd0b2c.csv
+taxa_4x: semente 201 (1119 s)
+taxa_4x: semente 202 (1121 s)
+taxa_4x: semente 203 (1122 s)
+taxa_4x: semente 204 (1400 s)
+taxa_4x: semente 205 (1407 s)
+taxa_4x: semente 206 (1407 s)
+taxa_4x: semente 207 (1675 s)
+taxa_4x: semente 208 (1680 s)
+taxa_4x: semente 209 (1681 s)
+taxa_4x: semente 210 (1947 s)
+taxa_4x: salvo em reports/ambiente_linux/pix_real/logs/pix_real_prontos/taxa_4x_3053fb6c8fd7a231.csv
+taxa_2x: semente 201 (3252 s)
+taxa_2x: semente 202 (3269 s)
+taxa_2x: semente 203 (3275 s)
+taxa_2x: semente 204 (4594 s)
+taxa_2x: semente 205 (4634 s)
+taxa_2x: semente 206 (4634 s)
+taxa_2x: semente 207 (5903 s)
+taxa_2x: semente 208 (5932 s)
+taxa_2x: semente 209 (5951 s)
+taxa_2x: semente 210 (7038 s)
+taxa_2x: salvo em reports/ambiente_linux/pix_real/logs/pix_real_prontos/taxa_2x_575b37d51d801ed4.csv
+pix_real: semente 201 (12094 s)
+pix_real: semente 202 (12112 s)
+pix_real: semente 203 (12112 s)
+pix_real: semente 204 (17011 s)
+pix_real: semente 205 (17011 s)
+pix_real: semente 206 (17011 s)
+pix_real: semente 207 (21396 s)
+pix_real: semente 208 (21418 s)
+pix_real: semente 209 (21578 s)
+pix_real: semente 210 (24546 s)
+pix_real: salvo em reports/ambiente_linux/pix_real/logs/pix_real_prontos/pix_real_8678bdf64182d3ce.csv
+       cenario           modelo                comparação  diferença média  a vence em  n  p Wilcoxon (Holm)
+     calibrado isolation_forest           grafo - tabular          -0.0373           0 30             0.0000
+     calibrado isolation_forest  grafo_avancado - tabular          -0.0275           5 30             0.0000
+     calibrado isolation_forest        temporal - tabular           0.2325          30 30             0.0000
+     calibrado isolation_forest        completo - tabular           0.0064          19 30             0.1607
+     calibrado isolation_forest completo_tempo - completo           0.0323          30 30             0.0000
+     calibrado isolation_forest completo_tempo - temporal          -0.1938           0 30             0.0000
+     calibrado           dbscan           grafo - tabular          -0.0501           0 30             0.0000
+     calibrado           dbscan  grafo_avancado - tabular           0.0496          29 30             0.0000
+     calibrado           dbscan        temporal - tabular           0.1637          30 30             0.0000
+     calibrado           dbscan        completo - tabular           0.0785          30 30             0.0000
+     calibrado           dbscan completo_tempo - completo           0.1097          25 30             0.0000
+     calibrado           dbscan completo_tempo - temporal           0.0245          13 30             0.2988
+empresas_reais isolation_forest           grafo - tabular           0.0149          30 30             0.0000
+empresas_reais isolation_forest  grafo_avancado - tabular           0.0217          30 30             0.0000
+empresas_reais isolation_forest        temporal - tabular           0.1032          30 30             0.0000
+empresas_reais isolation_forest        completo - tabular           0.0340          30 30             0.0000
+empresas_reais isolation_forest completo_tempo - completo           0.0145          28 30             0.0000
+empresas_reais isolation_forest completo_tempo - temporal          -0.0547           0 30             0.0000
+empresas_reais           dbscan           grafo - tabular          -0.0019          12 30             0.3412
+empresas_reais           dbscan  grafo_avancado - tabular           0.1381          30 30             0.0000
+empresas_reais           dbscan        temporal - tabular           0.1994          30 30             0.0000
+empresas_reais           dbscan        completo - tabular           0.1551          30 30             0.0000
+empresas_reais           dbscan completo_tempo - completo           0.0767          21 30             0.0014
+empresas_reais           dbscan completo_tempo - temporal           0.0325          15 30             0.3412
+       taxa_4x isolation_forest           grafo - tabular           0.0077          10 10             0.0234
+       taxa_4x isolation_forest  grafo_avancado - tabular           0.0106          10 10             0.0234
+       taxa_4x isolation_forest        temporal - tabular           0.0499          10 10             0.0234
+       taxa_4x isolation_forest        completo - tabular           0.0159          10 10             0.0234
+       taxa_4x isolation_forest completo_tempo - completo           0.0085           8 10             0.0391
+       taxa_4x isolation_forest completo_tempo - temporal          -0.0254           0 10             0.0234
+       taxa_4x           dbscan           grafo - tabular          -0.0172           1 10             0.0410
+       taxa_4x           dbscan  grafo_avancado - tabular           0.1203          10 10             0.0234
+       taxa_4x           dbscan        temporal - tabular           0.2393          10 10             0.0234
+       taxa_4x           dbscan        completo - tabular           0.1448          10 10             0.0234
+       taxa_4x           dbscan completo_tempo - completo           0.0731           8 10             0.0410
+       taxa_4x           dbscan completo_tempo - temporal          -0.0214           4 10             0.4316
+       taxa_2x isolation_forest           grafo - tabular           0.0045          10 10             0.0234
+       taxa_2x isolation_forest  grafo_avancado - tabular           0.0050          10 10             0.0234
+       taxa_2x isolation_forest        temporal - tabular           0.0219          10 10             0.0234
+       taxa_2x isolation_forest        completo - tabular           0.0078          10 10             0.0234
+       taxa_2x isolation_forest completo_tempo - completo           0.0038           8 10             0.0293
+       taxa_2x isolation_forest completo_tempo - temporal          -0.0102           0 10             0.0234
+       taxa_2x           dbscan           grafo - tabular          -0.0125           0 10             0.0234
+       taxa_2x           dbscan  grafo_avancado - tabular           0.1043          10 10             0.0234
+       taxa_2x           dbscan        temporal - tabular           0.1819          10 10             0.0234
+       taxa_2x           dbscan        completo - tabular           0.1147          10 10             0.0234
+       taxa_2x           dbscan completo_tempo - completo           0.0538           8 10             0.0742
+       taxa_2x           dbscan completo_tempo - temporal          -0.0134           3 10             0.3223
+      pix_real isolation_forest           grafo - tabular           0.0023           9 10             0.0234
+      pix_real isolation_forest  grafo_avancado - tabular           0.0027          10 10             0.0234
+      pix_real isolation_forest        temporal - tabular           0.0110          10 10             0.0234
+      pix_real isolation_forest        completo - tabular           0.0049          10 10             0.0234
+      pix_real isolation_forest completo_tempo - completo           0.0020           9 10             0.0293
+      pix_real isolation_forest completo_tempo - temporal          -0.0041           0 10             0.0234
+      pix_real           dbscan           grafo - tabular          -0.0134           0 10             0.0234
+      pix_real           dbscan  grafo_avancado - tabular           0.1097          10 10             0.0234
+      pix_real           dbscan        temporal - tabular           0.1577          10 10             0.0234
+      pix_real           dbscan        completo - tabular           0.1341          10 10             0.0234
+      pix_real           dbscan completo_tempo - completo           0.0684           7 10             0.0547
+      pix_real           dbscan completo_tempo - temporal           0.0448           6 10             0.1602
+       cenario      atributos           modelo  mean   std  count  ic_inferior  ic_superior           métrica
+     calibrado       temporal isolation_forest 0.288 0.093     30        0.253        0.323 average_precision
+     calibrado completo_tempo           dbscan 0.258 0.142     30        0.205        0.311 average_precision
+     calibrado       temporal           dbscan 0.234 0.039     30        0.219        0.248 average_precision
+     calibrado       completo           dbscan 0.148 0.033     30        0.136        0.161 average_precision
+     calibrado grafo_avancado           dbscan 0.119 0.026     30        0.110        0.129 average_precision
+     calibrado completo_tempo isolation_forest 0.094 0.038     30        0.080        0.108 average_precision
+     calibrado      combinado           dbscan 0.071 0.018     30        0.064        0.078 average_precision
+     calibrado        tabular           dbscan 0.070 0.028     30        0.059        0.080 average_precision
+     calibrado       completo isolation_forest 0.062 0.017     30        0.056        0.068 average_precision
+     calibrado        tabular isolation_forest 0.056 0.029     30        0.045        0.066 average_precision
+     calibrado      combinado isolation_forest 0.036 0.011     30        0.032        0.040 average_precision
+     calibrado grafo_avancado isolation_forest 0.028 0.008     30        0.025        0.031 average_precision
+     calibrado          grafo           dbscan 0.020 0.006     30        0.017        0.022 average_precision
+     calibrado          grafo isolation_forest 0.018 0.004     30        0.017        0.020 average_precision
+empresas_reais completo_tempo           dbscan 0.280 0.106     30        0.241        0.320 average_precision
+empresas_reais       temporal           dbscan 0.248 0.038     30        0.234        0.262 average_precision
+empresas_reais       completo           dbscan 0.204 0.038     30        0.189        0.218 average_precision
+empresas_reais grafo_avancado           dbscan 0.187 0.040     30        0.172        0.202 average_precision
+empresas_reais       temporal isolation_forest 0.120 0.025     30        0.111        0.129 average_precision
+empresas_reais      combinado           dbscan 0.109 0.022     30        0.101        0.117 average_precision
+empresas_reais completo_tempo isolation_forest 0.065 0.018     30        0.059        0.072 average_precision
+empresas_reais       completo isolation_forest 0.051 0.011     30        0.047        0.055 average_precision
+empresas_reais        tabular           dbscan 0.049 0.014     30        0.043        0.054 average_precision
+empresas_reais          grafo           dbscan 0.047 0.020     30        0.039        0.054 average_precision
+empresas_reais grafo_avancado isolation_forest 0.038 0.009     30        0.035        0.042 average_precision
+empresas_reais          grafo isolation_forest 0.032 0.007     30        0.029        0.034 average_precision
+empresas_reais      combinado isolation_forest 0.032 0.009     30        0.028        0.035 average_precision
+empresas_reais        tabular isolation_forest 0.017 0.005     30        0.015        0.019 average_precision
+       taxa_4x       temporal           dbscan 0.278 0.054     10        0.240        0.316 average_precision
+       taxa_4x completo_tempo           dbscan 0.256 0.082     10        0.198        0.315 average_precision
+       taxa_4x       completo           dbscan 0.183 0.047     10        0.150        0.217 average_precision
+       taxa_4x grafo_avancado           dbscan 0.159 0.023     10        0.142        0.175 average_precision
+       taxa_4x      combinado           dbscan 0.091 0.024     10        0.074        0.109 average_precision
+       taxa_4x       temporal isolation_forest 0.059 0.009     10        0.053        0.065 average_precision
+       taxa_4x        tabular           dbscan 0.039 0.011     10        0.031        0.046 average_precision
+       taxa_4x completo_tempo isolation_forest 0.033 0.007     10        0.028        0.039 average_precision
+       taxa_4x       completo isolation_forest 0.025 0.004     10        0.022        0.028 average_precision
+       taxa_4x          grafo           dbscan 0.021 0.011     10        0.014        0.029 average_precision
+       taxa_4x grafo_avancado isolation_forest 0.020 0.004     10        0.017        0.022 average_precision
+       taxa_4x      combinado isolation_forest 0.017 0.004     10        0.014        0.020 average_precision
+       taxa_4x          grafo isolation_forest 0.017 0.003     10        0.015        0.019 average_precision
+       taxa_4x        tabular isolation_forest 0.009 0.003     10        0.007        0.011 average_precision
+       taxa_2x       temporal           dbscan 0.205 0.035     10        0.180        0.230 average_precision
+       taxa_2x completo_tempo           dbscan 0.192 0.071     10        0.141        0.243 average_precision
+       taxa_2x       completo           dbscan 0.138 0.029     10        0.117        0.159 average_precision
+       taxa_2x grafo_avancado           dbscan 0.128 0.016     10        0.116        0.139 average_precision
+       taxa_2x      combinado           dbscan 0.061 0.015     10        0.050        0.071 average_precision
+       taxa_2x       temporal isolation_forest 0.026 0.005     10        0.022        0.029 average_precision
+       taxa_2x        tabular           dbscan 0.024 0.007     10        0.019        0.028 average_precision
+       taxa_2x completo_tempo isolation_forest 0.015 0.006     10        0.011        0.019 average_precision
+       taxa_2x       completo isolation_forest 0.012 0.002     10        0.010        0.013 average_precision
+       taxa_2x          grafo           dbscan 0.011 0.005     10        0.007        0.015 average_precision
+       taxa_2x grafo_avancado isolation_forest 0.009 0.002     10        0.008        0.010 average_precision
+       taxa_2x          grafo isolation_forest 0.008 0.001     10        0.007        0.009 average_precision
+       taxa_2x      combinado isolation_forest 0.008 0.002     10        0.006        0.009 average_precision
+       taxa_2x        tabular isolation_forest 0.004 0.002     10        0.003        0.005 average_precision
+      pix_real completo_tempo           dbscan 0.223 0.080     10        0.166        0.280 average_precision
+      pix_real       temporal           dbscan 0.178 0.047     10        0.144        0.212 average_precision
+      pix_real       completo           dbscan 0.154 0.031     10        0.132        0.177 average_precision
+      pix_real grafo_avancado           dbscan 0.130 0.035     10        0.105        0.155 average_precision
+      pix_real      combinado           dbscan 0.067 0.021     10        0.052        0.082 average_precision
+      pix_real        tabular           dbscan 0.020 0.007     10        0.016        0.025 average_precision
+      pix_real       temporal isolation_forest 0.014 0.003     10        0.012        0.016 average_precision
+      pix_real completo_tempo isolation_forest 0.010 0.004     10        0.007        0.012 average_precision
+      pix_real       completo isolation_forest 0.008 0.002     10        0.006        0.009 average_precision
+      pix_real          grafo           dbscan 0.007 0.002     10        0.005        0.009 average_precision
+      pix_real grafo_avancado isolation_forest 0.006 0.002     10        0.004        0.007 average_precision
+      pix_real      combinado isolation_forest 0.005 0.002     10        0.004        0.007 average_precision
+      pix_real          grafo isolation_forest 0.005 0.001     10        0.004        0.006 average_precision
+      pix_real        tabular isolation_forest 0.003 0.001     10        0.002        0.004 average_precision

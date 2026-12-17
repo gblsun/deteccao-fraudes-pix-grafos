@@ -367,6 +367,12 @@ A fila original não usa o tipo da conta, por isso não muda com a fração de P
   ([`fraude_pj_conjuntos.csv`](../reports/05_interpretacao/results/fraude_pj_conjuntos.csv)). Isso
   corrige a conclusão do item 2.8, que só tinha testado a fila.
 
+**2.11. Com a taxa real de golpes (dezembro de 2026).** O cenário `pix_real` leva o `calibrado` até 4,7 golpes a cada
+100 mil Pix, perto dos ~5 do Banco Central. Com DBSCAN, o tabular cai para 0,7 fraude entre as 50 contas mais
+suspeitas, e o grafo com tempo (`completo_tempo`) acha **12,4 de ~15** (AP 0,22, cerca de 1.400 vezes o acaso, 10 redes).
+O Isolation Forest não acha nenhuma. Os números são os mesmos no Windows e no Ubuntu
+([rodadas nos três ambientes](rodadas-nos-tres-ambientes.md)).
+
 ### Quais atributos separam fraude de normal em cada cenário
 
 [Delta de Cliff](glossario/delta-de-cliff.md) médio (fraude × normal) de cada atributo
@@ -792,6 +798,12 @@ nas mesmas contas, com DOMINANT e GraphSAGE incluídos desde 12/10/2026 (10 seme
 mesmo: no `realista`, GraphSAGE 0,87, DOMINANT 0,26 e DBSCAN 0,49; no `calibrado`, o
 DOMINANT (0,14) empata com o DBSCAN (0,13), e os dois ficam muito abaixo dos supervisionados.
 
+**O que mudou com a grade de dezembro de 2026.** Com a mesma busca de hiperparâmetros para todos e os
+supervisionados testados numa rede que não viram, a GraphSAGE fica em 0,98 no `realista` e 0,97 no `calibrado`, empatada com
+o Random Forest (10 redes). A distância para os modelos sem rótulos encolheu: com os atributos em percentil dentro do tipo
+de conta, o LOF chega a 0,99 no `realista` e o PCA a 0,83 no `calibrado`. O DOMINANT continua atrás (0,34 e 0,14)
+([rodadas nos três ambientes](rodadas-nos-tres-ambientes.md)).
+
 ## 11. GNN com poucos rótulos: a vantagem da GraphSAGE não sobrevive
 
 Na seção 10, a GraphSAGE treina com os rótulos de 80% das contas. No Pix, só parte das
@@ -1026,6 +1038,9 @@ No gerador padrão a coletora só recebe. Com o parâmetro, ela repassa ~90% do 
 11. **A rede Pix sintética não é livre de escala**: só os recebimentos têm cauda de lei de
     potência. A similaridade de cosseno acha mais contas fraudulentas parecidas que o
     Jaccard, e uma coletora que esvazia o dinheiro continua no topo do ranking (seção 13).
+12. **Na taxa real de golpes, o grafo com tempo ainda detecta e o tabular não** (seção 2.11), e a ordem dos
+    modelos é a mesma no Windows, no Ubuntu e na nuvem
+    ([rodadas nos três ambientes](rodadas-nos-tres-ambientes.md)).
 
 ## 16. Próximos passos
 

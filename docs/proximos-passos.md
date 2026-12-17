@@ -12,7 +12,8 @@ Os próximos passos de pesquisa com mais contexto estão em
 
 Volta para o [índice da documentação](mapa-da-pesquisa.md).
 
-Última atualização: 2026-12-14 (seção 8 com todas as moedas e quadro das [hipóteses](hipoteses.md)).
+Última atualização: 2026-12-17 (grade, 30 sementes e `pix_real` nos
+[três ambientes](rodadas-nos-tres-ambientes.md)).
 
 ## As 10 próximas atividades, em ordem
 
@@ -97,6 +98,11 @@ Volta para o [índice da documentação](mapa-da-pesquisa.md).
 
 ## Pesquisa
 
+- [ ] **`pix_real` com busca de hiperparâmetros e percentil por tipo**: hoje ele usa a configuração padrão e os atributos
+  originais, e foram essas duas mudanças que mais ajudaram na grade
+  ([rodadas nos três ambientes](rodadas-nos-tres-ambientes.md)).
+- [ ] Ampliar as faixas de busca em que o melhor valor ficou na ponta (por exemplo, `alpha` 0,2 no DOMINANT) e repetir a
+  GraphSAGE com mais de uma semente de treino, porque o resultado dela depende do sorteio.
 - [ ] **GraphSAGE para positivo e não rotulado**: uma perda própria para contas sem rótulo
   e a GraphSAGE partindo do escore de [`flow.propagate_risk`](../src/pixfraud/flow.py)
   ([resultados, seção 11](resultados.md)).
@@ -124,6 +130,8 @@ Volta para o [índice da documentação](mapa-da-pesquisa.md).
 
 ## Feito desde a última atualização
 
+- [x] Grade de 8 modelos, 30 sementes e `pix_real` no Windows e no Ubuntu, e a grade também na nuvem (14 a 16/12/2026;
+  [rodadas nos três ambientes](rodadas-nos-tres-ambientes.md)).
 - [x] Que atributos o salário confunde e quanto o ganho de separar PF de PJ depende de a fraude não
   usar empresas (13/12/2026; [resultados, seções 2.9 e 2.10](resultados.md)).
 - [x] Janelas de 1 hora e atributos de grupo (13/12/2026;

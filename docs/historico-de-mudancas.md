@@ -15,6 +15,11 @@ Volta para o [índice da documentação](mapa-da-pesquisa.md).
 
 ## 16/12/2026
 
+Por quê: [diário do dia](diario/2026-12-16.md).
+
+- **Guarda as rodadas do Ubuntu e confere com as do Windows** ([1f4b408](https://github.com/gblsun/deteccao-fraudes-pix-grafos/commit/1f4b408f603f))
+  - Novos: 2 figuras (`calibrado_fila.png`, `calibrado_mudancas.png`), 22 arquivos de resultado
+  - Alterados: 1 arquivo de código
 - **Guarda as rodadas do Windows com a máquina e o código de cada uma** ([b89fb0f](https://github.com/gblsun/deteccao-fraudes-pix-grafos/commit/b89fb0f50f66))
   - Novos: 10 arquivos de código, 3 figuras (`calibrado_fila.png`, `calibrado_mudancas.png`, `pix_real.png`), 38 arquivos de resultado
   - Alterados: 1 arquivo de código, 1 arquivo de teste

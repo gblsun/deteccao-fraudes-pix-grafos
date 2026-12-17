@@ -602,6 +602,20 @@
    ]
   },
   {
+   "caminho": "docs/diario/2026-12-15.md",
+   "titulo": "Diário 2026-12-15",
+   "tags": [
+    "diario"
+   ]
+  },
+  {
+   "caminho": "docs/diario/2026-12-16.md",
+   "titulo": "Diário 2026-12-16",
+   "tags": [
+    "diario"
+   ]
+  },
+  {
    "caminho": "docs/diario/diario-de-pesquisa.md",
    "titulo": "Diário de pesquisa",
    "tags": [
@@ -1271,6 +1285,13 @@
    "titulo": "Revisão bibliográfica",
    "tags": [
     "mapa"
+   ]
+  },
+  {
+   "caminho": "docs/rodadas-nos-tres-ambientes.md",
+   "titulo": "Rodadas nos três ambientes",
+   "tags": [
+    "resultado"
    ]
   },
   {
@@ -4807,6 +4828,21 @@
    "tipo": "nota"
   },
   {
+   "de": "docs/diario/2026-12-15.md",
+   "para": "docs/rodadas-nos-tres-ambientes.md",
+   "tipo": "nota"
+  },
+  {
+   "de": "docs/diario/2026-12-15.md",
+   "para": "reports/ambiente_local/ambiente.csv",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "docs/diario/2026-12-16.md",
+   "para": "docs/rodadas-nos-tres-ambientes.md",
+   "tipo": "nota"
+  },
+  {
    "de": "docs/diario/diario-de-pesquisa.md",
    "para": "docs/diario/2026-09-21.md",
    "tipo": "nota"
@@ -4849,6 +4885,16 @@
   {
    "de": "docs/diario/diario-de-pesquisa.md",
    "para": "docs/diario/2026-12-14.md",
+   "tipo": "nota"
+  },
+  {
+   "de": "docs/diario/diario-de-pesquisa.md",
+   "para": "docs/diario/2026-12-15.md",
+   "tipo": "nota"
+  },
+  {
+   "de": "docs/diario/diario-de-pesquisa.md",
+   "para": "docs/diario/2026-12-16.md",
    "tipo": "nota"
   },
   {
@@ -6648,6 +6694,11 @@
   },
   {
    "de": "docs/historico-de-mudancas.md",
+   "para": "docs/diario/2026-12-16.md",
+   "tipo": "nota"
+  },
+  {
+   "de": "docs/historico-de-mudancas.md",
    "para": "docs/diario/diario-de-pesquisa.md",
    "tipo": "nota"
   },
@@ -7748,6 +7799,11 @@
   },
   {
    "de": "docs/mapa-da-pesquisa.md",
+   "para": "docs/rodadas-nos-tres-ambientes.md",
+   "tipo": "nota"
+  },
+  {
+   "de": "docs/mapa-da-pesquisa.md",
    "para": "docs/testes-por-padrao.md",
    "tipo": "nota"
   },
@@ -8163,6 +8219,11 @@
   },
   {
    "de": "docs/proximos-passos.md",
+   "para": "docs/rodadas-nos-tres-ambientes.md",
+   "tipo": "nota"
+  },
+  {
+   "de": "docs/proximos-passos.md",
    "para": "docs/testes-por-padrao.md",
    "tipo": "nota"
   },
@@ -8399,6 +8460,11 @@
   {
    "de": "docs/resultados.md",
    "para": "docs/reunioes/2026-09-24.md",
+   "tipo": "nota"
+  },
+  {
+   "de": "docs/resultados.md",
+   "para": "docs/rodadas-nos-tres-ambientes.md",
    "tipo": "nota"
   },
   {
@@ -9107,6 +9173,46 @@
    "tipo": "arquivo"
   },
   {
+   "de": "docs/rodadas-nos-tres-ambientes.md",
+   "para": "docs/mapa-da-pesquisa.md",
+   "tipo": "nota"
+  },
+  {
+   "de": "docs/rodadas-nos-tres-ambientes.md",
+   "para": "docs/resultados.md",
+   "tipo": "nota"
+  },
+  {
+   "de": "docs/rodadas-nos-tres-ambientes.md",
+   "para": "reports/ambiente_linux/ambiente.csv",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "docs/rodadas-nos-tres-ambientes.md",
+   "para": "reports/ambiente_linux/grade/execucoes.csv",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "docs/rodadas-nos-tres-ambientes.md",
+   "para": "reports/ambiente_linux/grade/vazamento.csv",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "docs/rodadas-nos-tres-ambientes.md",
+   "para": "reports/ambiente_linux/rodar_tudo.py",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "docs/rodadas-nos-tres-ambientes.md",
+   "para": "reports/ambiente_local/ambiente.csv",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "docs/rodadas-nos-tres-ambientes.md",
+   "para": "reports/mapa-dos-resultados.md",
+   "tipo": "nota"
+  },
+  {
    "de": "docs/testes-por-padrao.md",
    "para": "docs/anexos/IC_H8_testes_por_padrao.pdf",
    "tipo": "arquivo"
@@ -9379,6 +9485,11 @@
   {
    "de": "reports/mapa-dos-resultados.md",
    "para": "docs/resultados.md",
+   "tipo": "nota"
+  },
+  {
+   "de": "reports/mapa-dos-resultados.md",
+   "para": "docs/rodadas-nos-tres-ambientes.md",
    "tipo": "nota"
   },
   {

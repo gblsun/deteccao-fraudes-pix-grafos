@@ -24,6 +24,8 @@ agregados e públicos. Detalhes em `CLAUDE.md`.
   outros caberiam (com uma ordem de prioridade sugerida).
 - [docs/resultados.md](docs/resultados.md): o que os experimentos mostraram, com números
   e ressalvas.
+- [docs/rodadas-nos-tres-ambientes.md](docs/rodadas-nos-tres-ambientes.md): as rodadas de dezembro no
+  Windows, no Ubuntu e na nuvem, com tempos, quedas e comparação.
 - [docs/hipoteses.md](docs/hipoteses.md): as oito hipóteses, o veredito e a evidência de cada uma.
 - [docs/testes-por-padrao.md](docs/testes-por-padrao.md): a hipótese de cada padrão de fraude
   e o que deu no sintético (notebook `notebooks/03_testes_por_padrao.ipynb`).

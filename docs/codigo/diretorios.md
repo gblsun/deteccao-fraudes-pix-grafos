@@ -49,6 +49,7 @@ Cada diretório do repositório e o que ele guarda. As pastas `results/` e `figu
 | &nbsp;&nbsp;&nbsp;&nbsp;`calibrado_30_sementes/` | as 30 sementes em 7 variantes, repetidas no Ubuntu |  |
 | &nbsp;&nbsp;&nbsp;&nbsp;`exportacoes/` | execuções da grade do Ubuntu em JSON Lines, para o MLflow importar |  |
 | &nbsp;&nbsp;&nbsp;&nbsp;`grade/` | a grade de modelos, atributos e protocolos, repetida no Ubuntu |  |
+| &nbsp;&nbsp;&nbsp;&nbsp;`pix_real/` | a detecção até a taxa de golpes do Banco Central, repetida no Ubuntu |  |
 | &nbsp;&nbsp;&nbsp;&nbsp;`registros/` | cópia do código usado nas rodadas do Ubuntu |  |
 | &nbsp;&nbsp;`ambiente_local/` | rodadas no Windows deste PC, com a tabela de ambiente, o painel e o MLflow local |  |
 | &nbsp;&nbsp;&nbsp;&nbsp;`calibrado_30_sementes/` | realista e calibrado com 30 sementes, em 7 variantes |  |
