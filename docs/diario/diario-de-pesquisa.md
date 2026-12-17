@@ -33,6 +33,7 @@ O diário diz **por quê**. **O que** foi criado e alterado em cada dia está no
 | [2026-12-14](2026-12-14.md) | AMLworld em todas as moedas: o grafo vence com o DBSCAN e empata com o Isolation Forest; quadro das hipóteses H1 a H8; README com as descobertas |
 | [2026-12-15](2026-12-15.md) | grade de 8 modelos refeita do zero no Windows e na nuvem; com o percentil por tipo, LOF e PCA sem rótulos chegam perto dos supervisionados; detecção na taxa real de golpes |
 | [2026-12-16](2026-12-16.md) | as três rodadas repetidas no Ubuntu: nenhuma conclusão de detecção mudou |
+| [2026-12-17](2026-12-17.md) | documentação das rodadas e painel com a comparação dos modelos nos três ambientes |
 
 Cada nota diária deve apontar para o que ela menciona: a seção de
 [resultados](../resultados.md), o script que rodou em [`scripts/`](../../scripts/mapa-dos-scripts.md)

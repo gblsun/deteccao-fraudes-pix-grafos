@@ -29,6 +29,8 @@ agregados e públicos. Detalhes em `CLAUDE.md`.
 - [docs/hipoteses.md](docs/hipoteses.md): as oito hipóteses, o veredito e a evidência de cada uma.
 - [docs/testes-por-padrao.md](docs/testes-por-padrao.md): a hipótese de cada padrão de fraude
   e o que deu no sintético (notebook `notebooks/03_testes_por_padrao.ipynb`).
+- [docs/tarefas-e-proximos-passos.md](docs/tarefas-e-proximos-passos.md): lista de tarefas de 17/12, com o que já
+  foi feito e as decisões pendentes.
 - [docs/proximos-passos.md](docs/proximos-passos.md): o que ficou em aberto; comece por
   aqui ao retomar o trabalho.
 - [docs/historico-de-mudancas.md](docs/historico-de-mudancas.md): o que mudou em cada dia, gerado dos

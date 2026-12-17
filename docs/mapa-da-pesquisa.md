@@ -18,6 +18,7 @@ do projeto e o passo a passo para rodar estão no [README principal](../README.m
 | [Testes por padrão de fraude](testes-por-padrao.md) | a hipótese de cada padrão (golpe, repasse, ciclo, espalha-junta, bipartido, saída), o que deu no sintético e que padrões os modelos acham |
 | [Cronograma](cronograma.md) | etapas de 12 meses e o que cada uma entrega no repositório |
 | [Próximos passos](proximos-passos.md) | o que ficou em aberto, para retomar na próxima sessão |
+| [Tarefas e próximos passos](tarefas-e-proximos-passos.md) | lista de tarefas da IC em 17/12: rodadas feitas, decisões pendentes e o que vem depois |
 | [Histórico de mudanças](historico-de-mudancas.md) | o que foi criado e alterado em cada dia, gerado dos commits; o porquê fica no diário |
 | [Resultados](resultados.md) | o que os experimentos mostraram, com números, figuras e ressalvas |
 | [Rodadas nos três ambientes](rodadas-nos-tres-ambientes.md) | a grade, as 30 sementes e a taxa real de golpes no Windows, no Ubuntu e na nuvem: tempos, quedas e o que mudou entre eles |

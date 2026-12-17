@@ -189,4 +189,10 @@ No Ubuntu, [`rodar_tudo.py`](../reports/ambiente_linux/rodar_tudo.py) faz as tr�
 do Linux, e grava a tabela de ambiente. Depois de uma queda, o mesmo comando retoma do que ficou salvo. Para não
 disputar memória, só um dos dois sistemas roda por vez.
 
+## Ver no painel
+
+O painel local mostra estes resultados por rodada, cenário e conjunto de atributos, na aba **Comparação**. Para abrir,
+clique duas vezes em [`abrir_painel.cmd`](../reports/ambiente_local/abrir_painel.cmd). Ele só lê arquivos, não tem senha e
+aceita quem estiver na rede de casa.
+
 As tabelas de cada rodada estão descritas no [mapa dos resultados](../reports/mapa-dos-resultados.md).

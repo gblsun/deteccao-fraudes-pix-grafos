@@ -3,11 +3,14 @@
 De onde vêm os dados:
 
 * ambiente.csv (gerado por gerar_ambiente.py) e os rodada.log desta pasta: as rodadas do Windows;
+* ambiente.csv e os rodada.log de reports/ambiente_linux: as rodadas do Ubuntu (WSL);
 * o banco do MLflow (mlflow/mlflow.db), aberto só para leitura: as execuções dos três ambientes, que
   sincronizar_mlflow.py junta lá;
 * a cópia local da branch resultados-nuvem (refs/remotes/origin/resultados-nuvem), que o sincronizador já baixa:
   o ambiente.csv da nuvem, lido com ``git show``, sem baixar nada nem mexer na árvore de trabalho;
-* calibrado_30_sementes/results/calibrado_execucoes.csv, que não passa pelo MLflow, quando a rodada termina.
+* calibrado_30_sementes/results/calibrado_execucoes.csv de cada pasta, que não passa pelo MLflow.
+
+A aba Comparação está em comparacao.py e lê as tabelas finais de cada rodada.
 
 A nuvem publica uma linha de ambiente por combinação (cenário × modelo × atributos × variante); o painel as junta numa
 rodada ``grade`` e usa o grade_por_semente.csv dela para os resultados. A variante ``percentil`` da grade local é o
@@ -29,11 +32,13 @@ from datetime import datetime
 from pathlib import Path
 
 import altair as alt
+import comparacao
 import pandas as pd
 import streamlit as st
 
 ROOT = Path(__file__).resolve().parents[2]
 LOCAL = ROOT / "reports" / "ambiente_local"
+FOLDERS = {"Windows local": LOCAL, "Linux (WSL) local": ROOT / "reports" / "ambiente_linux"}
 DB = LOCAL / "mlflow" / "mlflow.db"
 CLOUD_REF = "refs/remotes/origin/resultados-nuvem"
 ENVIRONMENTS = {"local": "Windows local"}  # a grade em andamento grava "local"; é o Windows
@@ -74,6 +79,11 @@ html, body { overflow-x: clip; }
 .rodada span.status { font-weight: 600; }
 .kpis { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border: 1px solid var(--color-rule);
   border-radius: 6px; margin: 0.4rem 0 1.4rem; }
+.kpis.comparacao { grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); }
+.kpis.comparacao .v { font-size: 1.55rem; }
+.legenda { display: flex; flex-wrap: wrap; gap: 0.3rem 1.2rem; font-size: 0.9rem; }
+.legenda span { display: inline-flex; align-items: center; gap: 0.4rem; }
+.legenda i { width: 11px; height: 11px; }
 .kpi { padding: 0.75rem 1rem 0.8rem; border-left: 1px solid var(--color-rule); min-width: 0; }
 .kpi:first-child { border-left: 0; }
 .kpi .v { font-size: 1.9rem; font-weight: 600; line-height: 1.15; font-variant-numeric: tabular-nums; }
@@ -91,11 +101,9 @@ html, body { overflow-x: clip; }
 
 @st.cache_data(show_spinner=False)
 def environment_table() -> pd.DataFrame:
-    """As rodadas do Windows e, se a nuvem já publicou, as dela."""
-    tables = []
-    path = LOCAL / "ambiente.csv"
-    if path.exists():
-        tables.append(pd.read_csv(path, dtype=str))
+    """As rodadas do Windows, do Ubuntu e, se a nuvem já publicou, as dela."""
+    tables = [pd.read_csv(folder / "ambiente.csv", dtype=str) for folder in FOLDERS.values()
+              if (folder / "ambiente.csv").exists()]
     cloud = cloud_cells()
     if len(cloud):
         done = int((cloud["status"] == "concluída").sum())
@@ -177,30 +185,31 @@ def results(runs: pd.DataFrame) -> pd.DataFrame:
         grid = (rows[-1]["rodada"] == "grade") & (rows[-1]["ambiente"] != "nuvem")
         rows[-1].loc[grid, "variante"] = rows[-1].loc[grid, "variante"].replace({"percentil": "percentil_por_tipo"})
         rows[-1] = rows[-1][rows[-1]["ambiente"] != "nuvem"]  # a nuvem vem por semente, de cloud_results
-    path = LOCAL / "calibrado_30_sementes" / "results" / "calibrado_execucoes.csv"
-    if path.exists():
-        csv = pd.read_csv(path)
-        rows.append(pd.DataFrame({
-            "ambiente": "Windows local", "rodada": "calibrado_30_sementes", "etapa": "teste",
-            "cenario": csv["cenario"], "modelo": csv["modelo"], "atributos": csv["atributos"],
-            "variante": csv["variante"], "protocolo": "sem_rotulos", "semente": csv["semente"].astype(str),
-            "hiperparametros": "", "AP": csv["average_precision"]}))
+    for place, folder in FOLDERS.items():
+        path = folder / "calibrado_30_sementes" / "results" / "calibrado_execucoes.csv"
+        if path.exists():
+            csv = pd.read_csv(path)
+            rows.append(pd.DataFrame({
+                "ambiente": place, "rodada": "calibrado_30_sementes", "etapa": "teste",
+                "cenario": csv["cenario"], "modelo": csv["modelo"], "atributos": csv["atributos"],
+                "variante": csv["variante"], "protocolo": "sem_rotulos", "semente": csv["semente"].astype(str),
+                "hiperparametros": "", "AP": csv["average_precision"]}))
     rows.append(cloud_results())
     rows = [r for r in rows if len(r)]
     return pd.concat(rows, ignore_index=True) if rows else pd.DataFrame()
 
 
 def progress(row: pd.Series) -> tuple[float, str]:
-    """Fração pronta e uma frase, lidas do log da rodada (do Windows)."""
+    """Fração pronta e uma frase, lidas do log da rodada."""
     if row["status"] == "concluída":
         return 1.0, "concluída"
     if row.get("ambiente") == "nuvem":
         config = _json(row.get("config"))
         done, total = config.get("prontas", 0), config.get("combinacoes", 0)
         return (done / total if total else 0.0), f"{done} de {total} combinações (atualiza a cada ~5 min)"
-    if row["status"] in ("na fila", "interrompida", "falhou") or row.get("ambiente") != "Windows local":
+    if row["status"] in ("na fila", "interrompida", "falhou") or row.get("ambiente") not in FOLDERS:
         return 0.0, row["status"]
-    log = LOCAL / row["rodada"] / "rodada.log"
+    log = FOLDERS[row["ambiente"]] / row["rodada"] / "rodada.log"
     text = log.read_text(encoding="utf-8", errors="replace") if log.exists() else ""
     seeds, config = _json(row.get("sementes")), _json(row.get("config"))
     if row["rodada"] == "grade":
@@ -240,10 +249,12 @@ def show_progress(table: pd.DataFrame, runs: pd.DataFrame) -> None:
                 f'<span>{_esc(row["ambiente"])}, tentativa {_esc(row["tentativa"])}</span></div>')
         st.progress(min(share, 1.0), text=f"{share:.0%}: {text}")
     if len(runs) and "m_porcento" in runs:
-        others = runs[(runs["experimento"] == "andamento") & runs["t_ambiente"].ne("local")]
+        # sem etiqueta de ambiente são da grade do Windows, que já aparece pela tabela de ambiente
+        others = runs[(runs["experimento"] == "andamento") & runs["t_ambiente"].notna()
+                      & runs["t_ambiente"].ne("local")]
         others = others[others["t_ambiente"].ne("Windows local") | others["nome"].str.startswith("pix_real")]
         if len(others):
-            st.caption("Andamento registrado no MLflow (Windows, WSL e nuvem)")
+            st.caption("Andamento registrado no MLflow (Windows, Ubuntu e nuvem)")
             st.dataframe(pd.DataFrame({
                 "ambiente": others["t_ambiente"], "etapa": others["nome"],
                 "pronto": pd.to_numeric(others["m_porcento"]) / 100,
@@ -329,6 +340,12 @@ def show_results(data: pd.DataFrame) -> None:
                      width="stretch")
 
 
+@st.cache_data(show_spinner=False)
+def cloud_file(path: str) -> str:
+    """Um arquivo da branch da nuvem, ou vazio."""
+    return _git("show", f"{CLOUD_REF}:{path}")
+
+
 def _styled(table: pd.DataFrame):
     """Números com 3 casas e a AP média em tons de verde (0 a 1)."""
     numbers = {c: "{:.3f}" for c in ("AP_media", "AP_desvio", "P_at_k", "ROC_AUC") if c in table}
@@ -389,8 +406,8 @@ def _duration(delta) -> str:
     return f"{minutes // 60} h {minutes % 60:02d} min" if minutes >= 60 else f"{minutes} min"
 
 
-def show_executive(table: pd.DataFrame, runs: pd.DataFrame, data: pd.DataFrame) -> None:
-    """Visão executiva: faixa de KPIs, conclusões por hora, progresso, linha do tempo e resultados."""
+def show_executive(table: pd.DataFrame, runs: pd.DataFrame) -> None:
+    """Como foram as rodadas: faixa de KPIs, conclusões por hora, progresso, linha do tempo e totais."""
     if not len(table):
         st.info("Ainda não há ambiente.csv: as rodadas aparecem aqui assim que uma delas começa.")
         return
@@ -401,15 +418,14 @@ def show_executive(table: pd.DataFrame, runs: pd.DataFrame, data: pd.DataFrame) 
     now = datetime.now()
     cloud = cloud_cells()
 
-    # Filtros na lateral
-    st.sidebar.header("Filtros")
+    left, right = st.columns(2)
     places = sorted(table["ambiente"].dropna().unique())
-    where = st.sidebar.multiselect("Ambiente", places, places)
+    where = left.multiselect("Ambiente", places, places, key="rodadas_ambiente")
     names = sorted(table[table["ambiente"].isin(where)]["rodada"].dropna().unique())
-    which = st.sidebar.multiselect("Rodada", names, names)
+    which = right.multiselect("Rodada", names, names, key="rodadas_rodada")
     view = table[table["ambiente"].isin(where) & table["rodada"].isin(which)]
     if not len(view):
-        st.warning("Nenhuma rodada com esses filtros. Marque um ambiente e uma rodada na lateral.")
+        st.warning("Nenhuma rodada com esses filtros. Marque um ambiente e uma rodada acima.")
         return
 
     # A tentativa mais recente de cada rodada, com a fração pronta
@@ -426,15 +442,15 @@ def show_executive(table: pd.DataFrame, runs: pd.DataFrame, data: pd.DataFrame) 
     if len(cloud) and "nuvem" in where:
         done = int((cloud["status"] == "concluída").sum())
         cloud_text = f"{done}/{len(cloud)}"
-    windows = latest[latest["ambiente"] == "Windows local"]
+    done_here = {p: latest[latest["ambiente"] == p]["status"].eq("concluída") for p in FOLDERS}
+    here = {p: f"{int(s.sum())}/{len(s)}" if len(s) else "–" for p, s in done_here.items()}
     kpis = [
         (f"{overall:.0%}", "Andamento geral", "média das rodadas filtradas", overall),
         (str(int(counts.get("concluída", 0))), "Concluídas", "tentativas terminadas", None),
-        (str(int(counts.get("em andamento", 0))), "Em andamento", "rodando agora", None),
-        (str(int(counts.get("na fila", 0))), "Na fila", "esperando a vez", None),
+        (str(int(counts.get("em andamento", 0))), "Em andamento", f"{int(counts.get('na fila', 0))} na fila", None),
         (str(stopped), "Interrompidas", "pararam; podem ter sido refeitas", None),
-        (f"{windows['pronto'].mean():.0%}" if len(windows) else "–", "Windows local",
-         f"{len(windows)} rodadas", None),
+        (here["Windows local"], "Windows local", "rodadas concluídas", None),
+        (here["Linux (WSL) local"], "Ubuntu local (WSL)", "rodadas concluídas", None),
         (cloud_text, "Nuvem", "combinações concluídas", None),
     ]
     cells = "".join(
@@ -507,67 +523,23 @@ def show_executive(table: pd.DataFrame, runs: pd.DataFrame, data: pd.DataFrame) 
     else:
         st.info("Nenhuma tentativa filtrada começou ainda.")
 
-    # Linha 3: resultados e totais
-    st.markdown("##### Resultados de teste")
-    test = data[(data["etapa"] == "teste") & data["protocolo"].isin(MAIN) & data["ambiente"].isin(where)] \
-        if len(data) else data
-    scenarios = sorted(test["cenario"].dropna().unique()) if len(test) else []
-    scenario = st.sidebar.selectbox("Cenário dos resultados", scenarios,
-                                    index=scenarios.index("calibrado") if "calibrado" in scenarios else 0) \
-        if scenarios else None
-    left, middle, right = st.columns([5, 5, 4], gap="large")
-    part = test[test["cenario"] == scenario] if scenario else test
-    if len(part):
-        grid = part.groupby(["ambiente", "modelo", "atributos", "variante"])["AP"].agg(
-            ["mean", "std", "count"]).reset_index()
-        best = grid.loc[grid.groupby(["ambiente", "modelo"])["mean"].idxmax()].sort_values("mean", ascending=False)
-        best["rotulo"] = best["mean"].map("{:.2f}".format) + "  " + best["atributos"] + ", " + best["variante"]
-        best["nome"] = best["modelo"] + " (" + best["ambiente"] + ")"
-        with left:
-            st.caption(f"Melhor AP média por modelo, cenário {scenario}")
-            base = alt.Chart(best).encode(
-                y=alt.Y("nome:N", title=None, sort="-x", axis=alt.Axis(labelLimit=220, labelOverlap=False)),
-                tooltip=["modelo", "ambiente", "atributos", "variante",
-                         alt.Tooltip("mean:Q", title="AP média", format=".3f"),
-                         alt.Tooltip("std:Q", title="desvio", format=".3f"), alt.Tooltip("count:Q", title="sementes")])
-            chart = base.mark_bar(height=14, color=accent).encode(
-                x=alt.X("mean:Q", title="AP média", scale=alt.Scale(domain=[0, 1.9]),
-                        axis=alt.Axis(values=[0, 0.5, 1])))
-            text = base.mark_text(align="left", dx=4, color="#8a94a3").encode(x="mean:Q", text="rotulo:N")
-            st.altair_chart((chart + text).properties(height=max(120, 30 * len(best))), width="stretch")
-        with middle:
-            st.caption("AP média por modelo e atributos (melhor variante e ambiente de cada célula)")
-            cells = grid.groupby(["modelo", "atributos"])["mean"].max().reset_index()
-            heat = alt.Chart(cells).mark_rect(stroke="#00000022").encode(
-                x=alt.X("atributos:N", title=None, axis=alt.Axis(labelAngle=0)), y=alt.Y("modelo:N", title=None),
-                color=alt.Color("mean:Q", title="AP", scale=alt.Scale(domain=[0, 1], scheme="tealblues")),
-                tooltip=["modelo", "atributos", alt.Tooltip("mean:Q", title="AP média", format=".3f")])
-            values = heat.mark_text(fontSize=12).encode(
-                text=alt.Text("mean:Q", format=".2f"),
-                color=alt.condition("datum.mean > 0.55", alt.value("white"), alt.value("black")))
-            st.altair_chart((heat + values).properties(height=max(120, 34 * cells["modelo"].nunique())),
-                            width="stretch")
-    else:
-        with left:
-            st.info("Ainda não há resultados de teste com esses filtros. Eles aparecem quando uma rodada termina a "
-                    "etapa de teste.")
-    with right:
-        st.caption("Totais por ambiente")
-        totals = view.groupby("ambiente").agg(tentativas=("rodada", "size"),
-                                              concluidas=("status", lambda s: int((s == "concluída").sum())),
-                                              andamento=("status", lambda s: int((s == "em andamento").sum())))
-        if len(runs) and "t_ambiente" in runs:
-            registered = runs[runs["experimento"].ne("andamento")]["t_ambiente"].replace(ENVIRONMENTS).value_counts()
-            totals["execucoes_mlflow"] = registered.reindex(totals.index).fillna(0).astype(int)
-        totals.loc["Total"] = totals.sum()
-        st.dataframe(totals.reset_index(), hide_index=True, width="stretch",
-                     column_config={"concluidas": "concluídas", "andamento": "em andamento",
-                                    "execucoes_mlflow": "execuções no MLflow"})
+    # Linha 3: totais (os resultados estão na aba Comparação)
+    st.markdown("##### Totais por ambiente")
+    totals = view.groupby("ambiente").agg(tentativas=("rodada", "size"),
+                                          concluidas=("status", lambda s: int((s == "concluída").sum())),
+                                          andamento=("status", lambda s: int((s == "em andamento").sum())))
+    if len(runs) and "t_ambiente" in runs:
+        registered = runs[runs["experimento"].ne("andamento")]["t_ambiente"].replace(ENVIRONMENTS).value_counts()
+        totals["execucoes_mlflow"] = registered.reindex(totals.index).fillna(0).astype(int)
+    totals.loc["Total"] = totals.sum()
+    st.dataframe(totals.reset_index(), hide_index=True, width="stretch",
+                 column_config={"concluidas": "concluídas", "andamento": "em andamento",
+                                "execucoes_mlflow": "execuções no MLflow"})
 
 
 st.set_page_config(page_title="Rodadas da IC", page_icon=":material/monitoring:", layout="wide")
 st.html(STYLE)
-st.title("Rodadas da IC: Windows, WSL e nuvem")
+st.title("Rodadas da IC: Windows, Ubuntu e nuvem")
 if "carregada" not in st.session_state:  # página nova (F5): relê tudo do disco; cliques nos filtros não releem
     st.cache_data.clear()
     st.session_state["carregada"] = datetime.now()
@@ -584,14 +556,16 @@ def page() -> None:
     data = results(runs)
     st.caption(f"Dados lidos às {st.session_state['carregada']:%H:%M:%S}. Aperte F5 para atualizar. Só leitura: "
                "nada aqui mexe nas rodadas.")
-    tabs = st.tabs(["Visão executiva", "Andamento", "Resultados", "Ambiente e configuração"])
+    tabs = st.tabs(["Comparação", "Rodadas", "Andamento", "Resultados", "Ambiente e configuração"])
     with tabs[0]:
-        show_executive(table, runs, data)
+        comparacao.show(cloud_file, getattr(st.context.theme, "type", None) == "dark")
     with tabs[1]:
-        show_progress(table, runs)
+        show_executive(table, runs)
     with tabs[2]:
-        show_results(data)
+        show_progress(table, runs)
     with tabs[3]:
+        show_results(data)
+    with tabs[4]:
         show_environment(table)
     if not _git("rev-parse", "--verify", "--quiet", CLOUD_REF):
         st.caption("Nuvem: a branch resultados-nuvem ainda não foi publicada.")

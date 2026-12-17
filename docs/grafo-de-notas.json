@@ -616,6 +616,13 @@
    ]
   },
   {
+   "caminho": "docs/diario/2026-12-17.md",
+   "titulo": "Diário 2026-12-17",
+   "tags": [
+    "diario"
+   ]
+  },
+  {
    "caminho": "docs/diario/diario-de-pesquisa.md",
    "titulo": "Diário de pesquisa",
    "tags": [
@@ -1292,6 +1299,13 @@
    "titulo": "Rodadas nos três ambientes",
    "tags": [
     "resultado"
+   ]
+  },
+  {
+   "caminho": "docs/tarefas-e-proximos-passos.md",
+   "titulo": "IC fraudes PIX: tarefas e próximos passos",
+   "tags": [
+    "pesquisa"
    ]
   },
   {
@@ -4843,6 +4857,26 @@
    "tipo": "nota"
   },
   {
+   "de": "docs/diario/2026-12-17.md",
+   "para": "docs/rodadas-nos-tres-ambientes.md",
+   "tipo": "nota"
+  },
+  {
+   "de": "docs/diario/2026-12-17.md",
+   "para": "docs/tarefas-e-proximos-passos.md",
+   "tipo": "nota"
+  },
+  {
+   "de": "docs/diario/2026-12-17.md",
+   "para": "reports/ambiente_local/comparacao.py",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "docs/diario/2026-12-17.md",
+   "para": "reports/ambiente_local/painel.py",
+   "tipo": "arquivo"
+  },
+  {
    "de": "docs/diario/diario-de-pesquisa.md",
    "para": "docs/diario/2026-09-21.md",
    "tipo": "nota"
@@ -4895,6 +4929,11 @@
   {
    "de": "docs/diario/diario-de-pesquisa.md",
    "para": "docs/diario/2026-12-16.md",
+   "tipo": "nota"
+  },
+  {
+   "de": "docs/diario/diario-de-pesquisa.md",
+   "para": "docs/diario/2026-12-17.md",
    "tipo": "nota"
   },
   {
@@ -7804,6 +7843,11 @@
   },
   {
    "de": "docs/mapa-da-pesquisa.md",
+   "para": "docs/tarefas-e-proximos-passos.md",
+   "tipo": "nota"
+  },
+  {
+   "de": "docs/mapa-da-pesquisa.md",
    "para": "docs/testes-por-padrao.md",
    "tipo": "nota"
   },
@@ -9200,6 +9244,11 @@
   {
    "de": "docs/rodadas-nos-tres-ambientes.md",
    "para": "reports/ambiente_linux/rodar_tudo.py",
+   "tipo": "arquivo"
+  },
+  {
+   "de": "docs/rodadas-nos-tres-ambientes.md",
+   "para": "reports/ambiente_local/abrir_painel.cmd",
    "tipo": "arquivo"
   },
   {
