@@ -81,9 +81,9 @@ Estudo no [notebook 06 · Tipo de rede](../../estudos/06_tipo_de_rede.ipynb). N�
 |----------|----------|
 | É livre de escala (lei de potência)? | **Só nos recebimentos**: grau de entrada com $\alpha \approx 2{,}0$ (os comércios). O grau de saída não tem cauda. |
 | É um Barabási–Albert? | **Não.** Tem hubs de recebimento com grau ~6× o do BA e agrupamento 6× maior (0,25 contra 0,04), por causa dos círculos de contatos. |
-| Componente gigante | A fraca tem 100% das contas. A forte (ir e voltar seguindo o dinheiro) tem 95% no `base` e 85% no `realista`: quem só recebe, como os comércios, fica fora. |
+| Componente gigante | A fraca tem 100% das contas. A forte (ir e voltar seguindo o dinheiro) tem 95% no `base` e 85% no intermediário: quem só recebe, como os comércios, fica fora. |
 | Passeio aleatório | Partindo das vítimas e seguindo o dinheiro, **20 a 30% dos passeios passam por uma coletora**, que são só 2 a 6 de ~2.100 contas. |
-| Cosseno (ângulo entre vetores) | Acha mais laranjas "irmãs" que o Jaccard: 0,63 contra 0,50 no `realista`. Conta quanto se paga, e não só para quem. |
+| Cosseno (ângulo entre vetores) | Acha mais laranjas "irmãs" que o Jaccard: 0,63 contra 0,50 no intermediário. Conta quanto se paga, e não só para quem. |
 
 Ligação com os falsos positivos: os comércios são os hubs da lei de potência e os
 sorvedouros onde os passeios terminam. Os detectores que olham grau e PageRank os veem

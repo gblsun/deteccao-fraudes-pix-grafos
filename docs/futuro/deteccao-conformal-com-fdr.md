@@ -40,7 +40,7 @@ conformal testa conta por conta.
 
 - ~~Decidir de onde vem a calibração~~: dos meses anteriores, com as fraudes já confirmadas fora.
 - ~~Conferir a garantia com fraudes escondidas~~: os alarmes falsos não passam do limite, mas a
-  detecção desaba (de 98% para 61% com 10% escondidas, no `calibrado`).
+  detecção desaba (de 98% para 61% com 10% escondidas, no realista (BCB)).
 - Usar os escores para limpar a calibração antes de calcular os p-valores, e medir o que acontece
   quando o golpe muda de um mês para o outro.
 - Trocar o top-k do [explorador](../../app/guia-do-explorador.md) pelo $q$.

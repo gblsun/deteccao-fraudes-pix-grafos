@@ -85,7 +85,7 @@ volume real:
   Alucinação — o agente inventando um motivo que não está nos dados — é o risco central
   aqui, e uma explicação errada é pior do que nenhuma.
 - **Custo em escala.** Mesmo só nas contas sinalizadas, o volume ainda é grande; caberia
-  medir quantas contas chegam a essa camada por dia, no cenário mais realista da pesquisa
+  medir quantas contas chegam a essa camada por dia, no realista (BCB), o cenário mais próximo do Pix na pesquisa
   ([`docs/resultados.md`](../resultados.md)), para estimar o custo de verdade.
 - **Deriva do agente.** Um LLM por trás de uma API muda de versão sem aviso; um pipeline
   de decisão automatizada de bloqueio precisa de um jeito de perceber quando as

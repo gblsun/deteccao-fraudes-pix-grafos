@@ -20,7 +20,7 @@ passe `--seed N` (o `reproduzir_tudo.py` usa `--seed 42`, o dataset dos resultad
 | [`busca_hiperparametros.yaml`](busca_hiperparametros.yaml) | `otimizar_hiperparametros.py` | os valores testados de cada hiperparâmetro e os limites até onde a grade pode crescer |
 | `experimento_otimizado.yaml` | `avaliar_modelos.py --config` | cópia gerada por `scripts/03_modelos/otimizar_hiperparametros.py`, com os hiperparâmetros que venceram nas redes de validação (ver [mapa dos modelos](../src/pixfraud/models/mapa-dos-modelos.md)) |
 | [`cenarios.yaml`](cenarios.yaml) | `avaliar_cenarios.py`, `avaliar_deteccao_online.py` | cenários de dificuldade: cada um troca alguns parâmetros de `simulacao` |
-| [`cenarios_pix_real.yaml`](cenarios_pix_real.yaml) | `validar_realismo.py`, `comparar_dataset_realista.py`, `padroes_no_tempo.py` | o caminho do `calibrado` até o `pix_real`, que tem a taxa de golpes do Banco Central (90 mil pessoas, por isso fora do `cenarios.yaml`) |
+| [`cenarios_pix_real.yaml`](cenarios_pix_real.yaml) | `validar_realismo.py`, `comparar_dataset_realista.py`, `padroes_no_tempo.py` | o caminho do realista (BCB) até o `pix_real`, que tem a taxa de golpes do Banco Central (90 mil pessoas, por isso fora do `cenarios.yaml`) |
 
 Os comentários dentro de cada arquivo explicam os parâmetros. Um deles decide quanta
 memória o experimento pode usar: `modelos.dbscan.max_exact` é o número de contas até o
@@ -41,8 +41,8 @@ mostra qual parâmetro desliga qual sinal. Eles se dividem em quatro grupos:
 | quadrilhas | `p_recruited_mule`, `p_company_fraud_account` e `front_company_sales` (empresas de fachada), `collector_cashout` e `cashout_delay_min`, `collector_payouts`, `laundering_typologies`, `p_contested` e `contest_delay_h` |
 
 Todos ficam desligados no `base`, que por isso continua gerando o mesmo dataset de sempre.
-Os cenários `negativos_dificeis`, `quadrilhas_realistas` e `calibrado` os ligam. O
-`calibrado` tem ~10 mil pessoas, e só o cálculo dos atributos leva perto de 1 minuto por
+Os cenários `negativos_dificeis`, `quadrilhas_realistas` e realista (BCB) os ligam. O
+realista (BCB) tem ~10 mil pessoas, e só o cálculo dos atributos leva perto de 1 minuto por
 semente (contra ~5 s no `base`).
 
 `collector_cashout` e `collector_payouts` são duas formas de a coletora mover o dinheiro,

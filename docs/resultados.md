@@ -19,7 +19,7 @@ e [`configs/cenarios.yaml`](../configs/cenarios.yaml).
 
 * **[Average precision](glossario/average-precision.md) (AP)** é a métrica principal. Um
   detector que ordena as contas ao acaso tem AP igual à taxa de fraude (~0,019 no cenário
-  base e 0,006 no `realista`), então 0,5 já é muito melhor que o acaso.
+  base e 0,006 no intermediário), então 0,5 já é muito melhor que o acaso.
 * **[ROC-AUC](glossario/roc-auc.md)** fica acima de 0,96 em quase todas as combinações e
   quase não diferencia nada. Com fraudes raras, ela é otimista: há contas normais demais
   para "empurrar" para baixo do ranking.
@@ -80,7 +80,7 @@ seção 12: com sementes de sobra, diferenças irrelevantes viram "significativa
 **Sobre o terceiro detector.** Um [LOF](glossario/lof.md) também foi avaliado nos mesmos
 estudos (todas as seções abaixo continuam comparando só Isolation Forest e DBSCAN, que
 sustentam as conclusões). Ele só alcança os outros dois nos cenários
-mais difíceis, com o `completo`: AP 0,51 no `realista` e 0,47 no `repasse_lento`, empatado
+mais difíceis, com o `completo`: AP 0,51 no intermediário e 0,47 no `repasse_lento`, empatado
 com o DBSCAN. No cenário base, seu melhor é AP 0,51 com `tabular`, e ele cai para 0,06–0,08
 nos conjuntos de grafo. Os números completos e a hipótese para o desempenho fraco estão em
 [modelos.md](modelos.md#4-local-outlier-factor--lof-não-supervisionado).
@@ -103,14 +103,18 @@ O gerador embute sinais "fáceis" por construção (ver "Limitações conhecidas
 | `sem_atalhos`   | os dois atalhos desligados                                      | 1,9%   |
 | `sem_valor`     | (a partir do sem_atalhos) golpes do tamanho de um Pix comum, e não ~4,5x | 1,9% |
 | `com_inativos`  | (a partir do sem_atalhos) + 30% das pessoas quase não usam Pix  | 1,9%   |
-| `realista`      | + fraudes 3x mais raras                                         | 0,6%   |
+| intermediário (`realista`) | + fraudes 3x mais raras                                         | 0,6%   |
 | `repasse_lento` | + laranjas esperam ~6 h de atividade (e não ~30 min) antes de repassar | 0,6% |
-| `negativos_dificeis` | (a partir do `realista`) + contas legítimas parecidas com fraude: comércios que pagam salário e fornecedor, vaquinhas, quem repassa o salário em poucas horas | 0,6% |
-| `quadrilhas_realistas` | (a partir do `realista`) + quadrilhas que se escondem melhor: metade das laranjas com histórico legítimo, quatro formas de lavagem, coletora que saca para corretora | 0,7% |
-| `calibrado` | tudo junto, com os números do Banco Central (valores, fração de Pix para empresas) e 10 mil pessoas em vez de 2 mil | 0,15% |
+| `negativos_dificeis` | (a partir do intermediário) + contas legítimas parecidas com fraude: comércios que pagam salário e fornecedor, vaquinhas, quem repassa o salário em poucas horas | 0,6% |
+| `quadrilhas_realistas` | (a partir do intermediário) + quadrilhas que se escondem melhor: metade das laranjas com histórico legítimo, quatro formas de lavagem, coletora que saca para corretora | 0,7% |
+| realista (BCB) (`calibrado`) | tudo junto, com os números do Banco Central (valores, fração de Pix para empresas) e 10 mil pessoas em vez de 2 mil | 0,15% |
 
 Os três últimos são os **cenários de realismo**: cada um liga uma parte do que o gerador
-ainda simplificava, e o `calibrado` é o mais próximo do Pix real. Eles são discutidos no
+ainda simplificava, e o realista (BCB) é o mais próximo do Pix real.
+
+Até 17/12/2026, o intermediário se chamava "realista" e o realista (BCB), "calibrado". Só o nome
+mostrado mudou: as chaves em `configs/cenarios.yaml`, os arquivos e as colunas dos resultados
+continuam com `realista` e `calibrado`. Eles são discutidos no
 item 2.7.
 
 Com os golpes no horário comercial, os repasses também seguem o perfil horário: o atraso
@@ -120,7 +124,7 @@ de cada repasse é contado num "relógio de atividade", que anda devagar de madr
 
 **2.1. O desempenho do tabular desaba quando os atalhos somem.** Com o DBSCAN, a AP do
 tabular cai de 0,76 (`base`) para 0,46 sem o horário, 0,59 sem a idade, 0,24 sem os dois,
-0,15 com pessoas inativas e 0,11 no `realista`. Os atributos de grafo quase não mudam
+0,15 com pessoas inativas e 0,11 no intermediário. Os atributos de grafo quase não mudam
 nos quatro primeiros cenários (0,43 a 0,44). Em `sem_idade` eles são **idênticos** aos
 do `base`, porque só a idade das contas muda e os Pix são os mesmos.
 
@@ -137,22 +141,22 @@ Todas as diferenças são significativas (p de Holm < 0,001):
 | `sem_atalhos`   | +0,27 (grafo 100/100)     | +0,19 (grafo 100/100)      |
 | `sem_valor`     | +0,23 (grafo 100/100)     | +0,26 (grafo 100/100)      |
 | `com_inativos`  | +0,20 (grafo 100/100)     | +0,18 (grafo 100/100)      |
-| `realista`      | +0,14 (grafo 100/100)     | +0,11 (grafo 93/100)       |
+| intermediário      | +0,14 (grafo 100/100)     | +0,11 (grafo 93/100)       |
 | `repasse_lento` | +0,15 (grafo 100/100)     | +0,12 (grafo 95/100)       |
 | `negativos_dificeis` | +0,04 (grafo 98/100) | +0,01 (grafo 71/100)       |
 | `quadrilhas_realistas` | +0,12 (grafo 100/100) | +0,11 (grafo 95/100)     |
-| `calibrado`     | −0,05 (tabular 97/100)    | −0,06 (tabular 100/100)    |
+| realista (BCB)     | −0,05 (tabular 97/100)    | −0,06 (tabular 100/100)    |
 
 Com o DBSCAN, a idade da conta sozinha já basta para o tabular vencer, e sem o horário o
 tabular fica só um pouco à frente (−0,03). Com os dois atalhos desligados, o grafo vence
 com os dois detectores em todos os cenários seguintes **até o `quadrilhas_realistas`**; no
-`calibrado`, a vantagem se inverte (item 2.7).
+realista (BCB), a vantagem se inverte (item 2.7).
 
 **O que mudou de 10 para 100 sementes (dezembro de 2026).** Nenhuma conclusão mudou; as
 médias mudaram no máximo 0,045 (0,04 no Isolation Forest e no DBSCAN). Três detalhes ficaram mais precisos: no `base`, a pequena
 vantagem do tabular com Isolation Forest (−0,03) passou a ser significativa; no
 `sem_horario` com DBSCAN, o que era empate virou uma vantagem pequena do tabular (−0,03,
-antes −0,02 n.s.); e no `realista` e no `repasse_lento` com DBSCAN, o grafo vence em 93 e
+antes −0,02 n.s.); e no intermediário e no `repasse_lento` com DBSCAN, o grafo vence em 93 e
 95 das 100 sementes, e não em todas, como as 10 sementes sugeriam.
 
 **2.3. O valor inflado dos golpes não explica a vantagem do grafo.** No `sem_valor`, os
@@ -162,17 +166,17 @@ o do [PageRank](glossario/pagerank.md) (ponderado pelo valor) de 0,73 para 0,14 
 e o `completo` com DBSCAN fica igual (0,61 → 0,62).
 
 **2.4. Juntar tudo é o mais robusto.** Nos oito primeiros cenários, o `completo` com DBSCAN
-tem a maior AP em cinco. As exceções são `com_inativos` (5º lugar) e `realista` (2º lugar), em que o
+tem a maior AP em cinco. As exceções são `com_inativos` (5º lugar) e intermediário (2º lugar), em que o
 `temporal` com Isolation Forest vence, e `repasse_lento`, em que empata com o `completo` no
 LOF (0,473 contra 0,474). Ele supera o tabular em todos os cenários; no `base`, por só
-+0,01. No `realista`, tem AP 0,52 [0,51; 0,53], cerca de 85 vezes o
++0,01. No intermediário, tem AP 0,52 [0,51; 0,53], cerca de 85 vezes o
 acaso (0,006), e precision@k 0,56: das contas no topo da fila, mais da metade é fraude.
 
 **2.5. Os atributos temporais são fortes, mas dependem do repasse rápido.** O conjunto
 `temporal` ([tempo de permanência](glossario/tempo-de-permanencia.md) do dinheiro e pico
 diário de pagadores) é o mais estável
 nos sete primeiros cenários (Isolation Forest: AP de 0,56 a 0,62) e o melhor sozinho no
-`realista` (0,59). Quando as laranjas esperam ~6 h, cai para 0,41. Mesmo assim, o tempo de
+intermediário (0,59). Quando as laranjas esperam ~6 h, cai para 0,41. Mesmo assim, o tempo de
 permanência continua separando bem (δ = −0,75): 6 h ainda é rápido perto das pessoas
 comuns, que passam dias sem repassar.
 
@@ -186,7 +190,7 @@ intermediação (`betweenness`) deixa de separar os grupos (de −0,34 para ~0).
 cenários novos foram rodados em dezembro de 2026, com 100 sementes cada. AP média
 (Isolation Forest e DBSCAN; o acaso é a taxa de fraude, na última linha):
 
-| Atributos | `realista` | `negativos_dificeis` | `quadrilhas_realistas` | `calibrado` |
+| Atributos | intermediário | `negativos_dificeis` | `quadrilhas_realistas` | realista (BCB) |
 |---|:---:|:---:|:---:|:---:|
 | tabular, DBSCAN | 0,11 | 0,06 | 0,09 | 0,08 |
 | grafo, DBSCAN | 0,22 | 0,07 | 0,21 | 0,02 |
@@ -199,43 +203,43 @@ cenários novos foram rodados em dezembro de 2026, com 100 sementes cada. AP mé
   comércios que pagam salário e as vaquinhas têm a mesma forma de leque que uma coletora ou
   uma laranja. O grafo ainda vence o tabular, mas por quase nada (+0,01 no DBSCAN).
 * **Quadrilhas que se escondem melhor não mudam o quadro.** O `quadrilhas_realistas` fica
-  perto do `realista` em quase tudo (`completo` com DBSCAN: 0,42 contra 0,52), e o grafo
+  perto do intermediário em quase tudo (`completo` com DBSCAN: 0,42 contra 0,52), e o grafo
   segue vencendo o tabular (+0,11 a +0,12, 95 a 100 de 100 sementes).
-* **No `calibrado`, a vantagem do grafo se inverte.** Os atributos de grafo sozinhos
+* **No realista (BCB), a vantagem do grafo se inverte.** Os atributos de grafo sozinhos
   ficam abaixo dos tabulares com os dois detectores (−0,05 e −0,06, tabular vence em 97 e
   100 de 100 sementes) e mal passam do acaso (AP 0,02, contra 0,0015). O `completo` com
   DBSCAN (0,14) ainda é cerca de 95 vezes o acaso, mas o melhor é o `temporal` com
   Isolation Forest (0,29, cerca de 190 vezes o acaso).
-* **Por que, se os atributos de grafo continuam separando as fraudes?** No `calibrado`, o
+* **Por que, se os atributos de grafo continuam separando as fraudes?** No realista (BCB), o
   delta de Cliff do PageRank (0,90), do `oddball_ew` (0,99) e do agrupamento (−0,89) é tão
-  grande quanto no `realista`. A hipótese era que comércios e organizadores de vaquinha
+  grande quanto no intermediário. A hipótese era que comércios e organizadores de vaquinha
   enchiam o topo da fila. Ela foi testada e está **só em parte certa**: ver o item 2.8.
 * **O que isso muda na conclusão:** "os grafos vencem quando os atalhos somem" vale até o
   `quadrilhas_realistas`, mas não no cenário mais próximo do Pix real. Lá, o sinal mais
-  forte é o **tempo** (o dinheiro fica pouco na conta: δ = −0,97 no `calibrado`), e o
+  forte é o **tempo** (o dinheiro fica pouco na conta: δ = −0,97 no realista (BCB)), e o
   grafo ajuda só junto com os outros atributos.
 
-**2.8. O grafo perde no `calibrado` por duas mudanças somadas: as rotinas legítimas o
+**2.8. O grafo perde no realista (BCB) por duas mudanças somadas: as rotinas legítimas o
 derrubam, e os valores do Banco Central fortalecem o tabular.** Nenhuma das duas inverte o
 resultado sozinha. O teste usa 30 sementes, as mesmas 30 primeiras do item 2.7
 ([`investigar_calibrado.py`](../scripts/05_interpretacao/investigar_calibrado.py)).
 
 A [AP](glossario/average-precision.md) cai sozinha quando a fraude fica mais rara. Para
 comparar cenários, a tabela usa a AP que cada fila teria se as fraudes fossem 0,6% das
-contas, como no `realista`. Só esse ajuste leva o grafo no `calibrado` de 0,02 para 0,07: a
+contas, como no intermediário. Só esse ajuste leva o grafo no realista (BCB) de 0,02 para 0,07: a
 raridade explica uma parte da queda, mas não a maior
 ([`calibrado_resumo.csv`](../reports/05_interpretacao/results/calibrado_resumo.csv)).
 
 | Cenário (AP com 0,6% de fraude) | grafo, IF | tabular, IF | grafo, DBSCAN | tabular, DBSCAN |
 |---|:---:|:---:|:---:|:---:|
-| `realista` | 0,21 | 0,05 | 0,22 | 0,10 |
-| `realista` + rotinas legítimas | **0,06** | 0,03 | **0,06** | 0,06 |
-| `realista` + só os salários | 0,06 | 0,03 | 0,07 | 0,06 |
-| `realista` + só os fornecedores | 0,10 | 0,04 | 0,12 | 0,07 |
-| `realista` + valores do BCB | 0,25 | **0,25** | 0,26 | **0,26** |
-| `calibrado` | 0,07 | 0,20 | 0,07 | 0,26 |
-| `calibrado` − rotinas legítimas | 0,25 | 0,28 | 0,28 | 0,36 |
-| `calibrado` − valores do BCB | 0,06 | 0,03 | 0,06 | 0,09 |
+| intermediário | 0,21 | 0,05 | 0,22 | 0,10 |
+| intermediário + rotinas legítimas | **0,06** | 0,03 | **0,06** | 0,06 |
+| intermediário + só os salários | 0,06 | 0,03 | 0,07 | 0,06 |
+| intermediário + só os fornecedores | 0,10 | 0,04 | 0,12 | 0,07 |
+| intermediário + valores do BCB | 0,25 | **0,25** | 0,26 | **0,26** |
+| realista (BCB) | 0,07 | 0,20 | 0,07 | 0,26 |
+| realista (BCB) − rotinas legítimas | 0,25 | 0,28 | 0,28 | 0,36 |
+| realista (BCB) − valores do BCB | 0,06 | 0,03 | 0,06 | 0,09 |
 
 *IF é o Isolation Forest. "Rotinas legítimas" são salários, fornecedores, vaquinhas e
 calendário semanal; "valores do BCB" são os tickets médios, o valor dos golpes e a fração de
@@ -244,11 +248,11 @@ Pix para empresas.*
 ![Qual mudança derruba o grafo](../reports/05_interpretacao/figures/calibrado_mudancas.png)
 
 * **O que derruba o grafo são os salários e, depois, os fornecedores.** Ligar só os salários
-  no `realista` já tira 0,15 (IF) e 0,14 (DBSCAN) de AP do grafo, nas 30 sementes. Vaquinhas
-  e calendário quase não mudam nada (no máximo −0,02). No `calibrado`, tirar só os salários
+  no intermediário já tira 0,15 (IF) e 0,14 (DBSCAN) de AP do grafo, nas 30 sementes. Vaquinhas
+  e calendário quase não mudam nada (no máximo −0,02). No realista (BCB), tirar só os salários
   devolve pouco (+0,06 e +0,05), porque as outras rotinas continuam lá; tirar as quatro
   devolve +0,18 e +0,21.
-* **O que levanta o tabular são os valores.** No `realista`, o golpe médio é ~3 vezes o Pix
+* **O que levanta o tabular são os valores.** No intermediário, o golpe médio é ~3 vezes o Pix
   comum; com os números do BCB, ~9 vezes, e o valor sozinho passa a denunciar a fraude
   (+0,20 no IF e +0,16 no DBSCAN). Com o DBSCAN, a rede 5 vezes maior também ajuda (+0,09).
 * **Desfazer uma mudança só também não resolve tudo.** Sem as rotinas legítimas, o grafo
@@ -257,7 +261,7 @@ Pix para empresas.*
   ([`calibrado_comparacoes.csv`](../reports/05_interpretacao/results/calibrado_comparacoes.csv)).
 * **Comércios enchem o topo da fila, mas isso não explica a inversão.** Entre as legítimas
   à frente da fraude mediana, eles são 62% (IF) e 39% (DBSCAN), contra 5% das contas. Só que
-  no `realista`, onde o grafo vence, já eram 84% e 56%. Os organizadores de vaquinha, a outra
+  no intermediário, onde o grafo vence, já eram 84% e 56%. Os organizadores de vaquinha, a outra
   metade da hipótese, são de 1% a 3%. O que muda é o tamanho da fila: 339 e 391 legítimas à
   frente, contra 24 e 20 numa rede 5 vezes menor
   ([`calibrado_fila.csv`](../reports/05_interpretacao/results/calibrado_fila.csv)).
@@ -268,14 +272,14 @@ Pix para empresas.*
 grafo.** O banco sabe o tipo da conta, então dá para comparar cada uma só com as do mesmo
 tipo. AP sem ajuste de taxa, na ordem IF / DBSCAN:
 
-| Variante | grafo, `realista` | grafo, `calibrado` | tabular, `calibrado` | completo, `calibrado` | temporal, `calibrado` |
+| Variante | grafo, intermediário | grafo, realista (BCB) | tabular, realista (BCB) | completo, realista (BCB) | temporal, realista (BCB) |
 |---|:---:|:---:|:---:|:---:|:---:|
 | original | 0,21 / 0,22 | 0,02 / 0,02 | 0,08 / 0,08 | 0,06 / 0,14 | 0,27 / 0,24 |
 | posição na fila dentro do tipo | 0,48 / 0,37 | 0,05 / 0,03 | 0,11 / 0,10 | 0,30 / 0,22 | **0,44** / 0,42 |
 | atributos padronizados por tipo | 0,66 / 0,63 | 0,06 / 0,04 | 0,10 / 0,11 | 0,34 / 0,16 | 0,37 / 0,36 |
 | só PF | 0,70 / 0,67 | 0,07 / 0,05 | 0,07 / 0,13 | 0,40 / 0,18 | 0,38 / **0,44** |
 
-* No `realista`, o grafo triplica. No `calibrado`, melhora nas 30 sementes, mas segue abaixo
+* No intermediário, o grafo triplica. No realista (BCB), melhora nas 30 sementes, mas segue abaixo
   do tabular; o mais perto que chega é um empate com IF e só PF (+0,004, p de Holm 0,39). Sem
   o efeito dos comércios, quem mais aparece à frente das fraudes com IF são os
   **assalariados**: 39%, sendo 16% das contas.
@@ -299,7 +303,7 @@ O [delta de Cliff](glossario/delta-de-cliff.md) abaixo compara fraudes com assal
 dizer que o atributo não separa os dois, e o sinal diz quem tem o valor maior
 ([`salario_efeitos.csv`](../reports/05_interpretacao/results/salario_efeitos.csv)).
 
-| Atributo, fraude × assalariado no `calibrado` | com salário | sem salário |
+| Atributo, fraude × assalariado no realista (BCB) | com salário | sem salário |
 |---|:---:|:---:|
 | [intermediação](glossario/intermediacao.md) | **−0,24** | **+0,21** |
 | [PageRank](glossario/pagerank.md) | +0,82 | +0,97 |
@@ -315,12 +319,12 @@ dizer que o atributo não separa os dois, e o sinal diz quem tem o valor maior
   desenho da rede: sem a folha, o comércio quase só recebe, e os caminhos terminam nele. Com a
   folha, tudo o que chega ao comércio passa a seguir pelos funcionários.
 * **Ela carrega a maior parte do prejuízo.** Limpar só a intermediação leva a AP do grafo no
-  `calibrado` de 0,018 para 0,034 (Isolation Forest) e 0,036 (DBSCAN), quase o mesmo que limpar
-  os seis atributos (0,037 e 0,034). No `realista` com salários, ela recupera 0,06 dos 0,15
+  realista (BCB) de 0,018 para 0,034 (Isolation Forest) e 0,036 (DBSCAN), quase o mesmo que limpar
+  os seis atributos (0,037 e 0,034). No intermediário com salários, ela recupera 0,06 dos 0,15
   perdidos com IF, e o PageRank, 0,03. Limpar só o agrupamento muda no máximo 0,001
   ([`salario_trocas.csv`](../reports/05_interpretacao/results/salario_trocas.csv)).
 * **Dá para corrigir sem saber o que é salário.** O banco não tem essa etiqueta, mas sabe quem é
-  empresa. Calcular os atributos de grafo **sem os Pix enviados por PJ** leva a AP no `calibrado`
+  empresa. Calcular os atributos de grafo **sem os Pix enviados por PJ** leva a AP no realista (BCB)
   de 0,018 para **0,079** (IF) e **0,086** (DBSCAN), nas 30 sementes. É mais que tirar só os
   salários, porque os pagamentos a fornecedores saem junto
   ([`salario_resumo.csv`](../reports/05_interpretacao/results/salario_resumo.csv)).
@@ -329,7 +333,7 @@ dizer que o atributo não separa os dois, e o sinal diz quem tem o valor maior
 
 **2.10. O ganho de ordenar a fila dentro de cada tipo de conta só existe se a fraude quase não
 usar empresas.** Com 25% das contas abertas para a fraude em nome de empresa, sobra parte dele;
-com 50%, some; com 100%, vira perda. O teste usa o `calibrado` em **30 sementes novas** (101 a
+com 50%, some; com 100%, vira perda. O teste usa o realista (BCB) em **30 sementes novas** (101 a
 130), para não medir a variante nas redes em que ela foi escolhida
 ([`avaliar_fraude_pj.py`](../scripts/05_interpretacao/avaliar_fraude_pj.py)).
 
@@ -367,7 +371,7 @@ A fila original não usa o tipo da conta, por isso não muda com a fração de P
   ([`fraude_pj_conjuntos.csv`](../reports/05_interpretacao/results/fraude_pj_conjuntos.csv)). Isso
   corrige a conclusão do item 2.8, que só tinha testado a fila.
 
-**2.11. Com a taxa real de golpes (dezembro de 2026).** O cenário `pix_real` leva o `calibrado` até 4,7 golpes a cada
+**2.11. Com a taxa real de golpes (dezembro de 2026).** O cenário `pix_real` leva o realista (BCB) até 4,7 golpes a cada
 100 mil Pix, perto dos ~5 do Banco Central. Com DBSCAN, o tabular cai para 0,7 fraude entre as 50 contas mais
 suspeitas, e o grafo com tempo (`completo_tempo`) acha **12,4 de ~15** (AP 0,22, cerca de 1.400 vezes o acaso, 10 redes).
 O Isolation Forest não acha nenhuma. Os números são os mesmos no Windows e no Ubuntu
@@ -404,7 +408,7 @@ estatísticas abertas do Pix [`data/bcb/`](../data/README.md):
 Duas leituras importam para o resto do relatório:
 
 * a taxa de fraude do gerador é ~110 vezes a real (de propósito, para haver exemplos); o
-  cenário `realista` reduz isso só 3 vezes, então **todas as métricas aqui são otimistas**;
+  cenário intermediário reduz isso só 3 vezes, então **todas as métricas aqui são otimistas**;
 * o gerador **não exagera** o valor dos golpes: se algo, subestima. O cenário `sem_valor`
   já tinha mostrado que a vantagem do grafo não depende desse valor.
 
@@ -465,7 +469,7 @@ No cenário `sem_atalhos` (43 contas fraudulentas e ~R$ 70 mil roubados por seme
 * mesmo o oráculo não retém 100% com saque em 1 h: as laranjas repassam em ~30 minutos,
   antes do primeiro corte. O que o bloqueio salva, em boa parte, são os **golpes
   seguintes** que chegariam à mesma conta;
-* no `realista` tudo piora, e os atributos temporais passam à frente: o melhor detecta 65%
+* no intermediário tudo piora, e os atributos temporais passam à frente: o melhor detecta 65%
   em 72 h (temporal, Isolation Forest) e o melhor retém 59% do dinheiro (temporal,
   DBSCAN), contra 93% e 82% do `completo` no `sem_atalhos`;
 * com 3 sementes, essas diferenças são descritivas: o menor p possível no teste pareado é
@@ -473,7 +477,7 @@ No cenário `sem_atalhos` (43 contas fraudulentas e ~R$ 70 mil roubados por seme
 
 ### 5.1. Olhar de hora em hora e contar rajadas dobra o dinheiro retido; os vizinhos suspeitos, não
 
-**No `calibrado`, com DBSCAN, o dinheiro retido vai de 41% para 84%** quando a fila é refeita a cada
+**No realista (BCB), com DBSCAN, o dinheiro retido vai de 41% para 84%** quando a fila é refeita a cada
 hora, em vez de a cada 6 h, e os atributos temporais ganham rajadas de 1 hora. A equipe quase não
 trabalha mais: 30 contas diferentes revisadas, contra 26
 ([`avaliar_janelas_de_1h.py`](../scripts/04_avaliacao/avaliar_janelas_de_1h.py)). Foram testados dois
@@ -488,7 +492,7 @@ acréscimos ([`pixfraud.bursts`](../src/pixfraud/bursts.py)):
 de fraudes do mês
 ([`janelas_1h_online_resumo.csv`](../reports/04_avaliacao/results/janelas_1h_online_resumo.csv)):
 
-| Dinheiro retido, DBSCAN | `realista`: original | + hora | + grupo | `calibrado`: original | + hora | + grupo |
+| Dinheiro retido, DBSCAN | intermediário: original | + hora | + grupo | realista (BCB): original | + hora | + grupo |
 |---|:---:|:---:|:---:|:---:|:---:|:---:|
 | cortes de 6 h | 55% | 64% | 61% | 41% | 72% | 26% |
 | cortes de 1 h | 75% | **82%** | 76% | 61% | **84%** | 36% |
@@ -501,10 +505,10 @@ de fraudes do mês
   0,008), revisando só 2 a 4 contas diferentes a mais no mês. Quase não acha **mais** fraudes (+0,02 a
   +0,08): acha as mesmas **antes**.
 * **Encurtar a lista na mesma proporção estraga tudo.** As mesmas poucas contas legítimas ficam no
-  topo hora após hora e ocupam as vagas: no `calibrado` com DBSCAN, só 3,5 contas diferentes aparecem
+  topo hora após hora e ocupam as vagas: no realista (BCB) com DBSCAN, só 3,5 contas diferentes aparecem
   no mês inteiro. Na prática, a conta já revisada e liberada deveria sair da lista, e isso não foi
   simulado.
-* **As rajadas ajudam o DBSCAN e atrapalham o Isolation Forest.** No `calibrado`, com cortes de 1 h, o
+* **As rajadas ajudam o DBSCAN e atrapalham o Isolation Forest.** No realista (BCB), com cortes de 1 h, o
   DBSCAN ganha +0,22 de dinheiro retido (p de Holm 0,03) e o Isolation Forest perde 0,29. A
   explicação provável é o comércio, que recebe de muita gente nova em 1 hora: no Isolation Forest,
   esses valores altos viram o principal sinal de estranheza.
@@ -512,7 +516,7 @@ de fraudes do mês
 **Com o mês inteiro** (30 sementes, AP;
 [`janelas_1h_resumo.csv`](../reports/04_avaliacao/results/janelas_1h_resumo.csv)):
 
-| Fila, conjunto e detector | `realista`: original | + hora | + grupo | `calibrado`: original | + hora | + grupo |
+| Fila, conjunto e detector | intermediário: original | + hora | + grupo | realista (BCB): original | + hora | + grupo |
 |---|:---:|:---:|:---:|:---:|:---:|:---:|
 | normal, temporal, DBSCAN | 0,50 | **0,60** | 0,54 | 0,24 | **0,31** | 0,17 |
 | normal, temporal, IF | **0,59** | 0,37 | 0,25 | **0,27** | 0,10 | 0,09 |
@@ -521,16 +525,16 @@ de fraudes do mês
 | por tipo de conta, completo, IF | 0,57 | **0,74** | 0,57 | 0,30 | **0,53** | 0,34 |
 
 * **As rajadas melhoram 6 das 8 filas normais**, todas menos o `temporal` com Isolation Forest, e
-  trocam quem é achado: no `calibrado` com DBSCAN, o `temporal` passa de 0% para 78% das coletoras e
+  trocam quem é achado: no realista (BCB) com DBSCAN, o `temporal` passa de 0% para 78% das coletoras e
   de 2% para 59% dos intermediários, mas deixa de achar as laranjas (24% para 0%)
   ([`janelas_1h_papeis.csv`](../reports/04_avaliacao/results/janelas_1h_papeis.csv)).
 * **O atributo de grupo não funcionou.** Na fila normal, só melhora o `temporal` com DBSCAN no
-  `realista` (+0,04); no `calibrado`, piora o `temporal` nos dois detectores (−0,08 e −0,18). Ele depende da primeira passada: quando os
+  intermediário (+0,04); no realista (BCB), piora o `temporal` nos dois detectores (−0,08 e −0,18). Ele depende da primeira passada: quando os
   mais suspeitos são comércios e assalariados, os vizinhos deles herdam a suspeita. H8 mostrou que a
   forma é marca do grupo, mas achar o grupo exige uma primeira fila melhor, ou contas já contestadas
   (seção 6).
 * **Com a fila por tipo de conta**, `completo` + hora com Isolation Forest chega a 0,53 no
-  `calibrado`, entre as maiores APs sem rótulo da pesquisa nesse cenário. Vale a ressalva da seção
+  realista (BCB), entre as maiores APs sem rótulo da pesquisa nesse cenário. Vale a ressalva da seção
   2.10: aqui nenhuma fraude é empresa.
 
 ## 6. Culpa por associação: usar as contestações que já existem
@@ -545,12 +549,12 @@ demais? Avaliação **só nas contas ainda desconhecidas**, 10 sementes
 |---|:---:|:---:|:---:|:---:|
 | `sem_atalhos` | 10% | 0,45 | 0,61 | 0,63 |
 | `sem_atalhos` | 25% | 0,62 | 0,57 | **0,83** |
-| `realista` | 10% | 0,55 | 0,48 | **0,70** |
-| `realista` | 25% | 0,70 | 0,46 | **0,95** |
+| intermediário | 10% | 0,55 | 0,48 | **0,70** |
+| intermediário | 25% | 0,70 | 0,46 | **0,95** |
 
 A combinação (média dos percentis dos dois escores) vence o detector sozinho em três dos quatro
 casos (no `sem_atalhos` com 10%, +0,02 é empate, p de Holm 0,39), e com folga quando um quarto das fraudes já é conhecido: +0,26 no `sem_atalhos`
-(9 de 10 sementes) e +0,49 no `realista` (10 de 10, p de Holm 0,006). Normalizar a
+(9 de 10 sementes) e +0,49 no intermediário (10 de 10, p de Holm 0,006). Normalizar a
 propagação pelo PageRank comum (`propagacao_relativa`) não ajudou.
 
 Isso sugere um uso prático: as contestações que o banco já recebe podem alimentar a busca
@@ -566,16 +570,16 @@ Tirando um atributo de cada vez do conjunto `completo`
 * os que mais fazem falta: **tempo de permanência** (queda de até 0,11 de AP),
   **k-núcleo** (0,09) e **OddBall de valor** (0,09);
 * o **PageRank atrapalha o DBSCAN**: tirá-lo **melhora** a AP em 0,09 (`sem_atalhos`) e
-  0,15 (`realista`). Ponderado pelo valor, ele tem cauda muito pesada e distorce as
+  0,15 (intermediário). Ponderado pelo valor, ele tem cauda muito pesada e distorce as
   distâncias. Vale testar um conjunto `completo` sem ele;
 * o grau de entrada atrapalha o Isolation Forest (melhora de 0,06 a 0,09 ao sair).
 
 **Teto supervisionado.** Um [Random Forest](glossario/random-forest.md) treinado com os
 rótulos ([validação cruzada](glossario/validacao-cruzada.md) de 5 partes) chega a AP 1,00
-no `sem_atalhos` e 0,99 no `realista` com o conjunto `completo`,
+no `sem_atalhos` e 0,99 no intermediário com o conjunto `completo`,
 contra 0,62 e 0,53 do melhor detector não supervisionado. A distância mostra quanto se
 perde por não ter rótulos, e explica por que a seção 6 melhora tanto com poucos rótulos.
-Mesmo supervisionado, o grafo supera o tabular (0,78 contra 0,66 no `realista`).
+Mesmo supervisionado, o grafo supera o tabular (0,78 contra 0,66 no intermediário).
 
 ### 7.1. Decidir conta por conta, com a taxa de alarmes falsos controlada
 
@@ -592,7 +596,7 @@ cenário, cada um calibrado com os 5 meses antes dele. O Random Forest aprende c
 ainda mais antigos; os outros modelos não usam rótulo. Com $q$ = 10%
 ([`conformal_resumo.csv`](../reports/04_avaliacao/results/conformal_resumo.csv)):
 
-| Modelo e atributos | Calibração | `realista`: alarmes falsos | fraudes achadas | `calibrado`: alarmes falsos | fraudes achadas |
+| Modelo e atributos | Calibração | intermediário: alarmes falsos | fraudes achadas | realista (BCB): alarmes falsos | fraudes achadas |
 |---|---|:---:|:---:|:---:|:---:|
 | Random Forest, `completo` | só legítimas | 11% | **99%** | 9% | **98%** |
 | Random Forest, `temporal` | só legítimas | 10% | 83% | 7% | 63% |
@@ -603,15 +607,15 @@ ainda mais antigos; os outros modelos não usam rótulo. Com $q$ = 10%
 | PCA, `completo` | só legítimas | 0% | 0% | 0% | 0% |
 | PCA, `completo` | só legítimas, PF com PF e PJ com PJ | 7% | 39% | 8% | 19% |
 
-*Cada mês tem ~13 fraudes em ~2100 contas no `realista` e ~15 em ~10500 no `calibrado`. Num mês sem
+*Cada mês tem ~13 fraudes em ~2100 contas no intermediário e ~15 em ~10500 no realista (BCB). Num mês sem
 nenhuma conta marcada, os alarmes falsos contam como 0%.*
 
 ![Decisão conformal](../reports/04_avaliacao/figures/conformal.png)
 
 * **A garantia se confirma.** Em nenhuma combinação com calibração limpa o IC 95% dos alarmes falsos
   fica todo acima do $q$ pedido (5%, 10% ou 20%). É uma garantia na **média** dos meses: num mês
-  isolado, a fração varia (desvio de ~11 pontos no Random Forest do `realista`, com $q$ = 10%).
-* **Sem rótulo, o detector quase não marca ninguém no `calibrado`.** Com poucas fraudes em muitas
+  isolado, a fração varia (desvio de ~11 pontos no Random Forest do intermediário, com $q$ = 10%).
+* **Sem rótulo, o detector quase não marca ninguém no realista (BCB).** Com poucas fraudes em muitas
   contas, uma conta só é marcada se quase nenhuma legítima da calibração for mais estranha que ela.
   Sempre há comércios e assalariados mais estranhos. Comparar cada conta só com as do mesmo tipo
   ajuda muito, com a ressalva da seção 2.10: aqui nenhuma fraude é empresa.
@@ -656,7 +660,7 @@ uma janela estão envolvidas em lavagem
 * **Com 4 janelas, o teste pareado não pode dar significativo**: o menor p possível é 0,125. As janelas
   de 1 dia, abaixo, resolvem isso
   ([`amlworld_pix_moedas_comparacoes.csv`](../reports/amlworld/results/amlworld_pix_moedas_comparacoes.csv)).
-* **O conjunto temporal, o melhor no nosso `calibrado`, é o pior aqui.** Combina com o que os testes por
+* **O conjunto temporal, o melhor no nosso realista (BCB), é o pior aqui.** Combina com o que os testes por
   padrão mostram abaixo: nesta lavagem, o dinheiro não sai depressa.
 * **Por tipologia**, o `grafo` com DBSCAN acha 40% das contas de padrão aleatório, 35% dos ciclos e dos
   leques de saída e 33% do espalha-e-junta. Bipartido (13%) e pilha (11%) quase escapam
@@ -729,7 +733,7 @@ nem atributos, só a estrutura ([`avaliar_fraudar.py`](../scripts/04_avaliacao/a
 sementes). Cada conta recebe a densidade do bloco em que está; blocos com mais de 5% das
 contas não pontuam, porque no Pix o primeiro "bloco" é quase a rede legítima inteira.
 
-| AP média | `base` | `sem_atalhos` | `com_inativos` | `realista` |
+| AP média | `base` | `sem_atalhos` | `com_inativos` | intermediário |
 |---|:---:|:---:|:---:|:---:|
 | FRAUDAR | 0,55 | 0,54 | 0,15 | 0,04 |
 | completo, DBSCAN | 0,78 | 0,63 | 0,42 | 0,50 |
@@ -741,9 +745,9 @@ contas não pontuam, porque no Pix o primeiro "bloco" é quase a rede legítima 
   (vence em 9 de 10 sementes, p de Holm 0,008). Estrutura densa e atributos erram em
   contas diferentes.
 * **Quebra quando a rede legítima se parte**: com 30% de pessoas quase inativas
-  (`com_inativos`, `realista`), sobram muitos círculos de contatos pequenos e densos, que
+  (`com_inativos`, intermediário), sobram muitos círculos de contatos pequenos e densos, que
   competem com as quadrilhas. O FRAUDAR ainda cobre ~60% das fraudes, mas diluídas entre
-  ~170 a 195 contas marcadas (contra ~35 no `base`). No `realista`, com só 2 quadrilhas, a
+  ~170 a 195 contas marcadas (contra ~35 no `base`). No intermediário, com só 2 quadrilhas, a
   combinação chega a piorar o DBSCAN (−0,15).
 
 ## 10. Redes neurais para grafos (GNN)
@@ -760,7 +764,7 @@ Avaliação decidida na [reunião de 24/09](reunioes/2026-09-24.md)
 diferentes: a GNN acha fraude **sem** gabarito (não supervisionada)? E, **com** gabarito,
 aprende algo que os atributos feitos à mão não dão?
 
-| AP média (10 sementes) | `sem_atalhos` | `realista` |
+| AP média (10 sementes) | `sem_atalhos` | intermediário |
 |---|:---:|:---:|
 | *não supervisionados* | | |
 | completo, DBSCAN | 0,63 | 0,50 |
@@ -772,19 +776,19 @@ aprende algo que os atributos feitos à mão não dão?
 | Random Forest, completo | 1,00 | 0,99 |
 | GraphSAGE, completo | 1,00 | 0,98 |
 
-Ao acaso, a AP seria ~0,019 no `sem_atalhos` e ~0,006 no `realista`.
+Ao acaso, a AP seria ~0,019 no `sem_atalhos` e ~0,006 no intermediário.
 
 * **Sem rótulos, a GNN não ajuda (ainda).** O autoencoder DOMINANT fica abaixo do DBSCAN em
   19 das 20 combinações de cenário e semente: −0,28 de AP no `sem_atalhos` e −0,25 no
-  `realista` (p de Holm 0,008 nos dois). Reconstruir a rede inteira não isola uma quadrilha
+  intermediário (p de Holm 0,008 nos dois). Reconstruir a rede inteira não isola uma quadrilha
   pequena: o erro de reconstrução é dominado por contas normais atípicas.
 * **Com rótulos, a GNN aprende sozinha o que os atributos de grafo capturam.** Vendo só os
-  atributos tabulares, a GraphSAGE chega a 0,88 no `realista`, contra 0,65 do Random
+  atributos tabulares, a GraphSAGE chega a 0,88 no intermediário, contra 0,65 do Random
   Forest com os mesmos atributos (+0,24, vence nas 10 sementes, p de Holm 0,008). Fica
   perto do teto com todos os atributos feitos à mão (0,99), sem que nenhum deles tenha sido
   calculado, mas ainda abaixo dele (−0,11, 10 de 10 sementes).
 * Com todos os atributos, os dois tetos saturam (0,98 a 1,00) e empatam (p de Holm 0,72 no
-  `realista`): não há espaço para a GNN mostrar ganho.
+  intermediário): não há espaço para a GNN mostrar ganho.
 
 **O que mudou de 5 para 10 sementes (dezembro de 2026).** As médias mudaram no máximo 0,05
 (DOMINANT completo no `sem_atalhos`, 0,30 → 0,35) e nenhuma conclusão mudou. Com 5
@@ -795,13 +799,13 @@ podia ser "significativa"; com 10, as vitórias de 10 em 10 dão p = 0,008.
 [`avaliar_modelos.py`](../scripts/03_modelos/avaliar_modelos.py) compara todos os modelos
 nas mesmas contas, com DOMINANT e GraphSAGE incluídos desde 12/10/2026 (10 sementes,
 [`modelos_resumo.csv`](../reports/03_modelos/results/modelos_resumo.csv)). O quadro é o
-mesmo: no `realista`, GraphSAGE 0,87, DOMINANT 0,26 e DBSCAN 0,49; no `calibrado`, o
+mesmo: no intermediário, GraphSAGE 0,87, DOMINANT 0,26 e DBSCAN 0,49; no realista (BCB), o
 DOMINANT (0,14) empata com o DBSCAN (0,13), e os dois ficam muito abaixo dos supervisionados.
 
 **O que mudou com a grade de dezembro de 2026.** Com a mesma busca de hiperparâmetros para todos e os
-supervisionados testados numa rede que não viram, a GraphSAGE fica em 0,98 no `realista` e 0,97 no `calibrado`, empatada com
+supervisionados testados numa rede que não viram, a GraphSAGE fica em 0,98 no intermediário e 0,97 no realista (BCB), empatada com
 o Random Forest (10 redes). A distância para os modelos sem rótulos encolheu: com os atributos em percentil dentro do tipo
-de conta, o LOF chega a 0,99 no `realista` e o PCA a 0,83 no `calibrado`. O DOMINANT continua atrás (0,34 e 0,14)
+de conta, o LOF chega a 0,99 no intermediário e o PCA a 0,83 no realista (BCB). O DOMINANT continua atrás (0,34 e 0,14)
 ([rodadas nos três ambientes](rodadas-nos-tres-ambientes.md)).
 
 ## 11. GNN com poucos rótulos: a vantagem da GraphSAGE não sobrevive
@@ -815,7 +819,7 @@ elas e a AP é medida **só nas contas restantes**
 [`gnn.sage_known_fraud_scores`](../src/pixfraud/gnn.py) e
 [`experiment.known_fraud_scores`](../src/pixfraud/experiment.py)).
 
-| AP média (10 sementes) | `sem_atalhos` 10% | `sem_atalhos` 25% | `realista` 10% | `realista` 25% |
+| AP média (10 sementes) | `sem_atalhos` 10% | `sem_atalhos` 25% | intermediário 10% | intermediário 25% |
 |---|:---:|:---:|:---:|:---:|
 | completo, DBSCAN (sem rótulos) | 0,61 | 0,56 | 0,48 | 0,46 |
 | propagação + DBSCAN (seção 6) | 0,63 | 0,83 | **0,70** | 0,95 |
@@ -834,7 +838,7 @@ elas e a AP é medida **só nas contas restantes**
   a GraphSAGE mistura os atributos dos vizinhos, e as "fraudes não descobertas" rotuladas
   como normais contaminam essa mistura.
 * **O método simples de grafo é o mais robusto sem atributos supervisionados**: a
-  propagação de risco + DBSCAN supera a GraphSAGE completa no `realista` (0,70 contra 0,55
+  propagação de risco + DBSCAN supera a GraphSAGE completa no intermediário (0,70 contra 0,55
   com 10%; 0,95 contra 0,65 com 25%).
 * A GraphSAGE completa ainda bate o DBSCAN sem rótulos (+0,31 no `sem_atalhos` com 25%,
   10 de 10 sementes): qualquer rótulo ajuda, mas não a coloca no topo.
@@ -931,8 +935,8 @@ modelos com o mesmo nº de vértices e arestas:
   do BA) e um agrupamento 6 vezes maior, que vem dos círculos de contatos. É uma mistura de
   cauda pesada nos recebimentos com comunidades, como em Watts–Strogatz.
 * **Componente gigante:** a fraca tem todas as contas em todos os cenários. A **forte** (dá
-  para ir e voltar seguindo o dinheiro) tem 95% no `base` e 85% no `realista`: quem só
-  recebe fica fora: os 100 comércios e, no `realista`, ~230 pessoas (quase metade delas não
+  para ir e voltar seguindo o dinheiro) tem 95% no `base` e 85% no intermediário: quem só
+  recebe fica fora: os 100 comércios e, no intermediário, ~230 pessoas (quase metade delas não
   fez nenhum Pix no mês, só recebeu; as outras não têm caminho de volta até elas a partir
   do núcleo da rede). As contas
   de fraude ficam dentro, por causa dos Pix de camuflagem.
@@ -943,7 +947,7 @@ probabilidade proporcional ao valor):
 * Os passeios **terminam** nos comércios (91 a 100%): eles nunca pagam ninguém, então são
   sorvedouros. Nenhum termina numa coletora, que também faz Pix de camuflagem.
 * No caminho, **20 a 30% dos passeios passam por alguma coletora** (0,21 no `base`, 0,28 no
-  `realista`, 0,30 no `coletor_ativo`), sendo que há só 2 a 6 coletoras entre ~2100
+  intermediário, 0,30 no `coletor_ativo`), sendo que há só 2 a 6 coletoras entre ~2100
   contas. Por conta, um intermediário ou uma coletora recebe ~40 vezes mais visitas que uma
   pessoa comum (notebook 06). É a mesma intuição da culpa por associação (seção 6), agora
   partindo das vítimas e sem nenhum rótulo de fraude.
@@ -951,14 +955,14 @@ probabilidade proporcional ao valor):
 **Cosseno × Jaccard.** Para cada laranja, a fração de fraudes entre as 5 contas mais
 parecidas com ela:
 
-| | `base` | `realista` | `coletor_ativo` |
+| | `base` | intermediário | `coletor_ativo` |
 |---|:---:|:---:|:---:|
 | Jaccard (só **quem** recebe) | 0,59 | 0,50 | 0,48 |
 | **cosseno** (quem recebe **e quanto**) | **0,61** | **0,63** | **0,60** |
 
 A similaridade de cosseno é o cosseno do ângulo entre os vetores de valores pagos por cada
 conta. Ela acha mais "irmãs" fraudulentas, sobretudo nos cenários difíceis (+0,13 no
-`realista`): as laranjas repassam quase tudo para o mesmo destino, e os Pix de camuflagem,
+intermediário): as laranjas repassam quase tudo para o mesmo destino, e os Pix de camuflagem,
 de valor pequeno, pesam pouco no ângulo, mas contam inteiros no Jaccard.
 
 **A coletora que esvazia o dinheiro** (`collector_payouts = 20`, cenário `coletor_ativo`;
@@ -1001,7 +1005,7 @@ No gerador padrão a coletora só recebe. Com o parâmetro, ela repassa ~90% do 
 1. No dataset sintético, **a vantagem aparente dos atributos tabulares vinha de sinais que
    o próprio gerador embute**. Sem esses atalhos, o grafo vence o tabular nos dois detectores
    e a combinação de todos os grupos é a mais robusta. **Exceção importante:** no
-   `calibrado`, o cenário mais próximo do Pix real, o grafo sozinho perde para o tabular, e
+   realista (BCB), o cenário mais próximo do Pix real, o grafo sozinho perde para o tabular, e
    só os atributos temporais se sustentam (seção 2.7). A causa são duas mudanças somadas: os
    salários e fornecedores confundem o grafo, e os valores reais dos golpes fortalecem o
    tabular (seção 2.8). O salário confunde a intermediação (2.9). Sem os Pix enviados por
@@ -1013,9 +1017,9 @@ No gerador padrão a coletora só recebe. Com o parâmetro, ela repassa ~90% do 
 3. **Detectar não basta: é preciso detectar rápido.** Com atributos temporais, a conta é
    sinalizada ~3 h depois do golpe, contra quase um dia com os tabulares; isso muda o
    quanto do dinheiro ficaria retido. Refazer a fila de hora em hora e contar rajadas de
-   pagadores novos leva o dinheiro retido no `calibrado` de 41% para 84% com DBSCAN (seção 5.1).
+   pagadores novos leva o dinheiro retido no realista (BCB) de 41% para 84% com DBSCAN (seção 5.1).
 4. **A promessa "no máximo 10% de alarmes falsos" pode ser cumprida** com a detecção conformal. Com
-   fraudes passadas para treinar, ela ainda acha 98% das fraudes do `calibrado`; sem rótulo, de 0% a
+   fraudes passadas para treinar, ela ainda acha 98% das fraudes do realista (BCB); sem rótulo, de 0% a
    19%. Fraudes antigas não descobertas são o ponto fraco (seção 7.1).
 5. **Poucos rótulos rendem muito**: com 25% das fraudes conhecidas, combinar a propagação
    de risco com o detector leva a AP de 0,46 para 0,95 no cenário mais difícil.
@@ -1026,11 +1030,11 @@ No gerador padrão a coletora só recebe. Com o parâmetro, ela repassa ~90% do 
    com o detector soma até +0,19 de AP, enquanto a rede legítima não se partir em círculos
    pequenos e densos (seção 9).
 8. **Uma GNN supervisionada aprende a estrutura sozinha**: com só os atributos tabulares,
-   chega a 0,88 de AP no `realista`, contra 0,65 do Random Forest (seção 10, 10 sementes). Sem rótulos,
+   chega a 0,88 de AP no intermediário, contra 0,65 do Random Forest (seção 10, 10 sementes). Sem rótulos,
    o autoencoder de grafo ainda não compete com os detectores.
 9. **Mas a vantagem da GNN depende de muitos rótulos**: com só 10% ou 25% das fraudes
    conhecidas, a GraphSAGE fica abaixo do Random Forest com todos os atributos e da
-   propagação de risco (seção 11). No cenário realista do Pix, o método simples de grafo
+   propagação de risco (seção 11). No cenário intermediário, o método simples de grafo
    ainda é o melhor.
 10. **10 sementes bastavam para as conclusões**: com 1000, nenhuma muda de sentido, e o IC
    só encolhe como $1/\sqrt n$. Diferenças pequenas (~0,02 de AP) pedem ~70 a 100 sementes
@@ -1064,7 +1068,7 @@ No gerador padrão a coletora só recebe. Com o parâmetro, ela repassa ~90% do 
    (seção 13).
 9. Coletora ativa: levar a conferência por papel (percentil das coletoras) para um script, e
    decidir se `collector_payouts` passa a valer no gerador padrão.
-10. Calibrado: ~~ver que atributos o salário confunde e pôr contas de fraude PJ no gerador~~,
+10. Realista (BCB): ~~ver que atributos o salário confunde e pôr contas de fraude PJ no gerador~~,
     feito em 13/12/2026 (seções 2.9 e 2.10). Falta confirmar em sementes novas a padronização dos
     atributos por tipo com DBSCAN e dar variedade aos comércios do gerador, que hoje são
     parecidos demais entre si.

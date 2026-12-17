@@ -136,7 +136,7 @@ Cada etapa da pesquisa (ver [fluxo da pesquisa](../docs/fluxo-da-pesquisa.md)) t
 | `salario_atributos.png` | `investigar_salario.py` | o que o salário muda em cada atributo de grafo e a AP com cada rede corrigida |
 | `fraude_pj.png` | `avaliar_fraude_pj.py` | AP de cada forma de separar PF de PJ conforme a fraude usa mais empresas |
 | `falsos_positivos_comercio.png` | `investigar_falsos_positivos.py` | fração das k contas de maior risco que são comércios, por modelo e cenário |
-| `calibrado_fila.png` | `investigar_calibrado.py` | de que grupo são as legítimas à frente da fraude mediana, no `realista` e no `calibrado` |
+| `calibrado_fila.png` | `investigar_calibrado.py` | de que grupo são as legítimas à frente da fraude mediana, no intermediário e no realista (BCB) |
 | `calibrado_mudancas.png` | `investigar_calibrado.py` | AP do grafo e do tabular ao ligar ou desligar cada mudança entre os dois cenários |
 
 ### Ilustrações do README: [`ilustracoes/`](ilustracoes/)
@@ -325,12 +325,12 @@ atributos de grafo: os comércios dominam a fila nos dois cenários (30 sementes
 ![Quem está à frente das fraudes](05_interpretacao/figures/calibrado_fila.png)
 
 **Figura 20** — AP do grafo e do tabular, com a fraude em 0,6% das contas, ao ligar no
-`realista` ou desligar do `calibrado` cada mudança: salários e fornecedores derrubam o grafo,
+intermediário ou desligar do realista (BCB) cada mudança: salários e fornecedores derrubam o grafo,
 e os valores do BCB levantam o tabular (30 sementes, IC 95%).
 *Fonte: `investigar_calibrado.py`.*
 ![Qual mudança derruba o grafo](05_interpretacao/figures/calibrado_mudancas.png)
 
-**Figura 21** — O que o salário faz com cada atributo de grafo no `calibrado` (a intermediação troca
+**Figura 21** — O que o salário faz com cada atributo de grafo no realista (BCB) (a intermediação troca
 de sinal) e a AP com a rede corrigida (30 sementes, IC 95%).
 *Fonte: `investigar_salario.py`.*
 ![O que o salário faz com os atributos de grafo](05_interpretacao/figures/salario_atributos.png)
@@ -341,7 +341,7 @@ legítimas sorteadas e contra legítimas com o mesmo nº de parceiros.
 ![Marca prevista de cada tipologia no AMLworld](amlworld/figures/h8_marcas.png)
 
 **Figura 23** — AP de cada forma de separar pessoa física de empresa, conforme a fração das contas de
-fraude que são empresas de fachada (`calibrado`, 30 sementes novas, IC 95%).
+fraude que são empresas de fachada (realista (BCB), 30 sementes novas, IC 95%).
 *Fonte: `avaliar_fraude_pj.py`.*
 ![Separar PF de PJ quando a fraude usa empresas](05_interpretacao/figures/fraude_pj.png)
 

@@ -38,7 +38,7 @@ Sem entrar em GNN, dá para testar a robustez adversarial com o que já existe:
    se aproximar da distribuição de contas legítimas (ataca o tempo de permanência).
 2. Rodar a mesma bateria de `avaliar_cenarios.py` e `avaliar_atributos.py` nesse cenário e
    comparar a queda de average precision com os cenários atuais (fácil, base, difícil,
-   realista) — um "cenário adversarial" a mais na tabela já existente.
+   intermediário) — um "cenário adversarial" a mais na tabela já existente.
 3. Ver se a queda é maior nos atributos de grafo (estrutura, mais fácil de camuflar) do
    que nos temporais, ou o oposto — isso já seria um resultado publicável por si.
 

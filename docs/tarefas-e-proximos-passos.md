@@ -13,11 +13,11 @@ Todas as rodadas terminaram sem falhas nos três ambientes, e Windows e Ubuntu c
 | Rodada | Windows (PC) | Ubuntu (WSL, PC) | Nuvem |
 | --- | --- | --- | --- |
 | Grade (1.960 execuções) | 15/12 11h39 | 15/12 23h57 | 192/192, 15/12 9h03 |
-| 30 sementes do calibrado | 15/12 21h53 | 16/12 1h46 (540 redes) | não rodou |
+| 30 sementes do realista (BCB) | 15/12 21h53 | 16/12 1h46 (540 redes) | não rodou |
 | pix\_real (90 redes) | 15/12 18h44, 7h03 | 16/12 19h52, 6h49 | não rodou |
 
-- [x] Calibrado, sem rótulos: o melhor é o PCA, com AP 0,83 nos três ambientes.
-- [x] Calibrado, com rótulos: GraphSAGE e Random Forest empatam, com AP de 0,96 a 0,99.
+- [x] Realista (BCB), sem rótulos: o melhor é o PCA, com AP 0,83 nos três ambientes.
+- [x] Realista (BCB), com rótulos: GraphSAGE e Random Forest empatam, com AP de 0,96 a 0,99.
 - [x] 30 sementes: o percentil por tipo de conta levou a AP do Isolation Forest com todos os atributos de 0,065 para 0,474.
 - [x] pix\_real, na taxa real de golpes: o DBSCAN com grafo e tempo acha 12,4 fraudes nas 50 contas mais suspeitas, contra 0,7 do tabular (configuração padrão).
 - [x] Ubuntu x Windows: nenhuma das 1.008 comparações das 30 sementes e das 120 do pix\_real muda de conclusão. Só a GraphSAGE varia na grade.
@@ -28,7 +28,7 @@ Todas as rodadas terminaram sem falhas nos três ambientes, e Windows e Ubuntu c
 
 - [ ] Decidir se o PC encerra os 6 processos Python parados de testes antigos (cerca de 1,8 GB de memória).
 - [x] Instalar python3-venv e as bibliotecas no WSL para a rodada no Ubuntu (feito, com GPU).
-- [ ] Decidir os nomes dos cenários na tela: hoje o “realista” é o intermediário e o “calibrado” (com números do Banco Central) é o mais realista. Sugestão: “intermediário” e “calibrado (BCB)”, sem mudar os arquivos.
+- [x] Trocar os nomes dos cenários na tela (17/12): o antigo “realista” virou “intermediário” e o “calibrado” virou “realista (BCB)”. As chaves e os arquivos não mudaram.
 - [ ] Decidir se troca o nome do repositório (opções: pixgraph-fraud, grafos-fraude-pix, pix-fraud-gnn). Fazer só depois das rodadas.
 - [ ] Decidir se cria um repositório separado só para os resultados, no lugar da branch resultados-nuvem. Fazer junto com a troca de nome.
 - [ ] Decidir se vale criar um GitHub Project (quadro com Ideias, A fazer, Rodando, Analisar, Feito).
@@ -48,7 +48,7 @@ Todas as rodadas terminaram sem falhas nos três ambientes, e Windows e Ubuntu c
 
 ## Próximos passos depois das rodadas
 
-- [x] Juntar os resultados do Windows e da nuvem e conferir a H1 no calibrado (grafo contra tabular, com e sem percentil).
+- [x] Juntar os resultados do Windows e da nuvem e conferir a H1 no realista (BCB) (grafo contra tabular, com e sem percentil).
 - [x] Resumir o por\_que.log: não há vazamento, o gerador deixa a fraude fácil (oddball\_ew e dwell\_time\_min muito fortes sozinhos).
 - [x] Rodar tudo de novo no Ubuntu (WSL, com GPU), só depois que o Windows terminar e nunca ao mesmo tempo.
 - [ ] Rodar o pix\_real com busca de hiperparâmetros e com percentil por tipo de conta (na grade, isso levou o PCA de 0,40 para 0,83).

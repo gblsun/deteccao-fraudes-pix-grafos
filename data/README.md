@@ -106,8 +106,8 @@ resultados, lembre-se de que, com a configuração padrão:
 | os golpes acontecem em **qualquer horário com a mesma probabilidade**, enquanto os Pix legítimos seguem o perfil horário `HOUR_WEIGHTS` | `night_ratio` é um sinal forte **por construção** | `fraud_hours: comercial` |
 | 70% das contas fraudulentas são recém-abertas (`account_age_days` < 60) | a idade da conta denuncia a fraude | `p_new_fraud_account: 0.0` |
 | toda pessoa legítima é razoavelmente ativa (~18 Pix enviados por mês) | qualquer conta com poucos Pix já parece anômala (exercício 4 de `estudos/04_padroes_de_fraude.ipynb`) | `quiet_fraction: 0.3` |
-| a taxa de fraude (~2% das contas) é muito maior que a real: segundo o BCB, há cerca de 5 contestações aceitas a cada 100 mil Pix | métricas mais altas do que num cenário real | menos quadrilhas (`n_rings`) e mais pessoas (`n_people`); o `calibrado` fica em ~10x a real |
-| P2P e P2B têm o mesmo valor, e o golpe vale ~3x um Pix comum (BCB: R$ 257, R$ 114 e ~9x) | valores fora da escala real | `amount_mu`, `merchant_amount_mu`, `fraud_amount_shift`, `p_merchant` (valores no `calibrado`) |
+| a taxa de fraude (~2% das contas) é muito maior que a real: segundo o BCB, há cerca de 5 contestações aceitas a cada 100 mil Pix | métricas mais altas do que num cenário real | menos quadrilhas (`n_rings`) e mais pessoas (`n_people`); o realista (BCB) fica em ~10x a real |
+| P2P e P2B têm o mesmo valor, e o golpe vale ~3x um Pix comum (BCB: R$ 257, R$ 114 e ~9x) | valores fora da escala real | `amount_mu`, `merchant_amount_mu`, `fraud_amount_shift`, `p_merchant` (valores no realista (BCB)) |
 | as laranjas repassam em ~30 min | o tempo de permanência (`dwell_time_min`) é um sinal forte | `forward_delay_min: 360` |
 | **só a fraude repassa dinheiro**: comércios só recebem, e nenhuma pessoa legítima recebe e repassa logo | comércios nunca parecem contas de passagem; repasse rápido denuncia a fraude | negativos difíceis: `employees_per_merchant`, `supplier_tx_per_week`, `p_organizer`, `p_fast_forwarder` |
 | **nenhuma conta de fraude é empresa** | comparar cada conta só com as do mesmo tipo (PF ou PJ) parece melhor do que é | `p_company_fraud_account`, `front_company_sales` |
@@ -125,7 +125,7 @@ resultado depende deles (ver [`docs/resultados.md`](../docs/resultados.md)).
 Com todos os parâmetros de realismo desligados (o padrão), o gerador produz **exatamente**
 o mesmo dataset de antes de eles existirem. Um teste confere isso com uma impressão
 digital do dataset. Por isso os resultados antigos continuam reproduzíveis. O cenário
-**`calibrado`** liga tudo e usa os números do BCB; é o cenário principal da pesquisa.
+**realista (BCB)** (`calibrado`) liga tudo e usa os números do BCB; é o cenário principal da pesquisa.
 
 ### Estrutura sorteada (`estrutura_aleatoria`, cenário `aleatorio`)
 
@@ -166,7 +166,7 @@ duas falhas raras do gerador, mantidas para os resultados antigos não mudarem:
 Com `estrutura_aleatoria`, as duas são evitadas: cada laranja recebe ao menos um golpe, e
 vítimas não são recrutadas.
 
-O que continua simplificado, mesmo no `calibrado`:
+O que continua simplificado, mesmo no realista (BCB):
 
 * as vítimas do falso suporte são sorteadas ao acaso;
 * os feriados não entram no calendário;

@@ -113,10 +113,10 @@ Nos estudos, cada um também é combinado com o DBSCAN, pela média dos percenti
 Average precision média e IC 95% em **10 redes de teste** (sementes 1 a 10) de cada
 cenário, todos os modelos avaliados nas mesmas contas, com a configuração escolhida à mão
 ([`configs/experimento.yaml`](../../../configs/experimento.yaml)). Os semi-supervisionados
-conhecem 25% das fraudes (ou as contestadas, no `calibrado`); essas contas, e 25% das
+conhecem 25% das fraudes (ou as contestadas, no realista (BCB)); essas contas, e 25% das
 legítimas, ficam fora da nota de **todos** os modelos. Gerado por
 `scripts/03_modelos/avaliar_modelos.py`; dados em `reports/03_modelos/results/modelos_resumo.csv`. Ordenado pela
-AP no cenário `realista`.
+AP no cenário intermediário.
 
 | Modelo | base | realista | negativos_dificeis | quadrilhas_realistas | calibrado |
 |---|---|---|---|---|---|
@@ -139,7 +139,7 @@ AP no cenário `realista`.
 | FRAUDAR | 0,01 (0,01–0,01) | 0,00 (0,00–0,00) | 0,00 (0,00–0,00) | 0,00 (0,00–0,00) | 0,00 (0,00–0,00) |
 
 A fração de fraudes, que é a AP de um sorteio ao acaso, é de 1,8% no `base`, entre 0,5% e
-0,7% nos três do meio e 0,1% no `calibrado`.
+0,7% nos três do meio e 0,1% no realista (BCB).
 
 ### O que a tabela diz
 
@@ -147,7 +147,7 @@ A fração de fraudes, que é a AP de um sorteio ao acaso, é de 1,8% no `base`,
   espalhar a suspeita pelo grafo, combinado com um detector (PageRank + DBSCAN), fica perto
   do teto supervisionado (0,94 a 0,95 contra 0,95 a 0,99), sem precisar do gabarito inteiro.
 - **Entre os não supervisionados puros, o PCA é o melhor** em quase todos os cenários; o
-  autoencoder é o mais estável no `calibrado`. Os detectores de proximidade (DBSCAN, kNN,
+  autoencoder é o mais estável no realista (BCB). Os detectores de proximidade (DBSCAN, kNN,
   LOF) perdem muito quando o gerador deixa de embutir atalhos.
 - **O Random Forest tira ~1,00 porque a rede sintética é fácil para quem tem o gabarito:**
   nenhum atributo sozinho separa as laranjas (o melhor, o tempo de permanência, tem AP 0,86
@@ -164,7 +164,7 @@ A fração de fraudes, que é a AP de um sorteio ao acaso, é de 1,8% no `base`,
 As grades estão em
 [`configs/busca_hiperparametros.yaml`](../../../configs/busca_hiperparametros.yaml). A
 busca ([`tuning/`](../tuning/__init__.py), `scripts/03_modelos/otimizar_hiperparametros.py`) usa 6
-redes de **validação** (sementes 1001 e 1002 dos cenários `realista`, `negativos_dificeis`
+redes de **validação** (sementes 1001 e 1002 dos cenários intermediário, `negativos_dificeis`
 e `quadrilhas_realistas`), nunca as de teste. Ela roda em rodadas: quando o vencedor cai
 na ponta da grade, a grade cresce naquela direção, até o vencedor ficar no meio ou bater num
 limite. Foram 4 rodadas e 173 combinações. Ver
@@ -219,15 +219,15 @@ otimizado, e `*` quando a diferença pareada por semente é significativa (Wilco
 | FRAUDAR | 0,01 → 0,01 | 0,00 → 0,00 | 0,00 → 0,00 | 0,00 → 0,00 | 0,00 → 0,00 |
 
 - **A otimização ajudou quase todos os não supervisionados, e o ganho se confirmou no
-  teste.** O PCA, usando só as componentes menores, passou de 0,62 para 0,72 no `realista`
+  teste.** O PCA, usando só as componentes menores, passou de 0,62 para 0,72 no intermediário
   e segue o melhor não supervisionado. O k-means, que era um dos piores, mais que triplicou
-  no `realista` (0,16 → 0,56). LOF, Isolation Forest e kNN também subiram com significância
+  no intermediário (0,16 → 0,56). LOF, Isolation Forest e kNN também subiram com significância
   na maioria dos cenários.
 - **O autoencoder é o alerta:** melhorou na validação (0,49 → 0,73), mas no teste caiu de
-  0,60 para 0,25 no `calibrado`, a rede maior e com fraudes mais raras, que não entrou na
+  0,60 para 0,25 no realista (BCB), a rede maior e com fraudes mais raras, que não entrou na
   validação. A regularização forte escolhida (`alpha` 0,1) não se generalizou. É o motivo de
   separar validação e teste, e por isso **a configuração otimizada não deve ser usada para
-  o autoencoder no `calibrado`**.
+  o autoencoder no realista (BCB)**.
 - **Os semi-supervisionados não mudam**, porque não têm hiperparâmetros na grade; as
   combinações usam o DBSCAN, que manteve a configuração. "PageRank + DBSCAN" continua o
   melhor sem o gabarito completo.

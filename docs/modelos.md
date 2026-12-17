@@ -95,7 +95,7 @@ que concorda com o DBSCAN em 97,6% das contas; o escore não muda, então **AP e
 precision@k ficam idênticas**. Aumente `max_exact` se tiver RAM sobrando.
 
 **Onde ele é melhor.** Com muitos atributos combinados (`completo`: AP 0,77 no cenário
-base e 0,52 no realista, em 100 sementes), e é o melhor dos dois na maioria dos cenários.
+base e 0,52 no intermediário, em 100 sementes), e é o melhor dos dois na maioria dos cenários.
 
 ## 4. [Local Outlier Factor — LOF](glossario/lof.md) (não supervisionado)
 
@@ -142,7 +142,7 @@ um passeio aleatório que sempre volta para elas mede o quanto cada outra conta 
 
 **Por que importa.** É o único modelo aqui que usa rótulos, e usa os que um banco já tem.
 Combinado com o detector (média dos percentis), levou a average precision de 0,46 para
-0,95 no cenário mais realista, com 25% das fraudes conhecidas.
+0,95 no cenário intermediário, com 25% das fraudes conhecidas.
 
 ## 7. [Random Forest](glossario/random-forest.md), como teto (supervisionado)
 
@@ -180,7 +180,7 @@ sem PyTorch Geometric (dependência opcional: `pip install -e ".[gnn]"`):
 DOMINANT e 200 na GraphSAGE, fraudes com peso maior na perda. Nenhum ajuste fino ainda.
 
 **Onde é melhor.** A GraphSAGE com só os atributos tabulares chega perto do teto com todos
-os atributos feitos à mão (0,88 contra 0,99 no `realista`, 10 sementes): a rede aprende a estrutura. O
+os atributos feitos à mão (0,88 contra 0,99 no intermediário, 10 sementes): a rede aprende a estrutura. O
 DOMINANT, sem rótulos, ainda fica abaixo do DBSCAN (ver [resultados, seção
 10](resultados.md)).
 

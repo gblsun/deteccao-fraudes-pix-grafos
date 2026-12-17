@@ -13,7 +13,7 @@ onde $P_k$ e $R_k$ são a precisão e a revocação quando olhamos as $k$ contas
 suspeitas.
 
 **Como ler.** Um detector que ordena as contas ao acaso tem AP igual à **taxa de fraude**
-(0,019 no cenário base; 0,006 no `realista`). Então AP 0,5 com 2% de fraude é ~26 vezes o
+(0,019 no cenário base; 0,006 no intermediário). Então AP 0,5 com 2% de fraude é ~26 vezes o
 acaso, e não "metade do ideal".
 
 **No projeto.** É a métrica principal de todas as comparações, porque só depende da

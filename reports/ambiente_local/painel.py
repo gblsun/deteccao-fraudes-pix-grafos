@@ -121,7 +121,9 @@ def environment_table() -> pd.DataFrame:
                                   "cenarios": sorted(cloud["rodada"].str.split("__").str[0].unique())},
                                  ensure_ascii=False),
             **{k: cloud[k].iloc[0] for k in ("sistema", "cpu", "memoria_gb", "gpu", "python", "numpy", "pandas",
-                                             "torch") if k in cloud}}]))
+                                             "torch") if k in cloud},
+            "nucleos_logicos": cloud["nucleos"].iloc[0] if "nucleos" in cloud else None,
+            "gpu_usada": "não"}]))
     return pd.concat(tables, ignore_index=True) if tables else pd.DataFrame()
 
 
@@ -256,11 +258,68 @@ def show_progress(table: pd.DataFrame, runs: pd.DataFrame) -> None:
         if len(others):
             st.caption("Andamento registrado no MLflow (Windows, Ubuntu e nuvem)")
             st.dataframe(pd.DataFrame({
-                "ambiente": others["t_ambiente"], "etapa": others["nome"],
+                "ambiente": others["t_ambiente"], "etapa": others["nome"].map(comparacao.scenario_name),
                 "pronto": pd.to_numeric(others["m_porcento"]) / 100,
                 "prontos": pd.to_numeric(others.get("m_prontos")), "total": pd.to_numeric(others.get("m_total")),
             }), hide_index=True, width="stretch",
                 column_config={"pronto": st.column_config.ProgressColumn("pronto", format="percent")})
+
+
+RUN_NAMES = {"grade": "Grade (8 modelos)", "calibrado_30_sementes": "30 sementes", "pix_real": "pix_real"}
+
+
+def show_specs(table: pd.DataFrame) -> None:
+    """Onde cada ambiente rodou (máquina e versões) e quanto cada rodada levou, do início ao fim registrados."""
+    if not len(table):
+        return
+    st.markdown("##### Onde rodou")
+    machine = table.drop_duplicates("ambiente", keep="last").set_index("ambiente")
+    rows = []
+    for place in ("Windows local", "Linux (WSL) local", "nuvem"):
+        if place not in machine.index:
+            continue
+        m = machine.loc[place]
+        get = lambda k: m.get(k) if pd.notna(m.get(k)) and str(m.get(k)).strip() else "sem registro"  # noqa: E731
+        cores = f"{get('nucleos_logicos')} lógicos"
+        cores = f"{get('nucleos_fisicos')} físicos, {cores}" if pd.notna(m.get("nucleos_fisicos")) else cores
+        gpu = get("gpu")
+        rows.append({"ambiente": comparacao.PLACE_NAMES.get(place, place),
+                     "onde": "nuvem da Anthropic" if place == "nuvem" else "este PC",
+                     "sistema": re.sub(r" \(.*\)$", "", str(get("sistema"))),
+                     "CPU": re.sub(r"\(R\)| \d+-Core Processor| Processor", "", str(get("cpu"))), "núcleos": cores,
+                     "memória": f"{float(m['memoria_gb']):.0f} GB" if pd.notna(m.get("memoria_gb")) else "sem registro",
+                     "GPU": "sem GPU" if str(gpu).lower() in ("nenhuma", "") else gpu,
+                     "Python": get("python"), "PyTorch": get("torch")})
+    st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
+    st.caption("No Windows, a GraphSAGE e o DOMINANT da grade rodaram num segundo ambiente Python, com o PyTorch "
+               "para placa de vídeo (2.15.0+cu132); a tabela mostra o ambiente principal.")
+    st.markdown("##### Quanto levou cada rodada")
+    lines = []
+    for run, label in RUN_NAMES.items():
+        for place in ("Windows local", "Linux (WSL) local", "nuvem"):
+            part = table[(table["ambiente"] == place) & (table["rodada"] == run)]
+            if not len(part):
+                lines.append({"rodada": label, "ambiente": comparacao.PLACE_NAMES.get(place, place),
+                              "início": "não rodou", "fim": "", "duração": "", "GPU usada": "", "tentativas": ""})
+                continue
+            done = part[part["status"] == "concluída"]
+            row = (done if len(done) else part).iloc[-1]
+            began, ended = pd.to_datetime(row["inicio"], errors="coerce"), pd.to_datetime(row["fim"], errors="coerce")
+            stamp = lambda t: f"{t:%d/%m %H:%M}" if pd.notna(t) else "sem registro"  # noqa: E731
+            stopped = int((part["status"] == "interrompida").sum())
+            lines.append({"rodada": label, "ambiente": comparacao.PLACE_NAMES.get(place, place),
+                          "início": stamp(began),
+                          "fim": stamp(ended) if row["status"] == "concluída" else row["status"],
+                          "duração": _duration(ended - began) if pd.notna(began) and pd.notna(ended)
+                          else "sem registro",
+                          "GPU usada": row.get("gpu_usada") if pd.notna(row.get("gpu_usada")) else "sem registro",
+                          "tentativas": f"{len(part)}" + (f" ({stopped} interrompida{'s' * (stopped > 1)})"
+                                                         if stopped else "")})
+    st.dataframe(pd.DataFrame(lines), hide_index=True, width="stretch")
+    st.caption("Horário de Brasília. A duração vai do início ao fim da tentativa que terminou. Na nuvem, a grade são "
+               "192 combinações rodadas em paralelo, do primeiro início ao último fim; o tempo de cada uma está na "
+               "tabela de indicadores abaixo. \"Em parte\" na GPU quer dizer que só parte das redes "
+               "neurais (GraphSAGE e DOMINANT) a usou.")
 
 
 def show_environment(table: pd.DataFrame) -> None:
@@ -313,6 +372,7 @@ def show_results(data: pd.DataFrame) -> None:
     places = sorted(data["ambiente"].dropna().unique())
     where = right.multiselect("Ambiente", places, places)
     part = data[(data["etapa"] == stage) & data["protocolo"].isin(chosen) & data["ambiente"].isin(where)]
+    part = part.assign(cenario=part["cenario"].map(comparacao.scenario_name, na_action="ignore"))
     scenarios = sorted(part["cenario"].dropna().unique())
     picked = st.multiselect("Cenário", scenarios, scenarios[:6] if len(scenarios) > 6 else scenarios)
     part = part[part["cenario"].isin(picked)]
@@ -558,6 +618,7 @@ def page() -> None:
                "nada aqui mexe nas rodadas.")
     tabs = st.tabs(["Comparação", "Rodadas", "Andamento", "Resultados", "Ambiente e configuração"])
     with tabs[0]:
+        show_specs(table)
         comparacao.show(cloud_file, getattr(st.context.theme, "type", None) == "dark")
     with tabs[1]:
         show_executive(table, runs)

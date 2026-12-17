@@ -16,6 +16,6 @@ contestações aceitas a cada 100 mil** transações.
   acaso).
 
 **No projeto.** O gerador usa uma taxa muito acima da real (~530 golpes a cada 100 mil
-Pix) para haver exemplos suficientes; o cenário `realista` reduz isso 3 vezes. A
+Pix) para haver exemplos suficientes; o cenário intermediário reduz isso 3 vezes. A
 comparação com os números do Banco Central está no
 [notebook 01](../../notebooks/01_analise_exploratoria.ipynb).

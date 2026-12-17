@@ -21,14 +21,14 @@ gabarito. Os detectores não o veem.*
 1. **O formato da rede denuncia a fraude, mas não sozinho em todo cenário.** Sem os atalhos que o
    gerador de dados embutia, os atributos de grafo vencem os tabulares (valores, quantidade de Pix,
    idade da conta) em 7 dos 11 cenários, com 100 redes em cada e os dois detectores principais (Isolation
-   Forest e DBSCAN). No `calibrado`, o mais parecido com o
+   Forest e DBSCAN). No realista (BCB), o mais parecido com o
    Pix real, perdem: os pagamentos de salário confundem o grafo.
-2. **O tempo é o que salva o dinheiro.** No `calibrado`, refazer a lista de suspeitas a cada hora e
+2. **O tempo é o que salva o dinheiro.** No realista (BCB), refazer a lista de suspeitas a cada hora e
    contar rajadas de pagadores, com o DBSCAN, leva o dinheiro retido de **41% para 84%**.
 3. **Poucas denúncias rendem muito.** Com 25% das fraudes já conhecidas, a nota do detector (AP, de 0 a
-   1) vai de 0,46 para **0,95** no cenário `realista`.
+   1) vai de 0,46 para **0,95** no cenário intermediário.
 4. **Dá para controlar os alarmes falsos.** Aceitando até 10% deles, um modelo treinado com fraudes
-   antigas acha 98% das novas no `calibrado`. Sem fraudes antigas para aprender, acha no máximo 19%.
+   antigas acha 98% das novas no realista (BCB). Sem fraudes antigas para aprender, acha no máximo 19%.
 5. **O principal engano são os comércios**: recebem de muita gente, como a conta que junta o dinheiro
    da quadrilha.
 6. **Fora do nosso gerador, é bem mais difícil.** No AMLworld, um dataset público de lavagem de dinheiro,
@@ -43,7 +43,7 @@ gabarito. Os detectores não o veem.*
 | H2 | Contas de fraude são diferentes das legítimas | confirmada |
 | H3 | Os modelos detectam melhor que o acaso | confirmada (16 ou 17 de 19 modelos, conforme o cenário) |
 | H4 | Os modelos não são todos equivalentes | confirmada |
-| H5 | O grafo detecta melhor que a tabela | **em parte**: 7 dos 11 cenários, e não no `calibrado` |
+| H5 | O grafo detecta melhor que a tabela | **em parte**: 7 dos 11 cenários, e não no realista (BCB) |
 | H6 | Poucos rótulos melhoram a detecção | confirmada em 3 de 4 casos |
 | H7 | Os alarmes falsos se concentram nos comércios | confirmada |
 | H8 | Cada padrão de fraude deixa a sua marca | em parte: é marca do grupo, não da conta |

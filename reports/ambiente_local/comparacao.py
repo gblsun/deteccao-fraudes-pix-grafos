@@ -11,6 +11,7 @@ testou, fica de fora, e ``percentil`` da grade local aparece como ``percentil_po
 
 import html
 import io
+import re
 from pathlib import Path
 
 import altair as alt
@@ -20,8 +21,18 @@ from scipy.stats import wilcoxon
 
 REPORTS = Path(__file__).resolve().parents[1]
 WINDOWS, UBUNTU, CLOUD = "Windows local", "Ubuntu local (WSL)", "Nuvem (Anthropic)"
+PLACE_NAMES = {"Windows local": WINDOWS, "Linux (WSL) local": UBUNTU, "nuvem": CLOUD}  # nomes da tabela de ambiente
 FOLDERS = {WINDOWS: REPORTS / "ambiente_local", UBUNTU: REPORTS / "ambiente_linux"}
 PLACES = [WINDOWS, UBUNTU, CLOUD]
+# Nomes que o painel mostra; as chaves de configs/cenarios.yaml e os arquivos continuam com os nomes antigos.
+SCENARIO_NAMES = {"realista": "intermediário", "calibrado": "realista (BCB)"}
+
+
+def scenario_name(text: str) -> str:
+    """Troca as chaves `realista` e `calibrado` pelos nomes de tela, também nas variantes (`calibrado_sem_escala`
+    vira "realista (BCB) sem escala"); nomes de pasta como `calibrado_30_sementes` ficam como estão."""
+    return re.sub(r"\b(realista|calibrado)(?:_(sem|com)_(\w+))?\b", lambda m: SCENARIO_NAMES[m[1]] + (
+        f" {m[2]} {m[3].replace('_', ' ')}" if m[2] else ""), str(text))
 # Cor e forma seguem o ambiente: azul, laranja e verde, conferidos para daltonismo; a forma distingue sem a cor
 COLORS = {"light": ["#2a78d6", "#eb6834", "#1baf7a"], "dark": ["#3987e5", "#d95926", "#199e70"]}
 SHAPES = ["circle", "square", "triangle-up"]
@@ -184,7 +195,8 @@ def show(git, dark: bool) -> None:
         return
     scenarios = list(dict.fromkeys(data["cenario"]))
     start = "pix_real" if "pix_real" in scenarios else "calibrado"
-    scenario = middle.selectbox("Cenário", scenarios, index=scenarios.index(start), key=f"cenario_{name}")
+    names = {scenario_name(s): s for s in scenarios}
+    scenario = names[middle.selectbox("Cenário", list(names), index=scenarios.index(start), key=f"cenario_{name}")]
     sets = sorted(data["atributos"].unique())
     chosen = right.selectbox("Conjunto de atributos", [BEST, *sets], key=f"atributos_{name}")
     data = data[data["cenario"] == scenario]

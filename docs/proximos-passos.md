@@ -31,7 +31,7 @@ Volta para o [índice da documentação](mapa-da-pesquisa.md).
    estavam na vitrine de modelos desde 12/10. Ficam de fora só da otimização de
    hiperparâmetros, de propósito: cada treino leva minutos.
 4. ~~**Cenários novos**~~: **feito em 12/12/2026** ([resultados, seção 2.7](resultados.md)).
-   Achado importante: no `calibrado`, os atributos de grafo sozinhos perdem para os
+   Achado importante: no realista (BCB), os atributos de grafo sozinhos perdem para os
    tabulares, e só os temporais se sustentam. **O porquê foi testado em 13/12/2026**
    ([seção 2.8](resultados.md)): salários e fornecedores derrubam o grafo, e os valores do BCB
    levantam o tabular. No mesmo dia, as seções 2.9 e 2.10 mostraram que o salário confunde a
@@ -63,10 +63,10 @@ Volta para o [índice da documentação](mapa-da-pesquisa.md).
 
 ## Para a próxima reunião
 
-- [ ] **Corrigir H5 nos slides**: "10 de 10 redes" valia antes do `calibrado`. Hoje o grafo vence em 7 dos
-  11 cenários, perde no `calibrado`, e no AMLworld só vence com o DBSCAN ([hipóteses](hipoteses.md)).
+- [ ] **Corrigir H5 nos slides**: "10 de 10 redes" valia antes do realista (BCB). Hoje o grafo vence em 7 dos
+  11 cenários, perde no realista (BCB), e no AMLworld só vence com o DBSCAN ([hipóteses](hipoteses.md)).
 
-- [ ] **O achado do `calibrado`** ([resultados, seção 2.7](resultados.md)): no cenário mais
+- [ ] **O achado do realista (BCB)** ([resultados, seção 2.7](resultados.md)): no cenário mais
   próximo do Pix real, o grafo sozinho perde para o tabular e o melhor é o `temporal`
   (AP 0,29, ~190 vezes o acaso). Isso qualifica a conclusão principal da pesquisa.
   **A causa** (seção 2.8, 30 sementes): pagamentos de salário e a fornecedores confundem o
@@ -91,10 +91,10 @@ Volta para o [índice da documentação](mapa-da-pesquisa.md).
   com poucas contestações, a propagação de risco ainda é melhor.
 - [ ] H8: os [testes por padrão de fraude](testes-por-padrao.md) e os
   [slides](anexos/IC_H8_testes_por_padrao.pdf).
-- [ ] Se o relatório usa a configuração otimizada, exceto o autoencoder no `calibrado`
+- [ ] Se o relatório usa a configuração otimizada, exceto o autoencoder no realista (BCB)
   ([diário de 08/10](diario/2026-10-08.md)).
 - [ ] Cenários de dificuldade e detecção a tempo (pendente desde 22/09), e se a taxa de
-  fraude do cenário `realista` (0,6% das contas) é alta demais.
+  fraude do cenário intermediário (0,6% das contas) é alta demais.
 
 ## Pesquisa
 
@@ -142,11 +142,11 @@ Volta para o [índice da documentação](mapa-da-pesquisa.md).
   H8 repetido lá (13/12/2026).
 - [x] `reports/estudos/anel.png` e `trilha.html`, saídas dos exemplos da
   [trilha de estudos](../estudos/trilha-de-estudos.md), entraram no `.gitignore` (13/12/2026).
-- [x] Por que o grafo perde no `calibrado` (13/12/2026):
+- [x] Por que o grafo perde no realista (BCB) (13/12/2026):
   [`investigar_calibrado.py`](../scripts/05_interpretacao/investigar_calibrado.py), 18
-  cenários × 30 sementes, nova etapa `calibrado` do `reproduzir_tudo.py`
+  cenários × 30 sementes, nova etapa realista (BCB) do `reproduzir_tudo.py`
   ([resultados, seção 2.8](resultados.md)).
-- [x] Cenários `negativos_dificeis`, `quadrilhas_realistas` e `calibrado` com 100 sementes
+- [x] Cenários `negativos_dificeis`, `quadrilhas_realistas` e realista (BCB) com 100 sementes
   (12/12/2026), juntados aos 8 cenários pela nova opção `--acrescentar` do
   `avaliar_cenarios.py`; o `reproduzir_tudo.py` passou a rodar os 11.
 - [x] GNN com 10 sementes (seção 10 dos [resultados](resultados.md), 12/12/2026): as
